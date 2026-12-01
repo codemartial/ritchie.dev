@@ -65,7 +65,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
   <script src="https://ritchie.dev/assets/run-key.js?h=2536d74c1058a60cbb7c" defer></script>
   <script src="https://ritchie.dev/assets/code-notes.js?h=080e7685f1741160b850" defer></script>
@@ -170,10 +170,11 @@
 <article class="surface">
 <div class="surface-head">
 <code>@T</code>
-<ul class="status" aria-label="Status">
-<li class="status-done" aria-current="true">Done</li>
-<li class="status-progress">In progress</li>
-</ul>
+<div class="status" data-state="done">
+<span class="visually-hidden">Status: Done</span>
+<span class="led led-done" aria-hidden="true"></span>
+<span class="led led-progress" aria-hidden="true"></span>
+</div>
 </div>
 <h3>Services</h3>
 <p>Stateless, networked application operations.</p>
@@ -181,10 +182,11 @@
 <article class="surface">
 <div class="surface-head">
 <code>$T</code>
-<ul class="status" aria-label="Status">
-<li class="status-done">Done</li>
-<li class="status-progress" aria-current="true">In progress</li>
-</ul>
+<div class="status" data-state="progress">
+<span class="visually-hidden">Status: In progress</span>
+<span class="led led-done" aria-hidden="true"></span>
+<span class="led led-progress" aria-hidden="true"></span>
+</div>
 </div>
 <h3>Entities</h3>
 <p>Durable identity and transactional state.</p>
@@ -192,10 +194,11 @@
 <article class="surface">
 <div class="surface-head">
 <code>%T</code>
-<ul class="status" aria-label="Status">
-<li class="status-done">Done</li>
-<li class="status-progress" aria-current="true">In progress</li>
-</ul>
+<div class="status" data-state="progress">
+<span class="visually-hidden">Status: In progress</span>
+<span class="led led-done" aria-hidden="true"></span>
+<span class="led led-progress" aria-hidden="true"></span>
+</div>
 </div>
 <h3>Projections</h3>
 <p>Read-only rows over committed state.</p>
@@ -203,10 +206,11 @@
 <article class="surface">
 <div class="surface-head">
 <code>T~></code>
-<ul class="status" aria-label="Status">
-<li class="status-done">Done</li>
-<li class="status-progress" aria-current="true">In progress</li>
-</ul>
+<div class="status" data-state="progress">
+<span class="visually-hidden">Status: In progress</span>
+<span class="led led-done" aria-hidden="true"></span>
+<span class="led led-progress" aria-hidden="true"></span>
+</div>
 </div>
 <h3>Streams</h3>
 <p>Continuous facts and subscriptions.</p>
@@ -214,10 +218,11 @@
 <article class="surface">
 <div class="surface-head">
 <code>T!</code>
-<ul class="status" aria-label="Status">
-<li class="status-done" aria-current="true">Done</li>
-<li class="status-progress">In progress</li>
-</ul>
+<div class="status" data-state="done">
+<span class="visually-hidden">Status: Done</span>
+<span class="led led-done" aria-hidden="true"></span>
+<span class="led led-progress" aria-hidden="true"></span>
+</div>
 </div>
 <h3>Errors</h3>
 <p>Typed, recoverable domain outcomes.</p>

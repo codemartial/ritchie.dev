@@ -1649,8 +1649,11 @@ html.has-calliper::-webkit-scrollbar {
    same display as a code window's file name, and the name is engraved.
    The display is the same square on every plate, wide enough for three
    characters, such as T~>. Beside it are two status LEDs, labelled Done
-   and In progress; every plate carries both, and the one marked
-   aria-current is lit. Between 981 and 1100 pixels the five plates are
+   and In progress; every plate carries both, and the one its data-state
+   names is lit. The two printed labels are generated content and hidden
+   from assistive technology, so that the page's text, as a screen reader
+   or an agent reading the page sees it, holds only the plate's state, in
+   a visually hidden "Status: Done" or "Status: In progress". Between 981 and 1100 pixels the five plates are
    narrowest, and the plate's padding at its sides is reduced to 1rem so
    that the display, the gap and the labels, about 138 pixels, fit on one
    line in a plate whose content is 130 pixels wide at 981 pixels. */
@@ -1708,14 +1711,11 @@ html.has-calliper::-webkit-scrollbar {
 .status {
   display: grid;
   gap: 0.45rem;
-  margin: 0;
-  padding: 0;
   color: color-mix(in srgb, var(--metal-ink) 75%, transparent);
   font-family: "Iosevka Term", ui-monospace, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.06em;
   line-height: 1;
-  list-style: none;
   text-shadow: var(--metal-engrave);
   text-transform: uppercase;
   white-space: nowrap;
@@ -1741,25 +1741,29 @@ html.has-calliper::-webkit-scrollbar {
   initial-value: 1;
 }
 
-.status li {
+.status .visually-hidden {
+  text-transform: none;
+}
+
+.led {
   display: flex;
   align-items: center;
   gap: 0.45rem;
 }
 
-.status-done {
+.led-done {
   --led-off: var(--key-led-off);
   --led-on: var(--key-led-on);
   --led-glow: var(--key-led-glow);
 }
 
-.status-progress {
+.led-progress {
   --led-off: var(--led-amber-off);
   --led-on: var(--led-amber-on);
   --led-glow: var(--led-amber-glow);
 }
 
-.status li::before {
+.led::before {
   width: 6px;
   height: 6px;
   flex: none;
@@ -1769,7 +1773,16 @@ html.has-calliper::-webkit-scrollbar {
   content: "";
 }
 
-.status li[aria-current]::before {
+.led-done::after {
+  content: "Done";
+}
+
+.led-progress::after {
+  content: "In progress";
+}
+
+[data-state="done"] > .led-done::before,
+[data-state="progress"] > .led-progress::before {
   background: rgb(from var(--led-on) calc(r * var(--led-level)) calc(g * var(--led-level)) calc(b * var(--led-level)));
   box-shadow:
     inset -0.5px 0.5px 1px rgb(0 0 0 / 20%),
@@ -1780,7 +1793,7 @@ html.has-calliper::-webkit-scrollbar {
    value over 0.75 seconds and brightens back over 0.75 seconds, so a cycle
    lasts 2 seconds. Each segment eases in and out. With reduced motion the
    animation does not run, and the LED stays fully lit. */
-.status-progress[aria-current]::before {
+[data-state="progress"] > .led-progress::before {
   animation: led-pulse 2s ease-in-out infinite;
 }
 

@@ -38,7 +38,7 @@ const examples = [
   {
     "id": "rejected-program",
     "name": "A rejected program",
-    "source": "main() {\n  print(unknown)\n}\n"
+    "source": "main() {\n  print(totl)\n}\n"
   }
 ]
 ;
