@@ -7,6 +7,9 @@
   <meta name="description" content="Ritchie programs can now declare and call stateless services on a local monolith target.">
   <meta name="author" content="Tahir Hashmi">
   <link rel="canonical" href="https://ritchie.dev/news/services-arrive-in-ritchie/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ritchie">
   <meta property="og:title" content="Services Arrive in Ritchie">
@@ -82,27 +85,38 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Vision</a>
+        <a href="/preview/">Preview</a>
         <a href="/playground/">Playground</a>
-        <a href="/tech/">Tech</a>
+        <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -119,10 +133,10 @@
         <strong>On this page</strong>
 
         <ol>
-          <li><a href="#stateless-by-declaration"><span class="toc-index" aria-hidden="true">01.</span><span>Stateless by Declaration</span></a></li>
-          <li><a href="#compilation-checks-at-the-service-boundary"><span class="toc-index" aria-hidden="true">02.</span><span>Compilation Checks at the Service Boundary</span></a></li>
-          <li><a href="#logical-names-physical-placement-later"><span class="toc-index" aria-hidden="true">03.</span><span>Logical Names, Physical Placement Later</span></a></li>
-          <li><a href="#a-complete-local-execution-path"><span class="toc-index" aria-hidden="true">04.</span><span>A Complete Local Execution Path</span></a></li>
+          <li><a href="#stateless-by-declaration">Stateless by Declaration</a></li>
+          <li><a href="#compilation-checks-at-the-service-boundary">Compilation Checks at the Service Boundary</a></li>
+          <li><a href="#logical-names-physical-placement-later">Logical Names, Physical Placement Later</a></li>
+          <li><a href="#a-complete-local-execution-path">A Complete Local Execution Path</a></li>
         </ol>
 
       </aside>
@@ -131,7 +145,9 @@
 <p>Ritchie programs can now declare stateless services and call them on the local monolith target. Service methods cross a checked value boundary and return a typed result, a declared domain error, <code>Unavailable!</code> or <code>Rejected!</code>.</p>
 <p>Services give orchestration a first-class home. An ordinary function call is local implementation detail; a service call names a logical destination in the program. Source code says <code>@Pricing.quote(...)</code>, without embedding a host, port or deployment address.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>pricing.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">pricing.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="pricing.ri"><span class="giallo-l"><span>UnknownSku! { </span><span style="color: #C18401;">String</span><span> sku }</span></span>
 <span class="giallo-l"></span>
@@ -181,10 +197,11 @@
       </article>
     </div>
   </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

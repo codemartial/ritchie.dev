@@ -6,6 +6,9 @@
   <title>Ritchie at a Glance</title>
   <meta name="description" content="The whole Ritchie language on one page, including syntax, types, errors, services, time and concurrency, with programs you can run.">
   <link rel="canonical" href="https://ritchie.dev/tech/ritchie-at-a-glance/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ritchie">
   <meta property="og:title" content="Ritchie at a Glance">
@@ -55,27 +58,38 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Vision</a>
+        <a href="/preview/">Preview</a>
         <a href="/playground/">Playground</a>
-        <a href="/tech/" aria-current="page">Tech</a>
+        <a href="/tech/" aria-current="page">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -91,27 +105,34 @@
         <strong>On this page</strong>
 
         <ol>
-          <li><a href="#program-basics"><span class="toc-index" aria-hidden="true">01.</span><span>Program basics</span></a></li>
-          <li><a href="#variables-and-functions"><span class="toc-index" aria-hidden="true">02.</span><span>Variables and functions</span></a></li>
-          <li><a href="#numbers"><span class="toc-index" aria-hidden="true">03.</span><span>Numbers</span></a></li>
-          <li><a href="#conditions-match-and-loops"><span class="toc-index" aria-hidden="true">04.</span><span>Conditions, match, and loops</span></a></li>
-          <li><a href="#structs-methods-and-enums"><span class="toc-index" aria-hidden="true">05.</span><span>Structs, methods, and enums</span></a></li>
-          <li><a href="#arrays"><span class="toc-index" aria-hidden="true">06.</span><span>Arrays</span></a></li>
-          <li><a href="#strings"><span class="toc-index" aria-hidden="true">07.</span><span>Strings</span></a></li>
-          <li><a href="#dictionaries-and-nullable-values"><span class="toc-index" aria-hidden="true">08.</span><span>Dictionaries and nullable values</span></a></li>
-          <li><a href="#errors"><span class="toc-index" aria-hidden="true">09.</span><span>Errors</span></a></li>
-          <li><a href="#type-aliases"><span class="toc-index" aria-hidden="true">10.</span><span>Type aliases</span></a></li>
-          <li><a href="#services"><span class="toc-index" aria-hidden="true">11.</span><span>Services</span></a></li>
-          <li><a href="#clock-durations-and-random-numbers"><span class="toc-index" aria-hidden="true">12.</span><span>Clock, durations, and random numbers</span></a></li>
-          <li><a href="#remote-failures-and-the-time-budget"><span class="toc-index" aria-hidden="true">13.</span><span>Remote failures and the time budget</span></a></li>
-          <li><a href="#futures"><span class="toc-index" aria-hidden="true">14.</span><span>Futures</span></a></li>
-          <li><a href="#projects-and-modules"><span class="toc-index" aria-hidden="true">15.</span><span>Projects and modules</span></a></li>
-          <li><a href="#known-defects"><span class="toc-index" aria-hidden="true">16.</span><span>Known defects</span></a></li>
+          <li><a href="#program-basics">Program basics</a></li>
+          <li><a href="#variables-and-functions">Variables and functions</a></li>
+          <li><a href="#numbers">Numbers</a></li>
+          <li><a href="#conditions-match-and-loops">Conditions, match, and loops</a></li>
+          <li><a href="#structs-methods-and-enums">Structs, methods, and enums</a></li>
+          <li><a href="#arrays">Arrays</a></li>
+          <li><a href="#strings">Strings</a></li>
+          <li><a href="#dictionaries-and-nullable-values">Dictionaries and nullable values</a></li>
+          <li><a href="#errors">Errors</a></li>
+          <li><a href="#type-aliases">Type aliases</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#clock-durations-and-random-numbers">Clock, durations, and random numbers</a></li>
+          <li><a href="#remote-failures-and-the-time-budget">Remote failures and the time budget</a></li>
+          <li><a href="#futures">Futures</a></li>
+          <li><a href="#projects-and-modules">Projects and modules</a></li>
+          <li><a href="#known-defects">Known defects</a></li>
         </ol>
 
       </aside>
 
       <article class="article glance-document">
+<p>Ritchie is an imperative language. Its variables have value semantics:
+assigning, passing or returning a value copies it, and only an
+assignment or a method of the value can change it. Operations on
+strings and arrays are free functions that return a result and leave
+their arguments unchanged. Local execution is sequential and
+single-threaded. A service call does not hold up the statements after
+it, and the program waits for its result where it first uses the value.</p>
 <p>This page describes Ritchie as the current compiler implements it, one topic per section. It is the language capsule of the <a href="/skill/">Ritchie Skill</a>, the description coding agents learn Ritchie from, so it is compact: every sentence is a rule you can rely on, and a rule the compiler enforces names the diagnostic it reports, such as <code>syntax.unexpected-token</code>.</p>
 <p>Every example is a complete program. To run one, <a href="/downloads/releases/">install the compiler</a>, save the example as <code>example.ri</code> and run <code>rcrun example.ri</code>, or paste it into the <a href="/playground/">Playground</a>.</p>
 <h2 id="program-basics">Program basics</h2>
@@ -147,6 +168,9 @@ a parameter may stay unread.</li>
 </ul>
 <h2 id="variables-and-functions">Variables and functions</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #C18401;">Int</span><span style="color: #986801;"> LIMIT</span><span> =</span><span style="color: #986801;"> 42</span></span>
 <span class="giallo-l"></span>
@@ -174,6 +198,9 @@ before it is read. Arguments are all positional or all named.</p>
 <p>Function types are written <code>(Int, Int) -&gt; Int</code>. A closure is written with
 <code>=&gt;</code> and captures copies of the variables it uses:</p>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">apply</span><span>(</span><span style="color: #C18401;">Int</span><span> x, (</span><span style="color: #C18401;">Int</span><span>) -&gt;</span><span style="color: #C18401;"> Int</span><span> f) -&gt;</span><span style="color: #C18401;"> Int</span><span> { </span><span style="color: #A626A4;">return</span><span style="color: #4078F2;"> f</span><span>(x) }</span></span>
 <span class="giallo-l"></span>
@@ -210,6 +237,9 @@ UTF-8.</li>
 </ul>
 <h2 id="conditions-match-and-loops">Conditions, match, and loops</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">grade</span><span>(</span><span style="color: #C18401;">Int</span><span> score) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">    match</span><span> {</span></span>
@@ -230,6 +260,9 @@ runs, in braces, and <code>any</code> is the remainder. A <code>match</code> tha
 member does not count as returning on every path, so when its arms return,
 write the last member as <code>any</code>.</p>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">    for</span><span> i </span><span style="color: #A626A4;">in</span><span style="color: #4078F2;"> range</span><span>(</span><span style="color: #986801;">3</span><span>) { </span><span style="color: #4078F2;">print</span><span>(i) }             </span><span style="color: #A0A1A7;font-style: italic;">// 0, 1, 2</span></span>
@@ -251,6 +284,9 @@ arm, act on the innermost loop, and <code>break name</code> or <code>continue na
 the loop labelled <code>name:</code>.</p>
 <h2 id="structs-methods-and-enums">Structs, methods, and enums</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #C18401;">Point</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">    Int</span><span> x</span></span>
@@ -285,6 +321,9 @@ through a nullable field, an array, or a dictionary, such as
 <code>Node? next = none</code>.</p>
 <h2 id="arrays">Arrays</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">    Int</span><span>[] xs = [</span><span style="color: #986801;">3</span><span>, </span><span style="color: #986801;">1</span><span>, </span><span style="color: #986801;">2</span><span>]</span></span>
@@ -324,6 +363,9 @@ copy the whole value, so repeating them on a large value takes quadratic
 time: collect strings in an array for <code>join</code>.</p>
 <h2 id="strings">Strings</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">    String</span><span>[] names = []</span></span>
@@ -361,6 +403,9 @@ raises <code>Malformed!</code> for other text, such as <code>" 5"</code>.</li>
 </ul>
 <h2 id="dictionaries-and-nullable-values">Dictionaries and nullable values</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span>    [</span><span style="color: #C18401;">String</span><span>: </span><span style="color: #C18401;">Int</span><span>] ages = [</span><span style="color: #50A14F;">&quot;ada&quot;</span><span>: </span><span style="color: #986801;">36</span><span>]</span></span>
@@ -387,6 +432,9 @@ have no fixed order. <code>T?</code> holds a <code>T</code> or <code>none</code>
 function, so a later <code>v ?? 0</code> is rejected there.</p>
 <h2 id="errors">Errors</h2>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span>Low! { </span><span style="color: #C18401;">Int</span><span> n }</span></span>
 <span class="giallo-l"><span>High! {}</span></span>
@@ -494,6 +542,9 @@ the call changed nothing, and <code>Unverified!</code> means a write may or may 
 happened. This example constructs <code>Unavailable!</code> itself to stand in for a
 failing service, so it runs only as <code>rcrun --debug</code>.</p>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #C18401;">@Weather</span><span> {}</span></span>
 <span class="giallo-l"></span>
@@ -519,7 +570,8 @@ first 70 percent of the budget, and a later one fails at once with
 with <code>Cancelled!</code>, not <code>Unverified!</code>. Enforce time limits through this
 budget and its errors, not by timing calls.</p>
 <h2 id="futures">Futures</h2>
-<p>A call of a service method starts where it is written, and the program
+<p>A service call does not hold up the statements after it. It is sent when
+the program reaches it, or earlier in the loops below, and the program
 waits for its result at the first use of the value.</p>
 <ul>
 <li>Storing a result in a variable or an array element, or appending it to an
@@ -527,29 +579,45 @@ array, does not wait when the target has the result's type, but a <code>T?</code
 target for a <code>T</code> result waits. <code>count(xs)</code> of an array of results does
 not wait either. Every other use waits, such as a dictionary entry, a
 field, arithmetic, <code>if</code>, an argument of another call, and <code>print</code>.</li>
-<li>A use waits for its call and every call started before it, and so does a
-call of a function value. So of two failed calls the program sees the
-earlier one, and a loop whose body starts a call and also uses its result
-or calls a function value runs its calls in sequence. Collect the results
-in an array in one loop and use them in a second loop.</li>
-<li>A local routine whose body calls services, writes no output, has no
-<code>for</code> loop without <code>in</code>, and does not call itself, also through other
-routines, starts at its call in the same way, so a routine for one item,
-which may use its results and handle their failures, can be called for
-every item and the calls run together.</li>
+<li>A use waits for its call and every call sent before it, so of two failed
+calls the program sees the earlier one.</li>
+<li><code>print</code>, <code>r::Clock.sleep</code>, and a call of a function value wait for every
+call sent so far. Inside a service method they do not order the calls of
+its caller.</li>
+<li>A <code>for ... in</code> loop whose body holds none of those three sends the calls
+of all its iterations together, and each iteration uses its results in
+turn. This applies to a call whose arguments are the loop variable,
+literals, and variables that the loop does not assign. A call that takes
+a result as an argument is sent when its iteration reaches it, so such
+calls run in sequence across iterations.</li>
+<li>Several dependent calls for one item therefore go in a local routine. A
+routine that calls services and holds no <code>print</code>, sleep, call of a
+function value, closure, assignment to a parameter, <code>for</code> loop without
+<code>in</code>, or call of itself, also through other routines, starts like a
+service call, so calling it for every item runs the items together.</li>
+<li>A loop that prints each result runs its calls in sequence. To parallelise
+them, collect the results in an array in one loop and print them in a
+second.</li>
 <li>A call's failure is raised at the call's statement, and only a handler
 there catches it; an arm on a later use that nothing else selects is
 rejected with <code>handle.dead-arm</code>.</li>
 <li>A handler whose arms are each a literal, a constant, or a variable, such
 as <code>handle Low! =&gt; 0</code>, or only return one, as in
 <code>handle Low! =&gt; { return 0 }</code>, does not wait, so a stored marker can
-stand for a failure. Any other arm, such as an f-string, waits.</li>
+stand for a failure. Any other arm that can catch a failure of the call,
+such as an f-string, makes the call wait.</li>
 <li>Leaving a routine waits for every call written before the exit and
-cancels every call written after it.</li>
-<li>A call with a side effect also starts early, so to start a call only after
-an earlier call has succeeded, use the earlier result first, as in an <code>if</code>.</li>
+cancels every later one, and <code>continue</code> and <code>break</code> cancel the calls that
+the loop sent ahead for the statements they skip. A cancelled call may
+have started, so a service method can run for an item that the loop then
+skips.</li>
+<li>A call starts only after an earlier call has succeeded when it takes that
+call's result as an argument or stands inside an <code>if</code> on that result.</li>
 </ul>
 <figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span>Low!</span></span>
 <span class="giallo-l"></span>
@@ -568,12 +636,10 @@ an earlier call has succeeded, use the earlier result first, as in an <code>if</
 <span class="giallo-l"><span>}</span></span>
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    Int</span><span>[] sums = []</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    for</span><span> id </span><span style="color: #A626A4;">in</span><span> [</span><span style="color: #986801;">1</span><span>, </span><span style="color: #986801;">2</span><span>, </span><span style="color: #986801;">3</span><span>] {</span></span>
-<span class="giallo-l"><span>        sums =</span><span style="color: #4078F2;"> append</span><span>(sums, </span><span style="color: #4078F2;">reading</span><span>(id))</span></span>
-<span class="giallo-l"><span>    }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">    Int</span><span> total =</span><span style="color: #986801;"> 0</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    for</span><span> s </span><span style="color: #A626A4;">in</span><span> sums { total += s }</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">    for</span><span> id </span><span style="color: #A626A4;">in</span><span> [</span><span style="color: #986801;">1</span><span>, </span><span style="color: #986801;">2</span><span>, </span><span style="color: #986801;">3</span><span>] {</span></span>
+<span class="giallo-l"><span>        total +=</span><span style="color: #4078F2;"> reading</span><span>(id)</span></span>
+<span class="giallo-l"><span>    }</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">    print</span><span>(total)</span></span>
 <span class="giallo-l"><span style="color: #C18401;">    Int</span><span> bad =</span><span style="color: #4078F2;"> reading</span><span>(</span><span style="color: #986801;">9</span><span>) </span><span style="color: #A626A4;">handle</span><span> Low! =&gt; -</span><span style="color: #986801;">1</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">    print</span><span>(bad)</span></span>
@@ -606,10 +672,11 @@ variable, an array, or a dictionary.</li>
       </article>
     </div>
   </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

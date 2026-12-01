@@ -6,6 +6,9 @@
   <title>Try Ritchie — Browser playground</title>
   <meta name="description" content="Write and run a single-file Ritchie program in the browser playground.">
   <link rel="canonical" href="https://ritchie.dev/playground/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ritchie">
   <meta property="og:title" content="Try Ritchie — Browser playground">
@@ -48,89 +51,86 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
-  <link rel="stylesheet" href="https://ritchie.dev/assets/playground.css?h=a33f2b26d5b2a1568a8f">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/playground.css?h=66d138b391a4407b5f43">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2"></script>
   <script src="https://ritchie.dev/playground/examples.js?h=5baf17d800ed5274b3fd" defer></script>
-  <script src="https://ritchie.dev/playground/app.js?h=2fa4b0ff545776ba4076" defer></script>
+  <script src="https://ritchie.dev/playground/highlight.js?h=685f97185f4ec66f8c1d" defer></script>
+  <script src="https://ritchie.dev/playground/app.js?h=0556ae29b7bfff76cfa6" defer></script>
 </head>
 <body class="playground-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Vision</a>
+        <a href="/preview/">Preview</a>
         <a href="/playground/" aria-current="page">Playground</a>
-        <a href="/tech/">Tech</a>
+        <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
 <main id="content" class="playground-main">
 <header class="playground-intro">
 <div class="shell">
 <p class="eyebrow">Run Ritchie</p>
 <h1>Try the Language.</h1>
+<div class="playground-intro-text">
 <p class="lede">Start with an example or write your own Ritchie program, then run it right here.</p>
 <p class="playground-skill-link">Prefer a guided introduction? <a href="/skill/">Get the Ritchie Skill for your coding agent.</a></p>
 </div>
+</div>
 </header>
-<div class="shell playground-workspace">
-<section class="playground-editor-panel" aria-labelledby="source-title">
-<div class="playground-panel-heading">
-<h2 id="source-title">Source</h2>
-<label>
-<span class="visually-hidden">Example</span>
-<select id="examples" aria-label="Choose an example"></select>
-</label>
-</div>
-<label class="playground-editor">
-<span class="line-number" aria-hidden="true">
-<span id="line-number-content" class="line-number-content">1</span>
-</span>
-<span class="source-stack">
-<span id="source-highlights" class="source-highlights" aria-hidden="true"></span>
-<textarea id="source" wrap="off" spellcheck="false" aria-label="Ritchie source"></textarea>
-</span>
-</label>
-<div class="playground-actions">
-<span class="playground-shortcut">⌘/Ctrl + Enter</span>
-<button id="run" type="button">Run program</button>
-</div>
-</section>
-<section class="playground-result-panel" aria-labelledby="result-title" aria-live="polite">
-<div class="playground-panel-heading">
-<h2 id="result-title">Result</h2>
-<span id="duration"></span>
-</div>
-<div id="outcome" class="outcome idle">Ready</div>
+<div class="shell playground-shell">
+<section class="code-window playground" aria-label="Ritchie playground">
+<div class="code-window-bar playground-source-bar"><span class="code-window-file"><label class="visually-hidden" for="examples">Example</label><select id="examples"></select></span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+<button id="run" class="bar-key run-key" type="button" title="Run program (⌘/Ctrl + Enter)"><span>Run</span></button></div>
+<pre class="giallo playground-code"><span class="playground-stack"><code id="source-code" aria-hidden="true"></code><textarea id="source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ritchie source"></textarea></span></pre>
+<div class="playground-output">
+<div class="playground-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">
 <div id="diagnostics" class="diagnostics" hidden></div>
-<pre id="terminal" class="terminal" aria-label="Program output"><span class="muted">Output will appear here.</span></pre>
-<p id="revision" class="revision"></p>
-</section>
+<div id="terminal" class="terminal"><span class="muted">Output will appear here.</span></div>
 </div>
-<section id="topology-panel" class="shell playground-topology" aria-labelledby="topology-title" hidden>
-<div class="playground-panel-heading topology-heading">
-<h2 id="topology-title">Compiler-derived program topology</h2>
+<p class="playground-status"><span id="outcome" class="outcome">Ready</span><span id="duration"></span><span id="revision"></span></p>
+</div>
+<div class="topology-slot">
+<figure class="topology-glass" data-state="peek" aria-labelledby="topology-title">
+<button class="topology-grip" type="button" aria-expanded="false" aria-controls="topology-sheet"><svg class="topology-grip-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><clipPath id="topology-grip-tip"><path d="M0.10 12.00 17.95 1.69V22.31z"/></clipPath><circle cx="12" cy="12" r="11.75"/><path class="topology-grip-ribs" clip-path="url(#topology-grip-tip)" d="M1.30 10.85V13.15M3.10 9.81V14.19M4.90 8.77V15.23M6.70 7.73V16.27M8.50 6.69V17.31M10.30 5.65V18.35M12.10 4.61V19.39M13.90 3.57V20.43M15.70 2.53V21.47M17.50 1.49V22.51"/></svg><span id="topology-title">Topology</span></button>
+<div id="topology-sheet" class="topology-sheet">
 <p id="topology-summary" class="topology-summary"></p>
-</div>
 <div id="topology-canvas" class="topology-canvas"></div>
-<p class="topology-note">Arrows point from caller to callee across service endpoints. The playground runs services as independent goroutines on the local monolith target.</p>
+</div>
+</figure>
+</div>
 </section>
+</div>
 </main>
+<script type="application/json" id="ritchie-grammar">{"$schema":"https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json","name":"Ritchie","patterns":[{"include":"#comments"},{"include":"#strings"},{"match":"(?<!\\w)(?:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[-+]\\d{2}:\\d{2})|d(?:\\d{4}|[-+]\\d{6})-\\d{2}-\\d{2}|t\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?|\\d[\\d_]*(?:ns|us|ms|s|m|h|d)(?:\\d[\\d_]*(?:ns|us|ms|s|m|h|d))*|0x[0-9a-fA-F][0-9a-fA-F_]*|0o[0-7][0-7_]*|0b[01][01_]*|\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][-+]?\\d[\\d_]*)?)(?!\\w)","name":"constant.numeric.ri"},{"match":"\\$[A-Z][A-Za-z0-9]*","name":"entity.name.class.ri"},{"match":"@[A-Z][A-Za-z0-9]*","name":"support.class.ri"},{"match":"(?<![\\w)\\]])%[A-Z][A-Za-z0-9]*","name":"entity.name.type.projection.ri"},{"match":"(?<![\\w)\\]])%[a-z][A-Za-z0-9_]*","name":"entity.name.function.query.ri"},{"match":"\\b[A-Z][A-Za-z0-9]*!(?!=)","name":"entity.name.exception.ri"},{"match":"\\b(?:and|any|break|case|continue|contract|create|else|for|handle|if|in|is|match|not|or|return|then|unique|where|self)\\b","name":"keyword.control.ri"},{"match":"\\b(?:true|false|none)\\b","name":"constant.language.ri"},{"match":"\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b","name":"constant.other.ri"},{"match":"\\b[A-Z][A-Za-z0-9]*\\b","name":"entity.name.type.ri"},{"match":"\\b[a-z][A-Za-z0-9_]*(?=\\s*\\()","name":"entity.name.function.ri"},{"match":"=>|->|::|==|!=|<=|>=|\\+=|-=|\\*=|/=|[-+*/%<>=?|#]","name":"keyword.operator.ri"}],"repository":{"comments":{"patterns":[{"begin":"//","end":"$","name":"comment.line.double-slash.ri"},{"begin":"/\\*","end":"\\*/","name":"comment.block.ri","patterns":[{"include":"#comments"}]}]},"strings":{"patterns":[{"begin":"f?\"","end":"\"","name":"string.quoted.double.ri","patterns":[{"match":"\\\\(?:[ntr0\"\\\\{}]|u\\{[0-9a-fA-F]+\\})","name":"constant.character.escape.ri"},{"begin":"\\{","end":"\\}","name":"meta.interpolation.ri"}]},{"begin":"f?`","end":"`","name":"string.quoted.other.ri","patterns":[{"begin":"\\{","end":"\\}","name":"meta.interpolation.ri"}]}]}},"scopeName":"source.ri"}</script>
 
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

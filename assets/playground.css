@@ -1,151 +1,189 @@
-.playground-main {
-  padding-bottom: clamp(4rem, 8vw, 7rem);
+/* The introduction is on a pane of frosted glass like the other pages'
+   heroes (see "The writing on each textured hero" in site.css), with less
+   padding: the tape label above, and the title with the description to its
+   right, on wide windows. */
+.playground-intro {
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1rem, 2vw, 1.5rem);
 }
 
-.playground-intro {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+.playground-intro > .shell {
+  padding: 1.25rem clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
+}
+
+.playground-intro .eyebrow {
+  margin-bottom: 0.75rem;
 }
 
 .playground-intro h1 {
-  max-width: none;
-  font-size: clamp(3.8rem, 8vw, 6.5rem);
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
 }
 
 .playground-intro .lede {
-  margin-top: 1rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
 }
 
 .playground-skill-link {
-  margin: 0.8rem 0 0;
+  margin: 0.3rem 0 0;
   color: var(--muted);
 }
 
-.playground-workspace {
+/* The playground is one appliance: a code window (see "A code window is a
+   screen set into a bezel" in site.css) extended into a chassis that holds
+   a second screen as well. Its title bar is the code window's, with the
+   example picker as the file-name display and the Run key beside the copy
+   key (see "The keys at the right of a code window's title bar" in
+   site.css). Under it, the editor is the code window's screen, and under
+   that is a short dark screen for the program's output. The program's
+   topology is drawn on a sheet of glass that rests at the editor's right
+   side and slides over the editor when a run finds services (see "The topology is drawn on a sheet of glass").
+   The appliance is as wide as the page; on windows at least 900 pixels
+   wide (see the media query at the end) it also fills the window's
+   height. */
+.playground {
+  /* The width of the topology glass's grip, which the editor leaves room
+     for at the right of its lines. */
+  --grip: 26px;
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "source-bar"
+    "code"
+    "output";
 }
 
-.playground-editor-panel {
+.playground-source-bar {
+  grid-area: source-bar;
+}
+
+/* The file-name display is a <select>: it shows the chosen example's file
+   name, with a chevron at its right, and opens the list of examples. */
+.playground-source-bar .code-window-file {
+  padding: 0;
+}
+
+.playground-source-bar select {
+  display: block;
+  width: 100%;
   min-width: 0;
-  border-right: 1px solid var(--line);
-}
-
-.playground-panel-heading {
-  display: flex;
-  min-height: 3.4rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--code-2);
-}
-
-.playground-panel-heading h2 {
   margin: 0;
-  font-family: "Iosevka Term", ui-monospace, monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0.3rem 1.8rem 0.3rem 0.6rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) right 0.95rem center / 5px 5px no-repeat,
+    linear-gradient(135deg, currentColor 50%, transparent 50%) right 0.65rem center / 5px 5px no-repeat;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-overflow: ellipsis;
+  text-shadow: inherit;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.playground-panel-heading select {
-  max-width: 14rem;
-  padding: 0.38rem 0.65rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
+.playground-source-bar select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.playground-source-bar option {
   background: var(--paper-raised);
   color: var(--ink);
-  font-size: 0.95rem;
+  text-shadow: none;
 }
 
-.playground-editor {
-  container-type: inline-size;
-  position: relative;
+/* The editor. The screen is the code window's <pre>, which scrolls. In it,
+   the highlighted source (a <code> marked up like a highlighted code
+   block, so site.css draws it exactly as it draws one) and the <textarea>
+   that is edited occupy the same grid cell, so the textarea always has the
+   size of the highlighted source and never scrolls on its own; the two
+   scroll together with the screen and need no script to stay aligned.
+   The textarea's text is transparent and it lies under the highlighted
+   source, so its caret and selection show through, and the highlighted
+   source lets pointer events through to it. The textarea's left padding
+   is the width of the line-number gutter, which has room for --digits
+   digits. The selectors name the <pre> and the chassis, to take
+   precedence over site.css's rules for code windows. */
+.playground pre.playground-code {
+  grid-area: code;
+  box-shadow: 1px -1px 0 var(--screen-lip);
+  height: calc(16lh + 2 * var(--code-padding-block));
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  cursor: text;
+}
+
+.playground-code:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.playground-stack {
+  --code-padding-inline: clamp(0.6rem, 2cqi, 1rem);
+
   display: grid;
-  grid-template-columns: 2.7rem minmax(0, 1fr);
-  min-height: 370px;
-  background: var(--code);
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
 }
 
-.playground-editor .line-number {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 2.7rem;
-  overflow: hidden;
-  border-right: 1px solid var(--line);
-  color: var(--code-muted);
-  font-size: 0;
-  line-height: 0;
+.playground-stack > code,
+.playground-stack > textarea {
+  grid-area: 1 / 1;
+  padding: var(--code-padding-block) calc(var(--code-padding-inline) + 1ch + var(--grip)) var(--code-padding-block) var(--code-padding-inline);
 }
 
-.playground-editor .line-number-content {
-  display: block;
-  width: 100%;
-  padding: 1rem 0.8rem;
-  font: min(0.9rem, calc(4cqi - 0.132rem))/1.65 "Iosevka Term", ui-monospace, monospace;
-  text-align: right;
-  white-space: pre;
-  will-change: transform;
-}
-
-.playground-editor .source-stack {
-  position: relative;
-  grid-column: 2;
-  display: block;
-  min-width: 0;
-  min-height: 370px;
-}
-
-.playground-editor .source-highlights,
-.playground-editor textarea {
-  width: 100%;
-  min-height: 370px;
-  border: 0;
-}
-
-.playground-editor .source-highlight-line,
-.playground-editor textarea {
-  font: min(0.9rem, calc(4cqi - 0.132rem))/1.65 "Iosevka Term", ui-monospace, monospace;
-  tab-size: 2;
-  white-space: pre;
-  overflow-wrap: normal;
-}
-
-.playground-editor textarea {
-  padding: 1rem;
-}
-
-.playground-editor .source-highlights {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  color: transparent;
-  font-size: 0;
-  line-height: 0;
+.playground-stack > code {
+  z-index: 1;
   pointer-events: none;
 }
 
-.playground-editor .source-highlight-line {
-  position: absolute;
-  right: 0;
-  left: 0;
+.playground-code .giallo-l {
   display: block;
 }
 
-.playground-editor .source-highlight-text {
-  position: absolute;
-  top: 0;
-  white-space: pre;
+.playground .playground-code .giallo-l::before {
+  min-width: calc(var(--digits, 2) * 1ch);
 }
 
-.playground-editor .source-highlight-line.error-line {
+.playground-stack > textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding-left: calc(var(--code-padding-inline) + var(--digits, 2) * 1ch + 1.1em + 1px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--code-text);
+  font: inherit;
+  letter-spacing: inherit;
+  tab-size: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+  -webkit-text-fill-color: transparent;
+}
+
+.playground-stack > textarea::selection {
+  background: var(--selection);
+  color: transparent;
+}
+
+/* A line the compiler reported an error on is banded, and the reported
+   span is underlined with a wavy line. */
+.playground-code .giallo-l.error-line {
   background: linear-gradient(
     to bottom,
     transparent 18%,
@@ -154,190 +192,243 @@
   );
 }
 
-.playground-editor .source-error-span {
+.playground-code .source-error-span {
   text-decoration: underline wavy var(--rust-dark) 1.25px;
   text-underline-offset: 0.3em;
 }
 
-.playground-editor textarea {
-  position: relative;
-  z-index: 1;
-  display: block;
-  resize: vertical;
-  outline: 0;
-  background: transparent;
-  color: var(--code-text);
-  caret-color: var(--ink);
-}
-
-.playground-editor textarea.source-line-height-probe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 10rem;
-  height: 0;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  visibility: hidden;
-  resize: none;
-  pointer-events: none;
-}
-
-.playground-editor textarea:focus {
-  box-shadow: inset 0 0 0 2px var(--focus-ring);
-}
-
-.playground-actions {
+/* The output screen: a short dark screen recessed into the bezel like the
+   editor, dark in both themes and so with the faint glare of a dark screen.
+   It shows the compiler's diagnostics and then what the program printed,
+   which scroll when there is more, above one line, under a faint rule,
+   that describes the last run: its outcome, its duration and the
+   compiler's revision, or "Ready" before the first run. The screen, its
+   colours and its status line are shared with the code windows' output
+   screens (see "The output screens" in site.css). */
+.playground-output {
+  grid-area: output;
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1rem;
-  padding: 0.8rem 1rem;
-  border-top: 1px solid var(--line);
-  background: var(--paper-raised);
+  height: calc(7lh + 1.6rem);
+  margin-top: 10px;
+  flex-direction: column;
 }
 
-.playground-shortcut,
-#duration,
-.revision {
-  color: var(--muted);
-  font-size: 0.82rem;
+.playground-output-text {
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem 1rem 0.5rem;
 }
 
-.playground-actions button {
-  min-height: 42px;
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--button-bg);
-  border-radius: 4px;
-  background: var(--button-bg);
-  color: var(--button-fg);
-  font-weight: 700;
-  cursor: pointer;
+.playground-status {
+  flex: none;
+  padding: 0.3rem 1rem 0.45rem;
 }
 
-.playground-actions button:hover {
-  border-color: var(--button-hover-bg);
-  background: var(--button-hover-bg);
-  color: var(--button-hover-fg);
-}
-
-.playground-actions button:disabled {
-  cursor: wait;
-  opacity: 0.62;
-}
-
-.playground-result-panel {
-  min-width: 0;
-}
-
-.playground-result-panel .outcome {
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.playground-result-panel .outcome.completed {
-  color: var(--success-fg);
-  background: var(--success-bg);
-}
-
-.playground-result-panel .outcome.rejected,
-.playground-result-panel .outcome.runtime_error,
-.playground-result-panel .outcome.compiler_failure,
-.playground-result-panel .outcome.service_error {
-  color: var(--error-fg);
-  background: var(--error-bg);
-}
-
-.playground-result-panel .outcome.timed_out,
-.playground-result-panel .outcome.output_limit {
-  color: var(--warning-fg);
-  background: var(--warning-bg);
-}
-
-.playground-result-panel .terminal {
-  min-height: 300px;
-  max-height: 470px;
-  margin: 0;
-  overflow: auto;
-  padding: 1rem;
-  background: var(--terminal-bg);
+.playground-status .outcome {
   color: var(--terminal-text);
-  font: 0.85rem/1.6 "Iosevka Term", ui-monospace, monospace;
+}
+
+.playground-status span:not(:empty) ~ span:not(:empty)::before {
+  content: " · ";
+}
+
+.playground-output .terminal {
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.playground-result-panel .muted {
+.playground-output .muted {
   color: var(--terminal-muted);
 }
 
-.playground-result-panel .diagnostics {
-  display: grid;
-  gap: 1px;
-  border-bottom: 1px solid var(--line);
-  background: var(--line);
+.playground-output .diagnostic {
+  display: flex;
+  gap: 1ch;
+  margin-bottom: 0.4rem;
+  color: #ff9d9d;
 }
 
-.playground-result-panel .diagnostic {
-  display: grid;
-  grid-template-columns: minmax(7rem, auto) 1fr;
-  gap: 1rem;
-  padding: 0.7rem 1rem;
-  background: var(--diagnostic-bg);
-  font-size: 0.9rem;
+.playground-output .diagnostic strong {
+  flex: none;
+  font-weight: 400;
+  opacity: 0.8;
 }
 
-.playground-result-panel .diagnostic strong {
-  color: var(--rust-dark);
-}
-
-.playground-result-panel .revision {
-  margin: 0;
-  padding: 0.65rem 1rem;
-}
-
-.playground-topology {
-  margin-top: 1.25rem;
+/* The topology is drawn on a sheet of glass, with no frame, that lies over
+   the right side of the editor's screen, where lines of code are least
+   likely to reach. The glass is translucent and blurs the code behind it,
+   and casts a soft shadow on the screen to its left. Along its left side
+   is a frosted grip with "Topology" printed up it, under a ribbed triangle
+   in a circle, which points the way the glass will move when the grip is
+   pressed: out over the code while the glass is pushed back, and back in
+   while it is out. The triangle fills the circle, its corners on the
+   circle's line, and it has no outline: it is drawn as ribs across it,
+   like the ridges of a nail file. The circle is 16 pixels across, about
+   twice the height of the label's capitals, so that it does not outweigh
+   the label. It turns through 180 degrees as the glass slides, taking as
+   long as the slide. The glass rests pushed back, with only its grip
+   showing at the screen's right side, and slides out over the code when a
+   run finds services. Pressing the grip, or Escape, pushes it back, and
+   pressing the grip again brings it out. When a run starts, or another
+   example is chosen, the glass is pushed back. static/playground/app.js
+   sets the state in data-state: "peek" or "out". The editor leaves room
+   for the grip at the right of its lines, so that the end of a long line
+   can be scrolled clear of it. The slot is a box over the screen, rounded
+   like it, that clips the glass to the screen; it lets pointer events
+   through to the editor, and the glass takes them. The glass lies under
+   the frame, between it and the screen: the slot's ::after draws the
+   screen's recess, the shadow the frame casts inside the screen's top and
+   right edges and the thin edge all round, over the glass, so the glass
+   slides in from under the frame's edge with the frame's shadow on it. The
+   editor's <pre> draws only the lip outside the screen, so that the recess
+   is drawn once, over the code and the glass alike. The glass's own shadow
+   on the code has a sharper, darker part close to its edge as well as a
+   soft one, because it lies close above the code. */
+.topology-slot {
+  position: relative;
+  z-index: 1;
+  grid-area: code;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow);
+  border-radius: 6px;
+  pointer-events: none;
 }
 
-.playground-topology[hidden] {
-  display: none;
+.topology-slot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset -2px 2px 5px var(--screen-shade),
+    inset 0 0 0 1px var(--screen-edge);
+  content: "";
 }
 
-.playground-topology .topology-heading {
-  align-items: flex-end;
-}
+.topology-glass {
+  --sheet: linear-gradient(200deg, rgb(255 255 255 / 64%), rgb(250 246 252 / 46%));
+  --sheet-edge: rgb(255 255 255 / 90%);
+  --sheet-grip: rgb(255 255 255 / 40%);
+  --sheet-shadow: rgb(30 20 45 / 26%);
+  --sheet-shadow-near: rgb(30 20 45 / 32%);
+  --slide: 550ms cubic-bezier(0.3, 0.7, 0.2, 1);
 
-.playground-topology .topology-summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: min(30rem, 100% - 2.5rem);
   margin: 0;
-  color: var(--muted);
-  font-size: 0.86rem;
-  text-align: right;
+  translate: calc(100% - var(--grip)) 0;
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(5px) saturate(1.2);
+  backdrop-filter: blur(5px) saturate(1.2);
+  box-shadow:
+    inset 1px 0 0 var(--sheet-edge),
+    -3px 1px 3px -1px var(--sheet-shadow-near),
+    -12px 0 20px -12px var(--sheet-shadow);
+  pointer-events: auto;
+  transition: translate var(--slide);
 }
 
+.topology-glass[data-state="out"] {
+  translate: 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .topology-glass {
+    --sheet: linear-gradient(200deg, rgb(74 82 104 / 58%), rgb(38 44 58 / 52%));
+    --sheet-edge: rgb(255 255 255 / 16%);
+    --sheet-grip: rgb(255 255 255 / 7%);
+    --sheet-shadow: rgb(0 0 0 / 60%);
+    --sheet-shadow-near: rgb(0 0 0 / 70%);
+  }
+}
+
+.topology-grip {
+  display: flex;
+  flex: none;
+  width: var(--grip);
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 0;
+  border-right: 1px solid var(--sheet-edge);
+  background: var(--sheet-grip);
+  color: var(--code-muted);
+  cursor: pointer;
+  font: 0.68rem/1 "Iosevka Term", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.topology-grip span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.topology-grip-arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate var(--slide);
+}
+
+/* The circle is faint: its line is a third of a pixel wide (0.5 of the
+   drawing's 24 units at 16 pixels) and half as dark as the ribs. The
+   triangle's corners reach into the line, so that they end under it. */
+.topology-grip-arrow circle {
+  stroke-opacity: 0.5;
+  stroke-width: 0.5;
+}
+
+.topology-grip-ribs {
+  stroke-linecap: butt;
+  stroke-width: 0.9;
+}
+
+.topology-glass[data-state="out"] .topology-grip-arrow {
+  rotate: 180deg;
+}
+
+.topology-grip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.topology-sheet {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.topology-summary {
+  margin: 0;
+  padding: 0.7rem 1rem 0;
+  color: var(--code-muted);
+  font: 0.72rem/1.4 "Iosevka Term", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+/* The drawing is scaled down, keeping its proportions, until it fits the
+   sheet's width and the height left below the counts. */
 .topology-canvas {
-  min-height: 10rem;
-  max-height: 38rem;
-  overflow: auto;
-  padding: 1rem;
-  background:
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    var(--code);
-  background-size: 24px 24px;
+  flex: 1;
+  min-height: 0;
+  padding: 0.75rem 1rem;
 }
 
 .topology-svg {
-  width: auto;
+  display: block;
+  width: 100%;
   max-width: none;
-  margin: 0 auto;
+  height: 100%;
   color: var(--ink);
 }
 
@@ -346,7 +437,6 @@
   stroke: var(--line-strong);
   stroke-linecap: round;
   stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
 }
 
 .topology-arrow {
@@ -396,53 +486,67 @@
   font-size: 11px;
 }
 
-.topology-note {
-  margin: 0;
-  padding: 0.7rem 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-@media (max-width: 820px) {
-  .playground-workspace {
-    grid-template-columns: 1fr;
+/* Wide windows: the page fitted to the window. The page is a grid whose
+   second row, the playground, takes the height the introduction leaves
+   below the header, down to a minimum below which the page scrolls
+   instead; a grid's flexible row grows to fill the grid's minimum height,
+   which a flex item would not do, because the page's height is a minimum
+   and not a definite height. --header-h is the header's height, which
+   static/assets/calliper.js sets. Because the page's height is a minimum,
+   the grid sizes that row from the content's full height, which for a long
+   program in the editor is far more than the window; so the playground has
+   size containment, which makes its height count as its minimum height
+   when the row is sized, and it then stretches to the row's height. */
+@media (min-width: 900px) {
+  .playground-main {
+    display: grid;
+    min-height: calc(100dvh - var(--header-h, 72px));
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: 1.25rem;
   }
 
-  .playground-editor-panel {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .playground-shell {
+    display: grid;
+  }
+
+  .playground-intro > .shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .playground-intro .eyebrow {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .playground-intro .lede {
+    margin-top: 0;
+  }
+
+  .playground {
+    contain: size;
+    min-height: 30rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .playground pre.playground-code {
+    height: auto;
   }
 }
 
 @media (max-width: 620px) {
-  .playground-intro {
-    padding-top: 3rem;
+  .playground pre.playground-code {
+    height: calc(14lh + 2 * var(--code-padding-block));
   }
+}
 
-  .playground-editor,
-  .playground-editor .source-stack,
-  .playground-editor .source-highlights,
-  .playground-editor textarea {
-    min-height: 300px;
-  }
-
-  .playground-shortcut {
-    display: none;
-  }
-
-  .playground-result-panel .diagnostic {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-  }
-
-  .playground-topology .topology-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .playground-topology .topology-summary {
-    text-align: left;
+@media print {
+  .playground pre.playground-code,
+  .playground-output,
+  .playground-output-text {
+    height: auto;
+    overflow: visible;
   }
 }

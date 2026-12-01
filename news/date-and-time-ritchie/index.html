@@ -7,6 +7,9 @@
   <meta name="description" content="Ritchie aims for greater cross-application compatibility with built-in temporal types">
   <meta name="author" content="Tahir Hashmi">
   <link rel="canonical" href="https://ritchie.dev/news/date-and-time-ritchie/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ritchie">
   <meta property="og:title" content="Date and Time in Ritchie, and More...">
@@ -82,27 +85,38 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Vision</a>
+        <a href="/preview/">Preview</a>
         <a href="/playground/">Playground</a>
-        <a href="/tech/">Tech</a>
+        <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -119,11 +133,11 @@
         <strong>On this page</strong>
 
         <ol>
-          <li><a href="#instants-civil-dates-and-times-of-day"><span class="toc-index" aria-hidden="true">01.</span><span>Instants, Civil Dates and Times of Day</span></a></li>
-          <li><a href="#adaptive-duration-precision"><span class="toc-index" aria-hidden="true">02.</span><span>Adaptive Duration Precision</span></a></li>
-          <li><a href="#temporal-safety-features"><span class="toc-index" aria-hidden="true">03.</span><span>Temporal Safety Features</span></a></li>
-          <li><a href="#reading-the-clock"><span class="toc-index" aria-hidden="true">04.</span><span>Reading the Clock</span></a></li>
-          <li><a href="#random-numbers"><span class="toc-index" aria-hidden="true">05.</span><span>Random Numbers</span></a></li>
+          <li><a href="#instants-civil-dates-and-times-of-day">Instants, Civil Dates and Times of Day</a></li>
+          <li><a href="#adaptive-duration-precision">Adaptive Duration Precision</a></li>
+          <li><a href="#temporal-safety-features">Temporal Safety Features</a></li>
+          <li><a href="#reading-the-clock">Reading the Clock</a></li>
+          <li><a href="#random-numbers">Random Numbers</a></li>
         </ol>
 
       </aside>
@@ -145,7 +159,9 @@
 <h2 id="instants-civil-dates-and-times-of-day">Instants, Civil Dates and Times of Day</h2>
 <p>A quick tour:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>time.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">time.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="time.ri"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  DateTime</span><span> promised =</span><span style="color: #986801;"> 2026-10-09T09:00:00+05:30</span></span>
@@ -182,7 +198,9 @@
 <h2 id="adaptive-duration-precision">Adaptive Duration Precision</h2>
 <p>A <code>Duration</code> is always eight bytes, and it picks its precision from its size. Up to about 146 years it counts nanoseconds. Beyond that it counts milliseconds, which extends its range to about 146 million years. <code>highRes()</code> and <code>lowRes()</code> report which precision a value is using.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>duration.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">duration.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="duration.ri"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Duration</span><span> third =</span><span style="color: #986801;"> 1ms</span><span> /</span><span style="color: #986801;"> 3</span></span>
@@ -205,7 +223,9 @@
 <h2 id="temporal-safety-features">Temporal Safety Features</h2>
 <p>Date and time bugs tend to show up late, on the last day of a month or on 29 February. Ritchie catches as many of them as it can before the program runs. A literal must be a real calendar date, time or offset, and arithmetic must make sense for the types involved, so these lines don't compile:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>mistakes.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">mistakes.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="mistakes.ri"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Date</span><span> due =</span><span style="color: #986801;"> d2026-02-30</span></span>
@@ -220,7 +240,9 @@
 <h2 id="reading-the-clock">Reading the Clock</h2>
 <p>The standard library's <code>r::Clock</code> reads the current time:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>clock.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">clock.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="clock.ri"><span class="giallo-l"><span style="color: #4078F2;">openedAt</span><span>(r::</span><span style="color: #C18401;">Clock</span><span> clock) -&gt;</span><span style="color: #C18401;"> DateTime</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  return</span><span> clock.</span><span style="color: #4078F2;">time</span><span>()</span></span>
@@ -242,7 +264,9 @@
 <h2 id="random-numbers">Random Numbers</h2>
 <p>The same release adds <code>r::Random</code>, a pseudorandom generator in the standard library:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>random.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">random.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="random.ri"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span>  r::</span><span style="color: #C18401;">Random</span><span> dice = r::</span><span style="color: #C18401;">Random</span><span>.</span><span style="color: #4078F2;">new</span><span>()</span></span>
@@ -265,10 +289,11 @@
       </article>
     </div>
   </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

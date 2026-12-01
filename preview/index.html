@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Distributed Hello World — Ritchie vision</title>
+  <title>Distributed Hello World — Ritchie preview</title>
   <meta name="description" content="Build a distributed Hello World application and see how Ritchie makes persistence, concurrency and network boundaries part of the program.">
   <link rel="canonical" href="https://ritchie.dev/preview/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ritchie">
-  <meta property="og:title" content="Distributed Hello World — Ritchie Vision">
+  <meta property="og:title" content="Distributed Hello World — Ritchie Preview">
   <meta property="og:description" content="Build a distributed Hello World application and see how Ritchie makes persistence, concurrency and network boundaries part of the program.">
   <meta property="og:url" content="https://ritchie.dev/preview/">
   <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
@@ -18,7 +21,7 @@
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Distributed Hello World — Ritchie Vision">
+  <meta name="twitter:title" content="Distributed Hello World — Ritchie Preview">
   <meta name="twitter:description" content="Build a distributed Hello World application and see how Ritchie makes persistence, concurrency and network boundaries part of the program.">
   <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
   <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
@@ -48,32 +51,43 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/" aria-current="page">Vision</a>
+        <a href="/preview/" aria-current="page">Preview</a>
         <a href="/playground/">Playground</a>
-        <a href="/tech/">Tech</a>
+        <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
   <main id="content">
     <header class="page-hero">
       <div class="shell">
-        <p class="eyebrow">Vision · Distributed Hello World</p>
+        <p class="eyebrow">Preview · Distributed Hello World</p>
         <h1>Hello World, Web Scale.</h1>
         <p class="lede">We will add persistence, concurrency and a network API to the smallest familiar program. The functionality is tiny, but the distributed concerns are not.</p>
       </div>
@@ -84,13 +98,13 @@
         <strong>On this page</strong>
 
         <ol>
-          <li><a href="#local"><span class="toc-index" aria-hidden="true">01.</span><span>Greeting, in a Box</span></a></li>
-          <li><a href="#memory"><span class="toc-index" aria-hidden="true">02.</span><span>Remember a User</span></a></li>
-          <li><a href="#distributed"><span class="toc-index" aria-hidden="true">03.</span><span>Cross the Machine Boundary</span></a></li>
-          <li><a href="#problem"><span class="toc-index" aria-hidden="true">04.</span><span>The Problem</span></a></li>
-          <li><a href="#ritchie"><span class="toc-index" aria-hidden="true">05.</span><span>The Ritchie Program</span></a></li>
-          <li><a href="#deploy"><span class="toc-index" aria-hidden="true">06.</span><span>Build and deploy</span></a></li>
-          <li><a href="#more"><span class="toc-index" aria-hidden="true">07.</span><span>A Bit More…</span></a></li>
+          <li><a href="#local">Greeting, in a Box</a></li>
+          <li><a href="#memory">Remember a User</a></li>
+          <li><a href="#distributed">Cross the Machine Boundary</a></li>
+          <li><a href="#problem">The Problem</a></li>
+          <li><a href="#ritchie">The Ritchie Program</a></li>
+          <li><a href="#deploy">Build and deploy</a></li>
+          <li><a href="#more">A Bit More…</a></li>
         </ol>
 
       </aside>
@@ -103,7 +117,9 @@
 </div>
 <p>How hard is it to say Hello World? It shouldn't be much trouble. Let’s try with Go.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello.go</span><span>Go</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">hello.go</span><span class="code-window-title">Go</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="go" data-file="hello.go"><span class="giallo-l"><span style="color: #A626A4;">package</span><span style="color: #C18401;"> main</span></span>
 <span class="giallo-l"></span>
@@ -126,7 +142,9 @@
 </div>
 <p>How about remembering whom we've already greeted? That's not so easy but not too tough either:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello-memory.go</span><span>Go</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">hello-memory.go</span><span class="code-window-title">Go</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="go" data-file="hello-memory.go"><span class="giallo-l"><span style="color: #A626A4;">package</span><span style="color: #C18401;"> main</span></span>
 <span class="giallo-l"></span>
@@ -161,7 +179,9 @@
 <li><span>03</span><div><strong>Concurrent requests.</strong> Registration must remain correct while calls overlap.</div></li>
 </ol>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello-network.go</span><span>Go</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">hello-network.go</span><span class="code-window-title">Go</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="go" data-file="hello-network.go"><span class="giallo-l"><span style="color: #A626A4;">package</span><span style="color: #C18401;"> main</span></span>
 <span class="giallo-l"></span>
@@ -271,7 +291,9 @@
 <p>RITE — Reliable Interaction with Typed Endpoints — distils what we have collectively learned into a small model built around single ownership, bounded calls, idempotent retries and invariants that do not cross boundaries. Ritchie is the language that enforces that model.</p>
 <p>Ritchie makes durable identity and the network boundary visible in the program. The entity owns persistence and transactional state. The service publishes the operation.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">hello.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="hello.ri"><span class="giallo-l"><span style="color: #C18401;">$User</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">    unique</span><span style="color: #C18401;"> String</span><span> name</span></span>
@@ -310,7 +332,9 @@
 </div>
 <p>With the current Ritchie toolchain installed, check the source and compile it into an immutable, environment-neutral release:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>terminal</span><span>build</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">terminal</span><span class="code-window-title">build</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript" data-file="terminal" data-title="build"><span class="giallo-l"><span style="color: #4078F2;">rcc</span><span style="color: #50A14F;"> check hello.ri</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">rcc</span><span style="color: #50A14F;"> build</span><span style="color: #0184BC;"> \</span></span>
@@ -320,7 +344,9 @@
 
 </figure><p>Create an environment on a configured runtime site and deploy the same release:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>terminal</span><span>deploy</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">terminal</span><span class="code-window-title">deploy</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript" data-file="terminal" data-title="deploy"><span class="giallo-l"><span style="color: #4078F2;">ritchie</span><span style="color: #50A14F;"> environment create hello-dev</span><span style="color: #986801;"> --site</span><span style="color: #50A14F;"> nswcloud</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">ritchie</span><span style="color: #50A14F;"> deploy</span><span style="color: #986801;"> --environment</span><span style="color: #50A14F;"> hello-dev hello.run</span></span></code></pre>
@@ -340,7 +366,9 @@
 </ol>
 <p>Here's the Ritchie Program for that:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">hello.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="hello.ri"><span class="giallo-l"><span style="color: #C18401;">Email</span><span> =</span><span style="color: #C18401;"> String</span></span>
 <span class="giallo-l"></span>
@@ -412,7 +440,9 @@
 </ul>
 <p>Here's a sample run (simplified presentation) of the program:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>terminal</span><span>run</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">terminal</span><span class="code-window-title">run</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript" data-file="terminal" data-title="run"><span class="giallo-l"><span style="color: #4078F2;">$</span><span style="color: #50A14F;"> URL=&#39;https://127.0.0.1:32031/ritchie.dev.hello/v1/main/Greeter&#39;</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">$</span><span style="color: #50A14F;"> OPTS=</span><span>(</span><span style="color: #4078F2;">-ksS</span><span style="color: #986801;"> -H</span><span style="color: #50A14F;"> &#39;Content-Type: application/json&#39;</span><span>)</span></span>
@@ -433,16 +463,17 @@
 <span class="giallo-l"><span style="color: #4078F2;">World:</span><span style="color: #50A14F;"> 2, Ada:</span><span style="color: #986801;"> 1</span></span></code></pre>
 
 </figure>
-<p>This vision shows the power of Ritchie as a distributed application programming language. Ritchie is a work in progress. You can <a href="https://github.com/codemartial/ritchie/discussions/categories/announcements">follow the features</a> as they arrive, get some <a href="/tech/">technical insights</a> or jump right in and get the <a href="/downloads/">latest Ritchie compiler and agent skill</a> ready to go.</p>
+<p>This preview shows the power of Ritchie as a distributed application programming language. Ritchie is a work in progress. You can <a href="https://github.com/codemartial/ritchie/discussions/categories/announcements">follow the features</a> as they arrive, get some <a href="/tech/">technical insights</a> or jump right in and get the <a href="/downloads/">latest Ritchie compiler and agent skill</a> ready to go.</p>
 </section>
 
       </article>
     </div>
   </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

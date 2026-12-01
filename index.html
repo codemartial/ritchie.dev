@@ -7,6 +7,9 @@
   <meta name="description" content="Build stateful distributed applications as one program. Ritchie makes services, durable entities, streams and recoverable failures first-class language concepts.">
   <meta name="author" content="Tahir Hashmi">
   <link rel="canonical" href="https://ritchie.dev/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ritchie">
   <meta property="og:title" content="Ritchie — Distributed Application Programming Language">
@@ -60,64 +63,102 @@
   <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
   <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=387929f6d5a299577a69">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e0521287803d5e9ac15a">
+  <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
+  <script src="https://ritchie.dev/assets/run-key.js?h=2536d74c1058a60cbb7c" defer></script>
+  <script src="https://ritchie.dev/assets/code-notes.js?h=080e7685f1741160b850" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Ritchie home">
-        <span class="brand-image"><img src="/assets/Ritchie.1.png" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></span>
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Vision</a>
+        <a href="/preview/">Preview</a>
         <a href="/playground/">Playground</a>
-        <a href="/tech/">Tech</a>
+        <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
         <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
     </div>
-  </header>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
 
-<main id="content">
+<main id="content" class="home">
 <section class="hero">
 <div class="shell hero-grid">
 <div>
 <p class="eyebrow">Distributed Application Programming Language</p>
-<h1 class="hero-brand"><span class="visually-hidden">Ritchie</span><picture aria-hidden="true"><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.1.png" /><img src="/assets/Ritchie.2.png" alt="" style="width: 100%; aspect-ratio: 1373 / 509" /></picture></h1>
+<h1 class="hero-brand"><span class="visually-hidden">Ritchie</span><picture aria-hidden="true"><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.2.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></h1>
 <p class="hero-claim">Always Distributed,<br />Laptop to Cloud</p>
 <p class="lede">Unified backend language for the agentic era. Less code. Easy to review. Correct by design.</p>
 <div class="hero-actions">
 <a class="button" href="/playground/">Try Ritchie in the browser</a>
 <a class="button button-secondary" href="/downloads/">Get the compiler and agent skill</a>
-<a class="button button-secondary" href="/preview/">The vision: why Ritchie</a>
+<a class="button button-secondary" href="/preview/">Preview distributed Hello World</a>
 </div>
 </div>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span>hello.ri</span><span>Ritchie</span></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">catalog.ri</span><span class="code-window-title">Ritchie</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
 
-<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="hello.ri"><span class="giallo-l"><span style="color: #C18401;">$User</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    unique</span><span style="color: #C18401;"> String</span><span> name</span></span>
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="catalog.ri" data-run="true"><span class="giallo-l"><span>Missing! { </span><span style="color: #C18401;">String</span><span> item }</span></span>
+<span class="giallo-l"><span style="color: #C18401;">@Catalog</span><span> {}                           </span><span style="color: #A0A1A7;font-style: italic;">// a stateless service</span></span>
+<span class="giallo-l"><span style="color: #C18401;">@Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #C18401;">String</span><span> item) -&gt;</span><span style="color: #C18401;"> Decimal</span><span> | Missing! {</span></span>
+<span class="giallo-l"><span>  r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">sleep</span><span>(</span><span style="color: #986801;">50ms</span><span>)                      </span><span style="color: #A0A1A7;font-style: italic;">// a slow lookup</span></span>
+<span class="giallo-l"><span>  [</span><span style="color: #C18401;">String</span><span>: </span><span style="color: #C18401;">Decimal</span><span>] prices = [</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>: </span><span style="color: #986801;">3.50</span><span>, </span><span style="color: #50A14F;">&quot;cake&quot;</span><span>: </span><span style="color: #986801;">4.25</span><span>]</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  if</span><span style="color: #4078F2;"> has</span><span>(prices, item) { </span><span style="color: #A626A4;">return</span><span> prices[item] }</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  return</span><span> Missing! { item: item }</span></span>
 <span class="giallo-l"><span>}</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #C18401;">$User</span><span>.</span><span style="color: #4078F2;">name</span><span>() -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    return self</span><span>.name</span></span>
-<span class="giallo-l"><span>}</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #C18401;">@Greeter</span><span> { }</span></span>
-<span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #C18401;">@Greeter</span><span>.</span><span style="color: #4078F2;">sayHello</span><span>(</span><span style="color: #C18401;">String</span><span> toWhom) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    $User</span><span> u =</span><span style="color: #C18401;"> $User</span><span>[name: toWhom]</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">        else create</span><span style="color: #C18401;"> $User</span><span>{} </span><span style="color: #A626A4;">then</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">            return</span><span style="color: #50A14F;"> f&quot;Hello new user {u.name()}&quot;</span></span>
-<span class="giallo-l"><span>        }</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    return</span><span style="color: #50A14F;"> f&quot;Hello registered user {u.name()}&quot;</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre>
+<span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Decimal</span><span> tea, scone, cake</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  DateTime</span><span> start = r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">time</span><span>()</span></span>
+<span class="giallo-l"><span>  {</span></span>
+<span class="giallo-l"><span>    tea =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>)              </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
+<span class="giallo-l"><span>    scone =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;scone&quot;</span><span>)          </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
+<span class="giallo-l"><span>    cake =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;cake&quot;</span><span>)            </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
+<span class="giallo-l"><span style="color: #4078F2;">    print</span><span>(</span><span style="color: #50A14F;">f&quot;total {tea + scone + cake}&quot;</span><span>)     </span><span style="color: #A0A1A7;font-style: italic;">// 50 ms in all</span></span>
+<span class="giallo-l"><span>  } </span><span style="color: #A626A4;">handle</span><span> Missing! =&gt;</span><span style="color: #986801;"> 0.00</span></span>
+<span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;elapsed time: {r::Clock.time() - start}&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
-</figure></div>
+</figure><ol class="code-notes visually-hidden" data-for="catalog.ri" aria-label="What each line of catalog.ri does">
+<li value="1">Declares an error type, Missing!, that carries the name of the item that was not found. A name that ends in <code>!</code> is an error type.</li>
+<li value="2">Declares a service, @Catalog. A name that starts with <code>@</code> is a remote service. It has no fields, so it does not keep any state between calls.</li>
+<li value="3">Defines the service's method <code>price</code>. A call returns the item's price as a Decimal, or raises Missing! when the catalog has no price for the item. The <code>|</code> list names every error the method can raise.</li>
+<li value="4">Suspends this call for 50 ms, to stand in for a slow lookup such as a database query.</li>
+<li value="5">Builds a dictionary from item names to prices. Decimal holds exact decimal amounts, so the total adds up to exactly 7.75.</li>
+<li value="6">Returns the item's price when the dictionary has an entry for it.</li>
+<li value="7">Raises Missing! with the item's name, because the dictionary has no entry for it. Returning an error value raises it to the caller.</li>
+<li value="10">The program's entry point.</li>
+<li value="11">Declares the three prices in one statement. Decimal is a 128-bit decimal type, so 0.1 + 0.2 is exactly 0.3, and an overflow raises an error instead of wrapping around.</li>
+<li value="12">Reads the current time, in UTC with nanosecond precision, so that the last line can report how long the lookups took.</li>
+<li value="13">Opens a block whose statements are all protected by the handler on its closing line.</li>
+<li value="14">Sends a price request for tea to @Catalog. The call starts here, and the program waits for its result only where the result is first used, so the next line runs at once.</li>
+<li value="15">Sends a price request for scone, also at 0 ms. The catalog has no scone, so this call raises Missing!. The handler gives <code>scone</code> the value 0.00, and the block continues with the next line.</li>
+<li value="16">Sends a price request for cake, also at 0 ms, because nothing before it has used a result yet. It runs although the scone lookup failed, because the handler resumes the block after the statement that failed.</li>
+<li value="17">Adds the three prices and prints <code>total 7.75</code>, which is 3.50 + 0.00 + 4.25. This is the first use of the results, so the program waits here for all three calls. The calls ran at the same time, so the wait is about 50 ms rather than 150 ms.</li>
+<li value="18">Handles Missing! for every statement in the block with a fallback value. Unlike exceptions, a block handler resumes execution at the next statement.</li>
+<li value="19">Prints the time since <code>start</code> as a Duration. It is about 50 ms because the three lookups ran concurrently.</li>
+</ol>
+</div>
 </section>
 <section class="section section-plain">
 <div class="shell">
@@ -127,48 +168,60 @@
 </div>
 <div class="surface-grid">
 <article class="surface">
+<div class="surface-head">
 <code>@T</code>
+<ul class="status" aria-label="Status">
+<li class="status-done" aria-current="true">Done</li>
+<li class="status-progress">In progress</li>
+</ul>
+</div>
 <h3>Services</h3>
 <p>Stateless, networked application operations.</p>
 </article>
 <article class="surface">
+<div class="surface-head">
 <code>$T</code>
+<ul class="status" aria-label="Status">
+<li class="status-done">Done</li>
+<li class="status-progress" aria-current="true">In progress</li>
+</ul>
+</div>
 <h3>Entities</h3>
 <p>Durable identity and transactional state.</p>
 </article>
 <article class="surface">
+<div class="surface-head">
 <code>%T</code>
+<ul class="status" aria-label="Status">
+<li class="status-done">Done</li>
+<li class="status-progress" aria-current="true">In progress</li>
+</ul>
+</div>
 <h3>Projections</h3>
 <p>Read-only rows over committed state.</p>
 </article>
 <article class="surface">
+<div class="surface-head">
 <code>T~></code>
+<ul class="status" aria-label="Status">
+<li class="status-done">Done</li>
+<li class="status-progress" aria-current="true">In progress</li>
+</ul>
+</div>
 <h3>Streams</h3>
 <p>Continuous facts and subscriptions.</p>
 </article>
 <article class="surface">
+<div class="surface-head">
 <code>T!</code>
+<ul class="status" aria-label="Status">
+<li class="status-done" aria-current="true">Done</li>
+<li class="status-progress">In progress</li>
+</ul>
+</div>
 <h3>Errors</h3>
 <p>Typed, recoverable domain outcomes.</p>
 </article>
-</div>
-</div>
-</section>
-<section class="section" style="border-bottom: 0;">
-<div class="shell" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(2.5rem, 4vw, 4.5rem);">
-<h2 style="flex: 0 1 auto; font-size: clamp(4.5rem, 12vw, 7.5rem); line-height: 0.84;"><span style="display: block;">Zero</span><span style="display: block;">Code</span><span style="display: block;">Changes<sup id="zero-change-footnote-reference" style="font-family: 'Iosevka Term', ui-monospace, monospace; font-size: 0.8rem; line-height: 1; vertical-align: super;"><a href="#zero-change-footnote" aria-label="Footnote 1" style="color: var(--rust); text-decoration: none;">*</a></sup></span></h2>
-<div style="flex: 1 1 30rem;">
-<p class="eyebrow" style="margin-bottom: 1.15rem;">WHEN</p>
-<ul class="requirements" style="margin: 0; color: var(--ink-soft); font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.35;">
-<li><span aria-hidden="true">—</span><div>You scale from a monolith to isolated processes, a Kubernetes cluster, or multiple clusters</div></li>
-<li><span aria-hidden="true">—</span><div>You grow from one developer to one team to one team per module</div></li>
-<li><span aria-hidden="true">—</span><div>You migrate from one cloud to another</div></li>
-<li><span aria-hidden="true">—</span><div>The Ritchie runtime adopts a newer architecture</div></li>
-</ul>
-<div id="zero-change-footnote" role="doc-footnote" style="display: flex; gap: 0.6rem; margin: 1rem 0 0; color: var(--ink-soft); font-size: 0.92rem;">
-<a href="#zero-change-footnote-reference" aria-label="Back to footnote 1" style="color: var(--rust); font-family: 'Iosevka Term', ui-monospace, monospace; font-size: 0.8rem; text-decoration: none;">*</a>
-<p style="margin: 0;">Error rates and latency may vary.</p>
-</div>
 </div>
 </div>
 </section>
@@ -177,15 +230,15 @@
 <div class="path-grid">
 <a class="path-card" href="/preview/">
 <div>
-<small>Vision</small>
+<small class="eyebrow">Preview</small>
 <h3>A Distributed Program in Ritchie</h3>
 <p>Write Hello World in Go with basic state, concurrency and a network boundary, then see the resulting application expressed in Ritchie.</p>
 </div>
-<strong>See the vision →</strong>
+<strong>Open preview →</strong>
 </a>
 <a class="path-card" href="/rite/">
 <div>
-<small>Runtime model</small>
+<small class="eyebrow">Runtime model</small>
 <h3>Reliable Interaction with Typed Endpoints</h3>
 <p>RITE is the architectural style and abstract machine that turns Ritchie’s program graph into a reliable distributed system.</p>
 </div>
@@ -199,7 +252,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Vision</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

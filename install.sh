@@ -15,8 +15,8 @@
 set -eu
 
 main() {
-  version='2026-11-24-7b90e549'
-  base=${RITCHIE_DOWNLOAD_URL:-'https://github.com/codemartial/ritchie/releases/download/2026-11-24-7b90e549'}
+  version='2026-12-01-d7d7eb9e'
+  base=${RITCHIE_DOWNLOAD_URL:-'https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e'}
   bindir=${RITCHIE_BIN_DIR:-$HOME/.local/bin}
   sharedir=${RITCHIE_SHARE_DIR:-$HOME/.local/share/ritchie}
 
@@ -38,10 +38,10 @@ main() {
   name=ritchie-$version-$os-$arch
   archive=$name.tar.gz
   case $os-$arch in
-    darwin-arm64) expected='2972da77b7501879367c94cb591ac9b4fbfbe5839df0633ff2a95933b970002c' ;;
-    darwin-amd64) expected='37a0e1c7600a50a2a242518e2d42eb5fb203d385a7a310ba103c8387bbfdc8c8' ;;
-    linux-amd64) expected='297c01a22f62d4e4f088de27a43d969d805020c4086c20f8e82f0c0141dbbf02' ;;
-    linux-arm64) expected='e0ef5ad40ef2c038085a2ada7886c67ac9c6234cee9b9f641ea6b6c72928fdbf' ;;
+    darwin-arm64) expected='f2df160405f44f1adb287036fe28a151477683c7f57df1ef08a4afaaede61a00' ;;
+    darwin-amd64) expected='8ff1e09f40a95781ff8d34f56541b9910ffa28519e91576b46964996001b4f34' ;;
+    linux-amd64) expected='54b5f2471b81157af013aaf30b50fb25d0cf0b0237756319dca48e18267a5561' ;;
+    linux-arm64) expected='94d7aa936efcf7ef6f53fba62b349a915acb59afa8629d06b96e6ca870ce2848' ;;
     *) fail "no build for $os/$arch; see https://ritchie.dev/downloads/releases/" ;;
   esac
 

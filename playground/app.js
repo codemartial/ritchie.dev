@@ -1,55 +1,82 @@
+// The browser playground (see "The playground is one appliance" in
+// static/assets/playground.css): an editor that highlights Ritchie as the
+// site's code windows do, a Run key that sends the source to the
+// playground service, a screen for the program's output, coloured by the
+// run's outcome, and a sheet of glass, with the program's topology drawn
+// on it, that slides over the editor when a run finds services.
 const source = document.querySelector("#source");
-const sourceHighlights = document.querySelector("#source-highlights");
-const lineNumbers = document.querySelector(".line-number");
-const lineNumberContent = document.querySelector("#line-number-content");
+const sourceCode = document.querySelector("#source-code");
+const sourceStack = document.querySelector(".playground-stack");
 const examplePicker = document.querySelector("#examples");
 const runButton = document.querySelector("#run");
+const outputScreen = document.querySelector(".playground-output");
 const outcome = document.querySelector("#outcome");
 const duration = document.querySelector("#duration");
 const terminal = document.querySelector("#terminal");
 const diagnostics = document.querySelector("#diagnostics");
 const revision = document.querySelector("#revision");
-const topologyPanel = document.querySelector("#topology-panel");
 const topologyCanvas = document.querySelector("#topology-canvas");
 const topologySummary = document.querySelector("#topology-summary");
-const sourceLineHeightProbe = source.cloneNode(false);
-sourceLineHeightProbe.removeAttribute("id");
-sourceLineHeightProbe.removeAttribute("aria-label");
-sourceLineHeightProbe.className = "source-line-height-probe";
-sourceLineHeightProbe.setAttribute("aria-hidden", "true");
-sourceLineHeightProbe.tabIndex = -1;
-source.insertAdjacentElement("afterend", sourceLineHeightProbe);
-let measuredSourceLineHeight;
+const topologyGlass = document.querySelector(".topology-glass");
+const topologyGrip = document.querySelector(".topology-grip");
+
+// The topology glass (see "The topology is drawn on a sheet of glass" in
+// static/assets/playground.css) is "peek", pushed back so that only its
+// grip shows, until a run finds services, and then "out", over the editor.
+// Pressing the grip moves it between "out" and "peek", and Escape pushes
+// it back.
+function setGlass(state) {
+  topologyGlass.dataset.state = state;
+  topologyGrip.setAttribute("aria-expanded", String(state === "out"));
+  topologyGrip.setAttribute("aria-label", state === "out" ? "Hide topology" : "Show topology");
+}
+topologyGrip.addEventListener("click", () => {
+  setGlass(topologyGlass.dataset.state === "out" ? "peek" : "out");
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && topologyGlass.dataset.state === "out") setGlass("peek");
+});
+// The highlighted lines last rendered, as markup, and the error spans of
+// the last run, which are cleared when the source changes.
+let renderedLines = [];
+let errorSpans = [];
+// Whether the topology glass is to be emptied when it has slid back (see
+// clearTopology).
+let emptyWhenBack = false;
+const lineTemplate = document.createElement("template");
 
 for (const example of examples) {
   const option = document.createElement("option");
   option.value = example.id;
-  option.textContent = example.name;
+  option.textContent = `${example.id}.ri`;
+  option.title = example.name;
   examplePicker.append(option);
 }
 const requestedExample = new URLSearchParams(window.location.search).get("example");
 const initialExample = examples.find((example) => example.id === requestedExample) || examples[0];
+setGlass("peek");
+emptyTopology();
 examplePicker.value = initialExample.id;
 source.value = initialExample.source;
-updateLineNumbers();
+renderSource();
 
 examplePicker.addEventListener("change", () => {
   const selectedExample = examples.find((example) => example.id === examplePicker.value);
   if (!selectedExample) return;
   source.value = selectedExample.source;
   updateExampleUrl(selectedExample.id);
-  updateLineNumbers();
-  clearSourceDiagnostics();
+  clearTopology();
+  errorSpans = [];
+  renderSource();
   source.focus();
+  source.setSelectionRange(0, 0);
+  source.closest("pre").scrollTo(0, 0);
 });
 source.addEventListener("input", () => {
-  updateLineNumbers();
-  clearSourceDiagnostics();
+  errorSpans = [];
+  renderSource();
 });
-source.addEventListener("scroll", syncSourceHighlights);
 source.addEventListener("keydown", handleEditorKeydown);
-window.addEventListener("resize", resetSourceLineHeight);
-document.fonts?.ready.then(resetSourceLineHeight);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
@@ -65,6 +92,64 @@ function updateExampleUrl(exampleId) {
   window.history.replaceState(window.history.state, "", url);
 }
 
+// The highlighted source. Each line is a .giallo-l element holding one
+// span per token, as in a code block Zola highlights, plus the error marks
+// of the last run. A change to the source rebuilds only the lines from the
+// first changed line to the last: the lines before and after it whose
+// markup is unchanged are kept.
+function renderSource() {
+  const lines = RitchieHighlight.tokenize(source.value);
+  const markup = lines.map((tokens, index) => lineMarkup(tokens, errorSpans.filter((span) => span.line === index + 1)));
+  let first = 0;
+  while (first < markup.length && first < renderedLines.length && markup[first] === renderedLines[first]) first += 1;
+  let endNew = markup.length;
+  let endOld = renderedLines.length;
+  while (endNew > first && endOld > first && markup[endNew - 1] === renderedLines[endOld - 1]) {
+    endNew -= 1;
+    endOld -= 1;
+  }
+  const children = sourceCode.children;
+  for (let index = endOld - 1; index >= first; index -= 1) children[index].remove();
+  lineTemplate.innerHTML = markup.slice(first, endNew).join("");
+  sourceCode.insertBefore(lineTemplate.content, children[first] || null);
+  renderedLines = markup;
+  sourceStack.style.setProperty("--digits", String(Math.max(2, String(lines.length).length)));
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// One line's markup. `spans` are the line's error spans; the tokens are cut
+// where a span starts and ends, so that the span's text can be underlined.
+function lineMarkup(tokens, spans) {
+  const ranges = spans
+    .map((span) => ({ start: span.start - 1, end: Math.max(span.start, span.end - 1) }))
+    .sort((a, b) => a.start - b.start);
+  let html = "";
+  let column = 0;
+  for (const [text, style] of tokens) {
+    let offset = 0;
+    while (offset < text.length) {
+      const at = column + offset;
+      const inside = ranges.find((range) => range.start <= at && at < range.end);
+      const next = inside
+        ? inside.end
+        : Math.min(...ranges.filter((range) => range.start > at).map((range) => range.start), Infinity);
+      const length = Math.min(text.length - offset, next - at);
+      const piece = escapeHtml(text.slice(offset, offset + length));
+      const attributes = `${style ? ` style="${style}"` : ""}${inside ? ' class="source-error-span"' : ""}`;
+      html += `<span${attributes}>${piece}</span>`;
+      offset += length;
+    }
+    column += text.length;
+  }
+  // A span past the end of the line (a missing token at the end) is shown
+  // as an underlined space.
+  if (ranges.some((range) => range.start >= column)) html += '<span class="source-error-span"> </span>';
+  return `<span class="giallo-l${ranges.length ? " error-line" : ""}">${html}</span>`;
+}
+
 async function run() {
   if (runButton.disabled) return;
   const apiUrl = window.RITCHIE_PLAYGROUND_CONFIG?.apiUrl?.replace(/\/$/, "");
@@ -73,13 +158,7 @@ async function run() {
     return;
   }
   setPending(true);
-  diagnostics.hidden = true;
-  diagnostics.replaceChildren();
-  clearSourceDiagnostics();
-  clearTopology();
-  terminal.textContent = "Running…";
-  revision.textContent = "";
-  duration.textContent = "";
+  clearRun();
   try {
     const response = await fetch(`${apiUrl}/run`, {
       method: "POST",
@@ -127,13 +206,18 @@ function renderResult(result) {
     compiler_failure: "Compiler failure",
   };
   outcome.textContent = labels[result.outcome] || result.outcome;
-  outcome.className = `outcome ${result.outcome}`;
-  duration.textContent = `${(result.durationMs / 1000).toFixed(1)} s`;
-  revision.textContent = `Compiler ${result.compilerRevision}`;
+  outputScreen.dataset.state = result.outcome === "completed"
+    ? "completed"
+    : result.outcome === "timed_out" || result.outcome === "output_limit" ? "limit" : "failed";
+  duration.textContent = result.durationMs < 1000
+    ? `${Math.round(result.durationMs)} ms`
+    : `${(result.durationMs / 1000).toFixed(1)} s`;
+  revision.textContent = `Compiler ${result.compilerRevision.slice(0, 7)}`;
+  revision.title = `Compiler revision ${result.compilerRevision}`;
   const output = `${result.stdout}${result.stderr}`;
   terminal.textContent = output || "The program produced no output.";
   renderDiagnostics(result.diagnostics);
-  renderSourceDiagnostics(result.diagnostics);
+  markErrors(result.diagnostics.map(diagnosticSpan).filter(Boolean));
   renderTopology(result.topology);
 }
 
@@ -151,8 +235,11 @@ function validTopologyLocator(value) {
     typeof value.unit === "string";
 }
 
+// Draws the topology on the glass and brings the glass out. The glass was
+// pushed back and emptied when the run started, so a run that finds no
+// services leaves it pushed back and empty.
 function renderTopology(topology) {
-  clearTopology();
+  emptyWhenBack = false;
   if (!topology || topology.units.length === 0) return;
 
   const nodes = [];
@@ -219,39 +306,59 @@ function renderTopology(topology) {
       height: layout.nodeHeight,
       rx: 6,
     }));
-    const kind = svgElement("text", { class: "node-kind", x: 14, y: 18 });
+    const kind = svgElement("text", { class: "node-kind", x: 12, y: 18 });
     kind.textContent = node.kind.toUpperCase();
-    const name = svgElement("text", { class: "node-name", x: 14, y: 41 });
-    name.textContent = truncateTopologyText(node.name, 22);
-    const detail = svgElement("text", { class: "node-detail", x: 14, y: 61 });
+    const name = svgElement("text", { class: "node-name", x: 12, y: 39 });
+    name.textContent = truncateTopologyText(node.name, 19);
+    const detail = svgElement("text", { class: "node-detail", x: 12, y: 57 });
     detail.textContent = topologyNodeDetail(node);
     group.append(kind, name, detail);
     svg.append(group);
   }
 
-  topologyCanvas.append(svg);
+  topologyCanvas.replaceChildren(svg);
   const nodeCount = nodes.length;
   const callCount = edges.length;
-  topologySummary.textContent = `${nodeCount} ${nodeCount === 1 ? "node" : "nodes"} · ${callCount} service ${callCount === 1 ? "invocation" : "invocations"}`;
-  topologyPanel.hidden = false;
+  topologySummary.textContent = `${nodeCount} ${nodeCount === 1 ? "node" : "nodes"} · ${callCount} ${callCount === 1 ? "call" : "calls"}`;
+  setGlass("out");
 }
 
-function clearTopology() {
+// Pushes the glass back and takes the drawing off it once the glass is
+// back, so that the drawing does not vanish while it is in view: at once
+// if the glass is not moving, or else when its slide ends. A run that finds
+// services before then draws on the glass instead. The empty glass carries
+// a note saying what it is for.
+function emptyTopology() {
+  emptyWhenBack = false;
   topologyCanvas.replaceChildren();
-  topologySummary.textContent = "";
-  topologyPanel.hidden = true;
+  topologySummary.textContent = "Run a program that defines services to see how they call each other.";
 }
+function clearTopology() {
+  setGlass("peek");
+  if (topologyGlass.getAnimations().length === 0) emptyTopology();
+  else emptyWhenBack = true;
+}
+topologyGlass.addEventListener("transitionend", (event) => {
+  if (event.target === topologyGlass && emptyWhenBack && topologyGlass.dataset.state === "peek") emptyTopology();
+});
 
 function topologyLocatorKey(locator) {
   return `${locator.publication}\u0000${locator.module}\u0000${locator.unit}`;
 }
 
+// Lays the graph out from the top down, which suits the tall, narrow
+// sheet of glass: the entry, or the nodes nothing calls, in the first
+// row, and every other node one row below the first node found to call it.
+// The nodes of a row are centred across the widest row. A call to a node in
+// an earlier row is routed up the left margin, which widens the drawing,
+// and a node calling itself loops out of and back into the right end of its
+// top edge, which needs room above the first row.
 function layoutTopology(nodes, edges) {
-  const nodeWidth = 190;
-  const nodeHeight = 76;
-  const columnGap = 96;
-  const rowGap = 34;
-  const padding = 28;
+  const nodeWidth = 176;
+  const nodeHeight = 68;
+  const columnGap = 28;
+  const rowGap = 40;
+  const padding = 16;
   const incoming = new Map(nodes.map((node) => [node.id, 0]));
   const outgoing = new Map(nodes.map((node) => [node.id, []]));
   for (const edge of edges) {
@@ -280,56 +387,69 @@ function layoutTopology(nodes, edges) {
 
   const layers = Array.from({ length: maxDepth + 1 }, () => []);
   for (const node of nodes) layers[depth.get(node.id)].push(node);
-  const rows = Math.max(1, ...layers.map((layer) => layer.length));
-  const graphHeight = rows * nodeHeight + (rows - 1) * rowGap;
-  const hasBackwardEdge = edges.some((edge) => depth.get(edge.to) < depth.get(edge.from));
-  const width = Math.max(680, padding * 2 + layers.length * nodeWidth + (layers.length - 1) * columnGap);
-  const height = padding * 2 + graphHeight + (hasBackwardEdge ? 58 : 0);
+  const columns = Math.max(1, ...layers.map((layer) => layer.length));
+  const graphWidth = columns * nodeWidth + (columns - 1) * columnGap;
+  const left = edges.some((edge) => depth.get(edge.to) < depth.get(edge.from)) ? 40 : 0;
+  const top = edges.some((edge) => edge.to === edge.from) ? 24 : 0;
+  const width = padding * 2 + left + graphWidth;
+  const height = padding * 2 + top + layers.length * nodeHeight + (layers.length - 1) * rowGap;
   const positions = new Map();
-  layers.forEach((layer, column) => {
-    const layerHeight = layer.length * nodeHeight + Math.max(0, layer.length - 1) * rowGap;
-    const startY = padding + (graphHeight - layerHeight) / 2;
-    layer.forEach((node, row) => positions.set(node.id, {
-      x: padding + column * (nodeWidth + columnGap),
-      y: startY + row * (nodeHeight + rowGap),
-      depth: column,
+  layers.forEach((layer, row) => {
+    const layerWidth = layer.length * nodeWidth + Math.max(0, layer.length - 1) * columnGap;
+    const startX = padding + left + (graphWidth - layerWidth) / 2;
+    layer.forEach((node, column) => positions.set(node.id, {
+      x: startX + column * (nodeWidth + columnGap),
+      y: padding + top + row * (nodeHeight + rowGap),
+      depth: row,
+      column,
     }));
   });
-  return { width, height, positions, nodeWidth, nodeHeight };
+  return { width, height, positions, nodeWidth, nodeHeight, padding };
 }
 
 function topologyEdgePath(from, to, layout, index) {
-  const fromMiddleX = from.x + layout.nodeWidth / 2;
-  const fromMiddleY = from.y + layout.nodeHeight / 2;
-  const toMiddleX = to.x + layout.nodeWidth / 2;
-  const toMiddleY = to.y + layout.nodeHeight / 2;
-  const startX = from.x + layout.nodeWidth;
-  const endX = to.x;
+  const w = layout.nodeWidth;
+  const h = layout.nodeHeight;
+  const fromCentreX = from.x + w / 2;
+  const toCentreX = to.x + w / 2;
+  const fromMiddleY = from.y + h / 2;
+  const toMiddleY = to.y + h / 2;
 
   if (from.x === to.x && from.y === to.y) {
-    const loopX = startX + 30;
-    return `M ${startX} ${fromMiddleY - 10} C ${loopX} ${fromMiddleY - 10}, ${loopX} ${fromMiddleY + 10}, ${startX} ${fromMiddleY + 10}`;
+    const startX = from.x + w - 44;
+    const endX = from.x + w - 14;
+    const loopY = from.y - 26;
+    return `M ${startX} ${from.y} C ${startX} ${loopY}, ${endX} ${loopY}, ${endX} ${from.y}`;
   }
 
+  // Down to a later row: from the caller's bottom edge to the callee's top.
   if (to.depth > from.depth) {
-    const middle = (startX + endX) / 2;
-    return `M ${startX} ${fromMiddleY} C ${middle} ${fromMiddleY}, ${middle} ${toMiddleY}, ${endX} ${toMiddleY}`;
+    const startY = from.y + h;
+    const middle = (startY + to.y) / 2;
+    return `M ${fromCentreX} ${startY} C ${fromCentreX} ${middle}, ${toCentreX} ${middle}, ${toCentreX} ${to.y}`;
   }
 
+  // Within a row: side to side between neighbours, a little above the
+  // middle going right and below it going left, so that calls both ways
+  // between two nodes do not overlap; between nodes further apart, under
+  // the nodes between them.
   if (to.depth === from.depth) {
-    const offset = ((index % 3) - 1) * 12;
-    if (to.y > from.y) {
-      const startY = from.y + layout.nodeHeight;
-      const endY = to.y;
-      const middle = (startY + endY) / 2;
-      return `M ${fromMiddleX + offset} ${startY} C ${fromMiddleX + offset} ${middle}, ${toMiddleX + offset} ${middle}, ${toMiddleX + offset} ${endY}`;
+    const rightwards = to.x > from.x;
+    if (Math.abs(to.column - from.column) === 1) {
+      const y = fromMiddleY + (rightwards ? -9 : 9);
+      const startX = rightwards ? from.x + w : from.x;
+      const endX = rightwards ? to.x : to.x + w;
+      return `M ${startX} ${y} L ${endX} ${y}`;
     }
-    const routeX = startX + 24 + (index % 3) * 10;
-    return `M ${startX} ${fromMiddleY} C ${routeX} ${fromMiddleY}, ${routeX} ${toMiddleY}, ${to.x + layout.nodeWidth} ${toMiddleY}`;
+    const startY = from.y + h;
+    const below = startY + 26 + (index % 3) * 6;
+    return `M ${fromCentreX} ${startY} C ${fromCentreX} ${below}, ${toCentreX} ${below}, ${toCentreX} ${to.y + h}`;
   }
 
-  const routeY = layout.height - 22 - (index % 3) * 8;
-  return `M ${startX} ${fromMiddleY} C ${startX + 38} ${routeY}, ${endX - 38} ${routeY}, ${endX} ${toMiddleY}`;
+  // Up to an earlier row: out of the caller's left side, up the left
+  // margin and into the callee's left side.
+  const routeX = layout.padding + 8 - (index % 3) * 4;
+  return `M ${from.x} ${fromMiddleY} C ${routeX} ${fromMiddleY}, ${routeX} ${toMiddleY}, ${to.x} ${toMiddleY}`;
 }
 
 function topologyMarker() {
@@ -359,7 +479,7 @@ function topologyNodeTitle(node) {
 function topologyNodeDetail(node) {
   if (node.kind === "entry") return "program entry";
   if (node.methods.length === 0) return "no methods";
-  return truncateTopologyText(node.methods.join(" · "), 27);
+  return truncateTopologyText(node.methods.join(" · "), 25);
 }
 
 function topologyDescription(nodes, edges) {
@@ -384,12 +504,12 @@ function svgElement(name, attributes = {}) {
 function renderDiagnostics(items) {
   diagnostics.hidden = items.length === 0;
   for (const diagnostic of items) {
-    const row = document.createElement("article");
+    const row = document.createElement("div");
     row.className = "diagnostic";
     const location = diagnostic.location || diagnostic.primary || diagnostic.span || diagnostic;
     const line = location.line || location.start?.line;
     const column = location.column || location.start?.column;
-    const where = line ? `Line ${line}${column ? `, column ${column}` : ""}` : "Compiler diagnostic";
+    const where = line ? `${line}:${column || 1}` : "compiler";
     const label = document.createElement("strong");
     label.textContent = where;
     const message = document.createElement("span");
@@ -397,11 +517,6 @@ function renderDiagnostics(items) {
     row.append(label, message);
     diagnostics.append(row);
   }
-}
-
-function updateLineNumbers() {
-  const count = source.value.split("\n").length;
-  lineNumberContent.textContent = Array.from({ length: count }, (_, index) => index + 1).join("\n");
 }
 
 function handleEditorKeydown(event) {
@@ -458,89 +573,40 @@ function diagnosticSpan(diagnostic) {
   };
 }
 
-function renderSourceDiagnostics(items) {
-  const spans = items.map(diagnosticSpan).filter(Boolean);
-  sourceHighlights.replaceChildren();
-  for (const [index, line] of source.value.split("\n").entries()) {
-    const lineNumber = index + 1;
-    const ranges = spans
-      .filter((span) => span.line === lineNumber)
-      .map((span) => ({ start: Math.max(0, span.start - 1), end: Math.min(line.length, Math.max(span.start, span.end - 1)) }))
-      .sort((a, b) => a.start - b.start);
-    if (!ranges.length) continue;
-    const row = document.createElement("span");
-    row.className = "source-highlight-line error-line";
-    row.dataset.lineIndex = String(index);
-    const text = document.createElement("span");
-    text.className = "source-highlight-text";
-    let cursor = 0;
-    for (const range of ranges) {
-      if (range.start < cursor) continue;
-      text.append(document.createTextNode(line.slice(cursor, range.start)));
-      const underline = document.createElement("span");
-      underline.className = "source-error-span";
-      underline.textContent = line.slice(range.start, range.end) || " ";
-      text.append(underline);
-      cursor = range.end;
-    }
-    text.append(document.createTextNode(line.slice(cursor)));
-    row.append(text);
-    sourceHighlights.append(row);
-  }
-  syncSourceHighlights();
-}
-
-function clearSourceDiagnostics() {
-  sourceHighlights.replaceChildren();
-}
-
-function measureSourceLineHeight() {
-  const sampleLineCount = 65;
-  sourceLineHeightProbe.value = Array.from({ length: sampleLineCount }, () => "x").join("\n");
-  const manyLinesHeight = sourceLineHeightProbe.scrollHeight;
-  sourceLineHeightProbe.value = "x";
-  const oneLineHeight = sourceLineHeightProbe.scrollHeight;
-  const measured = (manyLinesHeight - oneLineHeight) / (sampleLineCount - 1);
-  return measured > 0 ? measured : Number.parseFloat(getComputedStyle(source).lineHeight);
-}
-
-function resetSourceLineHeight() {
-  measuredSourceLineHeight = undefined;
-  syncSourceHighlights();
-}
-
-function syncSourceHighlights() {
-  lineNumberContent.style.transform = `translateY(${-source.scrollTop}px)`;
-  const style = getComputedStyle(source);
-  const lineHeight = measuredSourceLineHeight ??= measureSourceLineHeight();
-  const paddingTop = Number.parseFloat(style.paddingTop);
-  const paddingLeft = Number.parseFloat(style.paddingLeft);
-  for (const row of sourceHighlights.children) {
-    const lineIndex = Number(row.dataset.lineIndex);
-    row.style.top = `${paddingTop + lineIndex * lineHeight - source.scrollTop}px`;
-    row.style.height = `${lineHeight}px`;
-    row.style.lineHeight = `${lineHeight}px`;
-    row.firstElementChild.style.left = `${paddingLeft - source.scrollLeft}px`;
-  }
-}
-
+// While a program runs, the Run key stays down, and the output screen's
+// last line says so.
 function setPending(pending) {
   runButton.disabled = pending;
-  runButton.textContent = pending ? "Running…" : "Run program";
   if (pending) {
-    outcome.textContent = "Running";
-    outcome.className = "outcome pending";
+    outputScreen.dataset.state = "pending";
+    outcome.textContent = "Running…";
   }
 }
 
 function showServiceError(message) {
+  clearRun();
   outcome.textContent = "Service unavailable";
-  outcome.className = "outcome service_error";
+  outputScreen.dataset.state = "failed";
   terminal.textContent = message;
-  duration.textContent = "";
-  revision.textContent = "";
+}
+
+// Clears what the last run showed: its diagnostics and their marks in the
+// editor, its output, its duration and compiler revision, and its
+// topology.
+function clearRun() {
   diagnostics.hidden = true;
   diagnostics.replaceChildren();
-  clearSourceDiagnostics();
+  markErrors([]);
+  terminal.textContent = "";
+  duration.textContent = "";
+  revision.textContent = "";
   clearTopology();
+}
+
+// Marks the error spans of a run in the editor, redrawing it only when
+// there are marks to add or remove.
+function markErrors(spans) {
+  if (spans.length === 0 && errorSpans.length === 0) return;
+  errorSpans = spans;
+  renderSource();
 }
