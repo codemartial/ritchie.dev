@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Design with Ritchie: A Pathology Laboratory</title>
+  <meta name="description" content="Watch a consultant and a client design a diagnostic laboratory, write it in Ritchie and run it. 16 minutes.">
+  <link rel="canonical" href="https://ritchie.dev/video/pathlab/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ritchie">
+  <meta property="og:title" content="System Design with Ritchie">
+  <meta property="og:description" content="Watch a consultant and a client design a diagnostic laboratory, write it in Ritchie and run it. 16 minutes.">
+  <meta property="og:url" content="https://ritchie.dev/video/pathlab/">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/video.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/video.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Design a pathology laboratory, a 16-minute video. The laboratory has four connected modules: histology, lab, monitoring and billing.">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="System Design with Ritchie">
+  <meta name="twitter:description" content="Watch a consultant and a client design a diagnostic laboratory, write it in Ritchie and run it. 16 minutes.">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/video.png">
+  <meta name="twitter:image:alt" content="Design a pathology laboratory, a 16-minute video. The laboratory has four connected modules: histology, lab, monitoring and billing.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3edf5">
+  <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ritchie.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Videos",
+        "item": "https://ritchie.dev/video/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "System Design with Ritchie",
+        "item": "https://ritchie.dev/video/pathlab/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://ritchie.dev/video/pathlab/#article",
+    "url": "https://ritchie.dev/video/pathlab/",
+    "mainEntityOfPage": "https://ritchie.dev/video/pathlab/",
+    "headline": "System Design with Ritchie: A Pathology Laboratory",
+    "description": "Watch a consultant and a client design a diagnostic laboratory, write it in Ritchie and run it. 16 minutes.",
+    "image": "https://ritchie.dev/assets/social/video.png",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://tahirhashmi.com/#person",
+      "url": "https://tahirhashmi.com/",
+      "name": "Tahir Hashmi"
+    },
+    "isPartOf": { "@id": "https://ritchie.dev/#website" },
+    "inLanguage": "en-GB"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
+  <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/video.css?h=8b1456287930f860f784">
+  <script src="https://ritchie.dev/assets/video.js?h=d48dfb3c17ae64659d34" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ritchie home">
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/tour/">Tour</a>
+        <a href="/playground/">Playground</a>
+        <a href="/tech/">Technology</a>
+        <a href="/downloads/">Downloads</a>
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
+    </div>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
+
+  <main id="content">
+    <section class="video-band" aria-labelledby="video-heading">
+      <div class="video-stage">
+        <h1 id="video-heading">System Design with Ritchie</h1>
+        <div class="video-frame" data-player="https://player.mux.com/h4kI7RtgRCU00YB1dKowQyAcinjkrZluOtZvZOhl2Xgk" data-title="System Design with Ritchie">
+          <video controls playsinline crossorigin="anonymous" preload="none" width="1920" height="1080" poster="https://ritchie.dev/video/pathlab/poster.jpg?h=66532eae2d64c1b2953c" src="https://stream.mux.com/h4kI7RtgRCU00YB1dKowQyAcinjkrZluOtZvZOhl2Xgk.m3u8" aria-label="System Design with Ritchie"></video>
+        </div>
+        <ol class="video-chapters" aria-label="Chapters">
+          <li><button type="button" data-start="9" disabled><span class="video-chapter-time">0<span class="video-chapter-colon">:</span>09</span> <span class="video-chapter-title">Problem</span> <span class="video-chapter-about">What the laboratory needs</span></button></li>
+          <li><button type="button" data-start="131" disabled><span class="video-chapter-time">2<span class="video-chapter-colon">:</span>11</span> <span class="video-chapter-title">Why Ritchie</span> <span class="video-chapter-about">What the language includes</span></button></li>
+          <li><button type="button" data-start="256" disabled><span class="video-chapter-time">4<span class="video-chapter-colon">:</span>16</span> <span class="video-chapter-title">Entities</span> <span class="video-chapter-about">The records and their keys</span></button></li>
+          <li><button type="button" data-start="435" disabled><span class="video-chapter-time">7<span class="video-chapter-colon">:</span>15</span> <span class="video-chapter-title">APIs</span> <span class="video-chapter-about">Services, errors and events</span></button></li>
+          <li><button type="button" data-start="537" disabled><span class="video-chapter-time">8<span class="video-chapter-colon">:</span>57</span> <span class="video-chapter-title">Architecture</span> <span class="video-chapter-about">Four modules on one page</span></button></li>
+          <li><button type="button" data-start="650" disabled><span class="video-chapter-time">10<span class="video-chapter-colon">:</span>50</span> <span class="video-chapter-title">Modules</span> <span class="video-chapter-about">A folder for each module</span></button></li>
+          <li><button type="button" data-start="662" disabled><span class="video-chapter-time">11<span class="video-chapter-colon">:</span>02</span> <span class="video-chapter-title">Types</span> <span class="video-chapter-about">The compiler rejects a mistake</span></button></li>
+          <li><button type="button" data-start="745" disabled><span class="video-chapter-time">12<span class="video-chapter-colon">:</span>25</span> <span class="video-chapter-title">Code</span> <span class="video-chapter-about">Transactions and queries</span></button></li>
+          <li><button type="button" data-start="864" disabled><span class="video-chapter-time">14<span class="video-chapter-colon">:</span>24</span> <span class="video-chapter-title">Run</span> <span class="video-chapter-about">A restart with a call still due</span></button></li>
+        </ol>
+        <p class="video-lede">In 16 minutes, a consultant and a client design a diagnostic laboratory, from the first question to a running program that recovers after a restart.</p>
+      </div>
+    </section>
+
+    <section class="shell video-next" aria-labelledby="video-next-heading">
+      <h2 id="video-next-heading">Try it yourself</h2>
+      <div class="video-links">
+        <a class="path-card" href="/tour/">
+          <h3>Learn Ritchie</h3>
+          <p>Learn the whole language, with programs that you can run on the page.</p>
+          <strong>Take a Tour</strong>
+        </a>
+        <a class="path-card" href="/downloads/">
+          <h3>Downloads</h3>
+          <p>Install Ritchie and run programs on your own computer.</p>
+          <strong>Get Ritchie</strong>
+        </a>
+        <a class="path-card" href="https://github.com/codemartial/ritchie/tree/main/docs/examples/laboratory">
+          <h3>The laboratory&#39;s code</h3>
+          <p>Read the program that the video builds, with its expected output.</p>
+          <strong>View it on GitHub</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
+    </div>
+  </footer>
+</body>
+</html>

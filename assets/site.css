@@ -1,9 +1,12 @@
+/* The fonts that the page preloads (templates/base.html) use
+   font-display: block, so that text is not laid out in a fallback font first
+   and then moved when the font applies. */
 @font-face {
   font-family: "Barlow Condensed";
   src: url("/fonts/barlow-condensed-v13-latin-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -11,7 +14,7 @@
   src: url("/fonts/barlow-semi-condensed-v16-latin-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -19,7 +22,7 @@
   src: url("/fonts/BarlowSemiCondensed-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -35,7 +38,7 @@
   src: url("/fonts/IosevkaTerm-Latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 :root {
@@ -76,6 +79,10 @@
   --radius: 14px;
   --radius-sm: 9px;
   --content: 1180px;
+  /* The gap between the page's column, which holds the glass panes, and the
+     window's sides. The gaps above and below a pane also follow the
+     window's width. */
+  --edge: 2.5vw;
   --measure: 730px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --glow-a: rgb(183 110 121 / 16%);
@@ -145,7 +152,12 @@
   box-sizing: border-box;
 }
 
+/* The page's scrollbar is the browser's own, thin, with a thumb in the colour
+   of the page's stronger rules and no visible track. A system that hides
+   scrollbars until the page scrolls still does so. */
 html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--line-strong) 70%, transparent) transparent;
   scroll-behavior: smooth;
   scroll-padding-top: 7rem;
   -webkit-text-size-adjust: 100%;
@@ -257,7 +269,7 @@ code:not(pre code) {
 }
 
 .shell {
-  width: min(calc(100% - 3rem), var(--content));
+  width: min(calc(100% - 2 * var(--edge)), var(--content));
   margin-inline: auto;
 }
 
@@ -376,8 +388,8 @@ code:not(pre code) {
 }
 
 /* The QR code for the site's address (see base.html) is printed on a white
-   card set into a small aluminium plate, like the home page's archetype
-   plates, with the address engraved below it. The card is white in both
+   card set into a small aluminium plate, like the plates of the
+   home page, with the address engraved below it. The card is white in both
    themes, because a phone's camera reads dark modules on a light ground
    most reliably. The page behind the plate is dimmed and blurred. On a
    phone the QR code fills the screen on plain white instead, which gives a
@@ -553,8 +565,8 @@ main {
   }
 }
 
-/* The writing on each textured hero, the playground's introduction and the
-   home page's path cards sit on panes of frosted glass that stand off the
+/* The writing on each textured hero and the home page's diagrams, path cards
+   and closing panel sit on panes of frosted glass that stand off the
    texture, fastened at their corners by Phillips PH2 pan-head screws. Each
    pane is lit like the pyramids, from above and slightly to the right: the
    pane's top edge catches the light and it casts a soft shadow to the
@@ -591,8 +603,9 @@ main {
 
 .hero-grid > div:first-child,
 .page-hero > .shell,
-.playground-intro > .shell,
-.path-card {
+.path-card,
+.home .wide-diagram,
+.section-pane {
   --screw-size: 16px;
   --screw-inset: 10px;
 
@@ -615,8 +628,30 @@ main {
     -10px 18px 36px -14px var(--glass-shadow);
 }
 
+/* The contents of a hero's pane form one block, as wide as the widest of
+   them, in the centre of the pane. Within the block they stay aligned to the
+   left. */
+.hero-grid > div:first-child,
+.page-hero > .shell {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  align-content: center;
+  justify-content: center;
+}
+
+.hero .eyebrow,
+.page-hero .eyebrow {
+  justify-self: start;
+}
+
+/* The text of a path card is at most 30rem wide, so a wider card has equal
+   space on both sides of it. */
+.path-card {
+  padding-inline: max(var(--pane-pad-inline), (100% - 30rem) / 2);
+}
+
 .hero {
-  padding: clamp(3rem, 6vw, 5rem) 0 clamp(4.5rem, 9vw, 7.5rem);
+  padding: min(6vw, 5rem) 0 min(9vw, 7.5rem);
   border-bottom: 1px solid var(--line);
 }
 
@@ -637,8 +672,8 @@ main {
    6.5rem). The pane adds its padding around that, so the first column is
    wider by twice the padding, and the code window's column and the gap
    between the two are narrower by as much. The gap between the pane and
-   the code window is 1.5rem, the smallest gap between the shell and the
-   window's edges, so the code window takes the rest of the width. The
+   the code window is 1.5rem, and --edge where the code window is below the
+   pane, so the code window takes the rest of the width. The
    pane and the code window are stretched to the same height, and the code
    window's screen takes the height its code does not need, so the output
    screen stays at the window's bottom. */
@@ -678,7 +713,6 @@ main {
    eyebrow's drop-shadow filter follows that outline. */
 .hero .eyebrow,
 .page-hero .eyebrow,
-.playground-intro .eyebrow,
 .path-card .eyebrow {
   position: relative;
   display: inline-flex;
@@ -693,7 +727,6 @@ main {
 
 .hero .eyebrow::before,
 .page-hero .eyebrow::before,
-.playground-intro .eyebrow::before,
 .path-card .eyebrow::before {
   content: "";
   position: absolute;
@@ -736,7 +769,10 @@ h1 {
   font-family: "Barlow Condensed", sans-serif;
   font-size: clamp(2.6rem, 5vw, 4.15rem);
   line-height: 0.98;
-  text-wrap: balance;
+  /* The claim breaks only at its <br>. The fallback font, which text is laid
+     out in until the web font applies, is wider, and would add a line that
+     moves everything below it. */
+  white-space: nowrap;
 }
 
 h2 {
@@ -781,20 +817,6 @@ h4 {
   --screen-edge: rgb(59 43 75 / 18%);
   --screen-lip: rgb(255 255 255 / 70%);
   --screen-glare: rgb(255 255 255 / 55%);
-  --steel-hi: #f1f3f5;
-  --steel-mid: #cfd3d9;
-  --steel-lo: #a8aeb7;
-  --steel-edge: rgb(30 34 42 / 30%);
-  --scale-glass: rgb(226 238 244 / 30%);
-  --scale-sheen: rgb(255 255 255 / 65%);
-  --scale-shade: rgb(90 110 130 / 22%);
-  --scale-edge-lit: rgb(255 255 255 / 95%);
-  --scale-edge-dark: rgb(70 90 110 / 45%);
-  --scale-tick: rgb(30 38 56 / 70%);
-  --scale-tick-wall: rgb(255 255 255 / 75%);
-  --scale-drop: rgb(40 30 60 / 14%);
-  --calliper-drop: rgb(40 30 60 / 35%);
-  --lcd-face: #aeb6a1;
   --display-face: #e2e1db;
   --display-ink: #222226;
   --display-glow: none;
@@ -843,20 +865,6 @@ h4 {
     --screen-edge: rgb(0 0 0 / 50%);
     --screen-lip: rgb(255 255 255 / 9%);
     --screen-glare: rgb(255 255 255 / 5%);
-    --steel-hi: #a9afb8;
-    --steel-mid: #858b95;
-    --steel-lo: #5c626b;
-    --steel-edge: rgb(0 0 0 / 45%);
-    --scale-glass: rgb(160 195 215 / 10%);
-    --scale-sheen: rgb(255 255 255 / 20%);
-    --scale-shade: rgb(0 0 0 / 25%);
-    --scale-edge-lit: rgb(255 255 255 / 45%);
-    --scale-edge-dark: rgb(0 0 0 / 50%);
-    --scale-tick: rgb(230 240 250 / 70%);
-    --scale-tick-wall: rgb(0 0 0 / 45%);
-    --scale-drop: rgb(0 0 0 / 30%);
-    --calliper-drop: rgb(0 0 0 / 60%);
-    --lcd-face: #899180;
     --display-face: #030405;
     --display-ink: #e2e8f0;
     --display-glow: 0 0 3px rgb(190 215 255 / 45%);
@@ -1219,7 +1227,7 @@ h4 {
    a Run key (see code_windows in templates/components.html). Each is a dark
    screen recessed into the bezel like the code's, dark in both themes and
    so with the same colours in both. It shows the compiler's diagnostics and
-   then what the program printed, which scroll when there is more, above a
+   then what the program printed, which scroll when there is more, behind a
    status line, under a faint rule, that describes the last run. The output
    text is coloured by the run's outcome: green when the program completed,
    red when it failed and amber when it reached a limit.
@@ -1230,6 +1238,12 @@ h4 {
    it. */
 .playground-output,
 .code-window-output {
+  /* The status line's height: a line, its padding and its rule. */
+  --status-height: calc(1lh + 0.75rem + 1px);
+  position: relative;
+  /* Limits what the status line's blur takes in to the screen itself, so that
+     the light bezel does not show in its corners. */
+  will-change: opacity;
   overflow: hidden;
   border-radius: 6px;
   background:
@@ -1271,9 +1285,21 @@ h4 {
   outline-offset: -2px;
 }
 
+/* The status line lies over the end of the output, which shows through it, so
+   that output which continues below is seen to do so. The output's bottom
+   padding keeps its last line clear of the status line. */
 .playground-status,
 .code-window-output-status {
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  height: var(--status-height);
   margin: 0;
+  /* The screen's own rounding does not clip the blur. */
+  border-radius: 0 0 6px 6px;
+  background: color-mix(in srgb, var(--terminal-bg) 40%, transparent);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   overflow: hidden;
   border-top: 1px solid rgb(255 255 255 / 9%);
   color: var(--terminal-muted);
@@ -1286,17 +1312,34 @@ h4 {
 }
 
 .code-window-output-text {
-  height: calc(3lh + 1.1rem);
-  padding: 0.6rem 1rem 0.5rem;
+  height: calc(3lh + 1.1rem + var(--status-height));
+  padding: 0.6rem 1rem calc(0.5rem + var(--status-height));
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+/* The home page's screen is tall enough for the eight lines that its
+   program prints, set closer together than in other code windows. Its type
+   is sized, as the code's is, so that the longest of those lines, the
+   statistics, fits without wrapping: 66 characters, with room to spare. */
+.home .code-window-output-text,
+.home .code-window-output-status {
+  font-size: min(1em, calc((100cqi - 3rem) / 69 * 2));
+  line-height: 1.35;
+}
+
+.home .code-window-output-text {
+  height: calc(8lh + 1.1rem + var(--status-height));
 }
 
 .code-window-diagnostic {
   color: #ff9d9d;
 }
 
-.code-window-output-status {
+/* In an article the status line would otherwise have a paragraph's margin,
+   which would raise it over the last line of the output. */
+.code-window-output > .code-window-output-status {
+  margin: 0;
   padding: 0.3rem 1rem 0.45rem;
 }
 
@@ -1338,25 +1381,34 @@ h4 {
 }
 
 .home .code-window pre {
-  --columns: 60;
+  --columns: 64;
+  /* No blank line above or below the code: the same padding as at the
+     sides. */
+  --code-padding-block: clamp(0.6rem, 2cqi, 1rem);
 
   font-size: min(calc((100cqi - 2 * clamp(0.6rem, 2cqi, 1rem)) / (var(--columns) + 1) * 2), 0.9rem);
 }
 
-/* Notes on the lines of a code window: a line that has a note
-   (static/assets/code-notes.js) fills the width of the code, so that the
-   whole row responds to the pointer, and is shaded faintly while its note
-   is shown. The note is a small dark label, like the output screen, under
-   the line, fixed in the window and placed by the script. In dark mode the
-   label is a lighter slate than the code's screen, so that it stands out
-   from the code it covers. */
-.code-window .has-note {
-  display: inline-block;
-  min-width: 100%;
+/* Tooltips on the keywords of a code window and the lines of its output: a keyword that has one
+   (static/assets/code-notes.js) has a light dotted underline, and is shaded
+   faintly while its tooltip is shown. The tooltip is a small dark label,
+   like the output screen, under the keyword, fixed in the window and placed
+   by the script. In dark mode the label is a lighter slate than the code's
+   screen, so that it stands out from the code it covers. */
+.code-window .code-hint {
+  cursor: help;
+  text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
-.code-window .has-note[data-noted] {
-  background: color-mix(in srgb, var(--code-text) 8%, transparent);
+.code-window-output .code-hint[data-noted] {
+  background: rgb(255 255 255 / 10%);
+}
+
+.code-window pre .code-hint[data-noted] {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--code-text) 10%, transparent);
 }
 
 .code-note {
@@ -1375,6 +1427,26 @@ h4 {
   pointer-events: none;
 }
 
+/* The keyword that a tooltip explains heads it. */
+.code-note code:first-child {
+  display: block;
+}
+
+/* An output line's tooltip is a call, which is wider than a keyword's note
+   and is kept to one line. It covers the dark output screen, so it
+   is a lighter slate than that. */
+.code-note:has(.code-note-call) {
+  background: color-mix(in srgb, var(--code-note-bg) 82%, white);
+  max-width: min(44rem, calc(100vw - 16px));
+}
+
+.code-note .code-note-call {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .code-note[hidden] {
   display: none;
 }
@@ -1387,235 +1459,6 @@ h4 {
   font-size: 0.95em;
 }
 
-/* The page's scrollbar is a digital calliper, built by
-   static/assets/calliper.js at the right of the window, below the header,
-   over the page's content where the margin is too narrow for it. It stands
-   on end with its fixed jaw at the top and its jaws pointing into the
-   page. The beam is a bar of clear glass, which blurs the page behind it,
-   held at the top by the steel fixed jaw. The glass is etched with a scale
-   from the fixed jaw down, with a tick every 4 pixels, a longer one every
-   20 and a longer one still every 40. The sliding head is a steel slide
-   carrying a black plastic housing, with a liquid-crystal display set into
-   it that reads down the beam, a button and a knurled thumb roller. As the
-   page scrolls the head slides down the beam, so the gap between the jaws
-   is the distance scrolled, and the display reads how far down the page is
-   as a percentage. Pressing on the beam brings the head's jaw there, and
-   dragging the head slides it. The calliper replaces the native scrollbar,
-   which is hidden only once the script has built it, and only for a mouse
-   or trackpad; with touch the native scrollbar stays. Lit like the rest of
-   the page from the upper right, its steel is brightest at the right and
-   casts its shadow to the lower left, and the glass catches the light
-   along its right edge. It slides in from beyond the right edge of the
-   window when the page scrolls or the pointer comes near that edge, and
-   slides out again when it is no longer in use. */
-html.has-calliper {
-  scrollbar-width: none;
-}
-
-html.has-calliper::-webkit-scrollbar {
-  display: none;
-}
-
-.calliper {
-  --jaw: 12px;
-  --head: 80px;
-  --steel:
-    var(--metal-grain) 0 0 / 64px 64px,
-    linear-gradient(270deg, var(--steel-hi), var(--steel-mid) 55%, var(--steel-lo));
-
-  position: fixed;
-  z-index: 15;
-  top: calc(var(--header-h, 72px) + 8px);
-  right: 2px;
-  bottom: 8px;
-  width: 16px;
-  translate: calc(100% + 8px) 0;
-  transition: translate 500ms cubic-bezier(0.5, 0, 0.75, 0);
-  contain: size layout style;
-  user-select: none;
-}
-
-/* The calliper is out of sight beyond the right edge of the window until
-   it is wanted, and slides in, slowing as it arrives, and out again,
-   gathering speed as it leaves. calliper.js decides when. The calliper is
-   redrawn on every frame while the page scrolls, so it is built to keep
-   that cheap. Its size does not depend on what is inside it, and its
-   layout and counters are kept apart from the page's (`contain`), so
-   changes inside it never lay out the page again. The script moves the
-   head with a translation, which needs no layout, and the head is a layer
-   of its own, which the compositor moves without redrawing the page. Paint
-   is not contained, because the calliper's shadows fall outside its box. */
-.calliper.is-in {
-  translate: 0 0;
-  transition: translate 500ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.calliper[hidden] {
-  display: none;
-}
-
-/* The glass beam and its etched scale. The glass is slightly tinted and
-   blurs what is behind it; its right edge is bright where it catches the
-   light, and its left edge is darker, where light passing through the edge
-   is bent away. Each tick is etched, and the longest have a second line
-   beside them where the etching's far wall shows through the glass. The
-   beam casts a faint shadow to the lower left. */
-.calliper-beam {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 6px;
-  border-radius: 0 1px 2px 0;
-  background:
-    repeating-linear-gradient(180deg, var(--scale-tick) 0 1px, var(--scale-tick-wall) 1px 2px, transparent 2px 40px) 0 var(--jaw) / 6px 100% no-repeat,
-    repeating-linear-gradient(180deg, var(--scale-tick) 0 1px, transparent 1px 20px) 0 var(--jaw) / 4px 100% no-repeat,
-    repeating-linear-gradient(180deg, var(--scale-tick) 0 1px, transparent 1px 4px) 0 var(--jaw) / 2px 100% no-repeat,
-    linear-gradient(270deg, var(--scale-sheen), transparent 35%, transparent 70%, var(--scale-shade)),
-    var(--scale-glass);
-  box-shadow:
-    inset -1px 0 0 var(--scale-edge-lit),
-    inset 1px 0 0 var(--scale-edge-dark),
-    inset 0 -1px 0 var(--scale-edge-dark),
-    -1px 2px 3px var(--scale-drop);
-  -webkit-backdrop-filter: blur(1.5px) saturate(1.2);
-  backdrop-filter: blur(1.5px) saturate(1.2);
-  cursor: pointer;
-}
-
-/* The fixed jaw, a steel block that holds the top of the glass. Its
-   measuring face is its lower edge, and its outer side tapers to the tip.
-   The jaw is cut to shape inside its mount, which casts its shadow, since a
-   shape cut out of an element cannot cast a shadow outside it. */
-.calliper-fixed {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: var(--jaw);
-  filter: drop-shadow(-1px 2px 1.5px var(--calliper-drop));
-}
-
-.calliper-jaw {
-  position: absolute;
-  inset: 0;
-  background: var(--steel);
-  clip-path: polygon(0 100%, 0 8px, 4px 2px, 4px 0, 100% 0, 100% 100%);
-}
-
-.calliper-head {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: var(--head);
-  top: var(--jaw);
-  filter: drop-shadow(-1px 2px 1.5px var(--calliper-drop));
-  cursor: grab;
-  will-change: translate;
-}
-
-.calliper-head:active {
-  cursor: grabbing;
-}
-
-/* The steel slide, with the sliding jaw, whose measuring face is its upper
-   edge, mirroring the fixed jaw. */
-.calliper-slide {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 18px;
-  background: var(--steel);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 4px 100%, 4px 10px, 0 4px);
-}
-
-/* The black plastic housing for the electronics. */
-.calliper-body {
-  position: absolute;
-  top: 14px;
-  right: 0;
-  bottom: 0;
-  left: 3px;
-  border-radius: 3px 2px 4px 3px;
-  background: linear-gradient(225deg, #474b54, #25272d 45%, #17181c);
-  box-shadow:
-    inset -1px 1px 0 rgb(255 255 255 / 16%),
-    inset 1px -1px 0 rgb(0 0 0 / 50%);
-}
-
-/* The display: dark segments on a grey-green reflective panel, recessed
-   into the housing under a glass with a glare across its upper part. */
-.calliper-lcd {
-  position: absolute;
-  top: 5px;
-  right: 2px;
-  left: 2px;
-  height: 41px;
-  border-radius: 1.5px;
-  background: var(--lcd-face);
-  box-shadow: inset -1px 1px 2px rgb(0 0 0 / 60%);
-  color: #1b2018;
-}
-
-.calliper-lcd::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(200deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 10%) 38%, transparent 40%);
-  content: "";
-}
-
-/* The digits read down the beam, from the fixed jaw, as they would on a
-   calliper turned on end with its fixed jaw at the top. */
-.calliper-readout {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 37px;
-  max-width: none;
-  height: 8px;
-  translate: -50% -50%;
-  rotate: 90deg;
-  fill: currentColor;
-  stroke: currentColor;
-}
-
-.calliper-button {
-  position: absolute;
-  top: 49px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 65% 35%, #767a84, #2b2d33 70%);
-  box-shadow:
-    0 0 0 1px #0c0d0f,
-    -0.5px 0.5px 1px rgb(0 0 0 / 60%);
-}
-
-/* The thumb roller, seen face on: a steel wheel with a knurled rim. At
-   8 pixels across its turning would not be visible, so it does not turn. */
-.calliper-roller {
-  position: absolute;
-  top: 70px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, var(--steel-hi) 0 18%, var(--steel-mid) 22% 32%, var(--steel-lo) 36% 44%, transparent 47%),
-    repeating-conic-gradient(var(--steel-hi) 0 15deg, var(--steel-lo) 15deg 30deg);
-  box-shadow: inset 0 0 0 0.5px var(--steel-edge);
-}
-
-@media print {
-  .calliper {
-    display: none;
-  }
-}
-
 .section {
   padding: clamp(4.5rem, 9vw, 7.5rem) 0;
   border-bottom: 1px solid var(--line);
@@ -1625,87 +1468,98 @@ html.has-calliper::-webkit-scrollbar {
   background: var(--surface-wash);
 }
 
-.section-head {
-  max-width: 760px;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.section-head p:last-child {
-  max-width: 43rem;
-  margin: 1.25rem 0 0;
-  color: var(--muted);
-  font-size: 1.22rem;
-}
-
-.surface-grid {
+/* Every section of the home page has the same grid: its headline in the left
+   half, its text in the right half, and what follows as wide as both. */
+.section-head,
+.effort-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem clamp(2rem, 5vw, 4.5rem);
 }
 
-/* The home page's archetype cards are small plates of the code windows'
-   sandblasted aluminium, held at their corners by the same Torx screws.
-   Each archetype's sigil is on a one-line display set into the plate, the
-   same display as a code window's file name, and the name is engraved.
-   The display is the same square on every plate, wide enough for three
-   characters, such as T~>. Beside it are two status LEDs, labelled Done
-   and In progress; every plate carries both, and the one its data-state
-   names is lit. The two printed labels are generated content and hidden
-   from assistive technology, so that the page's text, as a screen reader
-   or an agent reading the page sees it, holds only the plate's state, in
-   a visually hidden "Status: Done" or "Status: In progress". Between 981 and 1100 pixels the five plates are
-   narrowest, and the plate's padding at its sides is reduced to 1rem so
-   that the display, the gap and the labels, about 138 pixels, fit on one
-   line in a plate whose content is 130 pixels wide at 981 pixels. */
-.surface {
-  position: relative;
-  min-width: 0;
-  padding: 1.5rem 1.35rem 1.7rem;
-  border: 1px solid var(--metal-edge);
+/* Below the hero, the headlines of the home page have the same size, whether
+   they are a section's or a card's, except for the two below, and every paragraph has the body's size. */
+.home .section :is(h2, h3) {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+/* Two headlines are beside a paragraph of six lines. While they are, they are
+   large enough to fill their half of the panel. */
+@media (min-width: 981px) {
+  .home :is(.section-plate, .section-pane) h2 {
+    font-size: clamp(2.7rem, 5.7vw, 4.45rem);
+    letter-spacing: -0.018em;
+    line-height: 0.98;
+  }
+}
+
+/* Every paragraph also has the same colour, that of the hero's lede. */
+.home .section p:not(.eyebrow) {
+  color: var(--ink-soft);
+}
+
+/* Text does not sit on the texture: a block of it has an opaque panel, or it
+   shares one glass pane with the diagram below it (see .section-pane). The panel
+   casts the same shadow as the glass panes. The panels, panes and plates of a
+   section are 1rem apart. */
+.section-head,
+.effort-people,
+.effort-results,
+.sketch-panel {
+  padding: var(--pane-pad) var(--pane-pad-inline);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper-raised);
+  box-shadow:
+    var(--hairline-highlight),
+    -10px 18px 36px -14px var(--glass-shadow);
+}
+
+.section-head {
+  margin-bottom: 1rem;
+}
+
+.section-pane .section-head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.effort-grid {
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.effort-people p:last-child {
+  margin-bottom: 0;
+}
+
+/* A statement that is a hard, invariant fact is engraved on a plate of the
+   code windows' sandblasted aluminium, held at its corners by the same Torx
+   screws. No other block of text on the home page is on such a plate. */
+.section-plate {
+  border-color: var(--metal-edge);
   border-radius: 4px;
   background:
-    var(--torx-a) left 3px top 3px / 7px no-repeat,
-    var(--torx-b) right 3px top 3px / 7px no-repeat,
-    var(--torx-c) left 3px bottom 3px / 7px no-repeat,
-    var(--torx-d) right 3px bottom 3px / 7px no-repeat,
+    var(--torx-a) left 6px top 6px / 10px no-repeat,
+    var(--torx-b) right 6px top 6px / 10px no-repeat,
+    var(--torx-c) left 6px bottom 6px / 10px no-repeat,
+    var(--torx-d) right 6px bottom 6px / 10px no-repeat,
     var(--metal-grain) 0 0 / 64px 64px,
     var(--metal-face);
   box-shadow: var(--metal-bevel), var(--shadow-soft);
   color: var(--metal-ink);
+  text-shadow: var(--metal-engrave);
 }
 
-.surface code {
-  position: relative;
-  display: inline-grid;
-  width: 3.1rem;
-  height: 3.1rem;
-  flex: none;
-  place-items: center;
-  border-radius: 3px;
-  background: var(--display-face);
-  box-shadow:
-    var(--display-recess),
-    1px -1px 0 var(--display-lip);
-  color: var(--display-ink);
-  font-size: 1.3rem;
-  text-shadow: var(--display-glow);
-}
-
-.surface code::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--display-glass);
-  box-shadow: var(--display-glass-edge);
-  content: "";
-}
-
-.surface-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.9rem;
-  margin-bottom: 1.3rem;
+.section-head p:last-child {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 .status {
@@ -1812,17 +1666,59 @@ html.has-calliper::-webkit-scrollbar {
   }
 }
 
-.surface h3 {
-  margin-bottom: 0.65rem;
-  color: var(--metal-ink);
-  text-shadow: var(--metal-engrave);
+/* These panels have a drawing behind their text, which
+   scripts/sketches.py makes. The drawing covers the panel in a faint tint of
+   the ink, so that the text stays easy to read. */
+.sketch-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  place-items: stretch;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
-.surface p {
-  margin: 0;
-  color: color-mix(in srgb, var(--metal-ink) 75%, transparent);
-  font-size: 1rem;
-  line-height: 1.5;
+.sketch-panel,
+.effort-results {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.sketch-panel {
+  aspect-ratio: 3 / 2;
+}
+
+.sketch-panel::before,
+.effort-results::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--sketch-strength);
+  -webkit-mask: var(--sketch) bottom / cover no-repeat;
+  mask: var(--sketch) bottom / cover no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.sketch-domain {
+  --sketch: url("sketch-domain.svg?v=18caebb1");
+  --sketch-strength: 0.04;
+}
+
+/* The strokes of the machine cover more of its panel than those of the map,
+   so they are fainter, and the two panels look alike. */
+.sketch-machine {
+  --sketch: url("sketch-machine.svg?v=d5a58428");
+  --sketch-strength: 0.028;
+}
+
+.sketch-panel h3 {
+  margin-bottom: 0.9rem;
+}
+
+.sketch-panel p {
+  text-wrap: pretty;
 }
 
 .path-grid {
@@ -1861,8 +1757,226 @@ html.has-calliper::-webkit-scrollbar {
   color: var(--teal);
 }
 
+/* Where the four panes meet, the Ri of the favicon is behind the glass. It is
+   ri.svg, the favicon's drawing without the favicon's crop. The box is as large
+   as one pane and in the centre of the grid, and the drawing is the largest
+   square that fits in it. It is faint enough for the text in front of it to
+   stay easy to read. On a phone, where the panes are in one column, the
+   drawing is as wide as the page. */
+.path-grid {
+  position: relative;
+  z-index: 0;
+  grid-auto-rows: 1fr;
+}
+
+.path-grid::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(25% + 0.25rem);
+  background: url("ri.svg?v=c704bcb8") center / contain no-repeat;
+  content: "";
+  opacity: 0.125;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .path-grid::before {
+    opacity: 0.075;
+  }
+}
+
+/* Cards side by side align their headings at the top and their links at the
+   bottom. */
+.path-grid .path-card {
+  justify-content: flex-start;
+}
+
+.path-grid .path-card > a {
+  margin-top: auto;
+}
+
+/* A card's tape is as long as its label, like the hero's. */
+.path-card .eyebrow {
+  align-self: flex-start;
+}
+
+/* The home page's drawing of effort against growth. */
+/* A diagram on a glass pane shrinks with the pane and never scrolls. */
+.home .wide-diagram {
+  margin: 0;
+}
+
+/* On a phone the topology diagram uses the pane's side padding too, and its
+   own blank margins, 6% of its width at each side, reach past the pane. */
+@media (max-width: 640px) {
+  .home .wide-diagram img {
+    width: calc(100% + 3.5rem);
+    max-width: none;
+    margin-inline: -1.75rem;
+  }
+}
+
+/* The diagram is on the pane that it shares with the text above it. */
+.home .section-pane .wide-diagram {
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.growth svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.growth path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.growth-guides {
+  stroke: var(--line);
+  stroke-dasharray: 2 7;
+  stroke-width: 1.5;
+}
+
+.growth-axes {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.growth-other {
+  stroke: var(--rust);
+  stroke-width: 3.5;
+}
+
+.growth-ritchie {
+  stroke: var(--teal);
+  stroke-width: 6;
+}
+
+.growth text {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  font-size: 22px;
+}
+
+.growth-other-text {
+  fill: var(--rust-dark);
+}
+
+.growth .growth-ritchie-text {
+  fill: var(--teal);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.growth-axis-text {
+  fill: var(--muted);
+}
+
+/* On a phone the whole drawing fits the column, so its labels are larger in
+   the drawing's own units to stay legible. */
+@media (max-width: 640px) {
+  .growth text {
+    font-size: 36px;
+  }
+
+  .growth .growth-ritchie-text {
+    font-size: 46px;
+  }
+
+  .growth-other {
+    stroke-width: 5;
+  }
+
+  .growth-ritchie {
+    stroke-width: 9;
+  }
+}
+
+.effort-people h3:not(:first-child) {
+  margin-top: 2rem;
+}
+
+/* The benchmark's results have its own dot plot of every run behind them. */
+.effort-results {
+  --sketch: url("sketch-benchmark.svg?v=36c1f420");
+  --sketch-strength: 0.03;
+}
+
+/* With its caption, which its height leaves out, the table is as tall as its
+   panel, which is as tall as the text beside it. */
+.effort-table {
+  width: 100%;
+  height: calc(100% - 3rem);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.effort-table caption,
+.effort-table thead th,
+.effort-table tbody span {
+  color: var(--muted);
+}
+
+.effort-table caption {
+  padding-bottom: 1rem;
+  text-align: left;
+}
+
+.effort-table :is(th, td) {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+}
+
+.effort-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.effort-table :is(th, td):first-child {
+  text-align: left;
+}
+
+.effort-table thead th {
+  font-size: 0.95rem;
+}
+
+.effort-table tbody :is(th, td) {
+  font-size: 1.35rem;
+}
+
+.effort-table tbody span {
+  font-size: 1rem;
+}
+
+.effort-table .effort-lead :is(th, td) {
+  color: var(--rust-dark);
+  font-weight: 700;
+}
+
+.effort-table .effort-lead span {
+  font-weight: 400;
+}
+
+@media (max-width: 980px) {
+  .section-head,
+  .effort-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .effort-table {
+    height: auto;
+  }
+}
+
 .page-hero {
-  padding: clamp(4.7rem, 9vw, 7.5rem) 0 clamp(3.7rem, 7vw, 5.5rem);
+  padding: min(9vw, 7.5rem) 0 min(7vw, 5.5rem);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1901,8 +2015,7 @@ html.has-calliper::-webkit-scrollbar {
    a thin track etched into the page, with a pointer in the accent colour,
    a slender triangle, that sits on the track pointing at the first line
    of the section being read and slides along the track as the page
-   scrolls, as the calliper's head slides down its beam. Lit from the
-   upper right, the pointer casts a small shadow down and to the left. The
+   scrolls. Lit from the upper right, the pointer casts a small shadow down and to the left. The
    current section's link is in ink and the others are muted.
    static/assets/toc.js marks the current link and places the pointer;
    without the script the track is drawn but holds no pointer. */
@@ -1980,6 +2093,43 @@ html.has-calliper::-webkit-scrollbar {
   color: var(--ink);
 }
 
+.toc-child {
+  padding-left: 0.9rem;
+}
+
+/* The opening of a page such as /tour/, above the table of contents: its text
+   has the width of an article, and its diagram has the width of the page. */
+/* A topology map drawn by rcatlas, as wide as the column that contains it. On a
+   phone the map keeps a legible size and scrolls sideways. */
+.wide-diagram {
+  margin: 2.25rem 0;
+}
+
+.wide-diagram-scroll {
+  overflow-x: auto;
+}
+
+.wide-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .wide-diagram-scroll img[width="1860"] {
+    min-width: 700px;
+  }
+}
+
+.wide-diagram figcaption {
+  max-width: var(--measure);
+  margin: 1rem auto 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
 /* A word or address too long for the column, such as a URL in a
    reference, breaks at the column's edge instead of widening the page. */
 .article {
@@ -2026,6 +2176,10 @@ html.has-calliper::-webkit-scrollbar {
 
 .article h3 {
   margin: 3.25rem 0 1rem;
+}
+
+.article h4 {
+  margin: 2.25rem 0 0.6rem;
 }
 
 .article p {
@@ -2176,6 +2330,32 @@ html.has-calliper::-webkit-scrollbar {
   box-shadow: var(--hairline-highlight), var(--shadow-soft);
 }
 
+/* A table of figures keeps each cell on one line and scrolls sideways where
+   the screen is too narrow for it. */
+.article .table-figures table {
+  margin: 0;
+}
+
+.article .table-figures :is(th, td) {
+  padding-inline: 0.4rem;
+}
+
+.article .table-figures :is(th, td):first-child {
+  padding-left: 0.85rem;
+}
+
+.article .table-figures :is(th, td):last-child {
+  padding-right: 0.85rem;
+}
+
+.article .table-figures td {
+  white-space: nowrap;
+}
+
+.article .table-figures tr:last-child td {
+  border-bottom: 0;
+}
+
 .copy-prompt-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2272,28 +2452,16 @@ html.has-calliper::-webkit-scrollbar {
   margin: 0;
 }
 
-@media (min-width: 981px) and (max-width: 1100px) {
-  .surface {
-    padding-inline: 1rem;
-  }
-}
-
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: var(--edge);
   }
 
   .hero-grid .code-window {
     max-width: 760px;
   }
 
-  .surface-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .surface:last-child {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 820px) {
@@ -2329,16 +2497,28 @@ html.has-calliper::-webkit-scrollbar {
   }
 
   .shell {
-    width: min(calc(100% - 2rem), var(--content));
+    width: min(calc(100% - 2 * var(--edge)), var(--content));
   }
 
   /* A glass pane's sides are narrower on a phone, so that the widest line
      in the home page's hero, its 288-pixel eyebrow, fits a 360-pixel
      screen: 288 pixels, two sides of 1.125rem and two 1-pixel borders make
-     326 pixels in a column of 328. The top and bottom keep their padding,
+     326 pixels in a column of 331. The top and bottom keep their padding,
      which keeps the writing clear of the screws in the corners. */
   :root {
+    --edge: 4vw;
     --pane-pad-inline: 1.125rem;
+  }
+
+  /* The header scrolls away with the page, because its two rows would take
+     about a seventh of a phone's screen, so a link to a section needs no
+     room for it. */
+  .site-header {
+    position: relative;
+  }
+
+  html {
+    scroll-padding-top: 1.5rem;
   }
 
   /* On a phone the navigation wraps below the logo, across the page
@@ -2359,9 +2539,11 @@ html.has-calliper::-webkit-scrollbar {
     overflow-x: auto;
   }
 
+  /* The links move closer together below 360px, so that all of them and
+     the GitHub mark fit a 320px screen. */
   .site-nav a {
     min-height: 38px;
-    padding-inline: 0.5rem;
+    padding-inline: clamp(0.25rem, 10vw - 1.75rem, 0.5rem);
     font-size: 0.9rem;
   }
 
@@ -2380,16 +2562,57 @@ html.has-calliper::-webkit-scrollbar {
   }
 
   .hero {
-    padding-top: 2rem;
+    padding-top: var(--edge);
   }
 
-  h1,
-  .page-hero h1 {
+  h1 {
     font-size: clamp(3.8rem, 20vw, 5rem);
   }
 
+  /* On a phone the page's header is compact, so that the text starts on
+     the first screen, and the headings below it are smaller to match. */
+  .page-hero {
+    padding: var(--edge) 0 calc(1.5 * var(--edge));
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.35rem, 11.5vw, 3rem);
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+
+  .page-hero .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+
+  .page-hero .lede {
+    margin-top: 0.8rem;
+    font-size: 1.15rem;
+  }
+
+  .page-hero .document-meta {
+    margin-top: 0.9rem;
+  }
+
+  .doc-layout,
+  .rite-layout {
+    padding-block: 2rem 3rem;
+  }
+
+  .article h2 {
+    margin: 3rem 0 1rem;
+    font-size: 2.1rem;
+  }
+
+  .section-heading {
+    margin: 3rem 0 1rem;
+  }
+
+  /* The claim's lines do not wrap, and the longer one is 6.42 times as wide
+     as its font size, so the size follows the width inside the pane: the
+     window less its two edges and the pane's sides and borders, 2.5rem. */
   .hero-claim {
-    font-size: clamp(2.65rem, 13vw, 3.7rem);
+    font-size: min((100vw - 2 * var(--edge) - 2.5rem) / 6.45, 3.7rem);
   }
 
   .lede {
@@ -2397,34 +2620,34 @@ html.has-calliper::-webkit-scrollbar {
   }
 
   .path-grid {
+    grid-auto-rows: auto;
     grid-template-columns: 1fr;
   }
 
-  .surface-grid {
-    gap: 0.7rem;
+  /* The Ri stays at the top of the screen, where a phone has no fixed header,
+     while the panes scroll past in front of it, and leaves with the last pane. It spans all four rows of the grid,
+     which needs the panes to have explicit rows. */
+  .path-grid::before {
+    position: sticky;
+    inset: 0 auto auto;
+    grid-area: 1 / 1 / 5 / 2;
+    align-self: start;
+    height: 100vw;
+    margin-inline: calc(50% - 50vw);
   }
 
-  .surface {
-    padding: 1.15rem 1rem 1.25rem;
-  }
+  .path-grid .path-card { grid-column: 1; }
+  .path-grid .path-card:nth-child(1) { grid-row: 1; }
+  .path-grid .path-card:nth-child(2) { grid-row: 2; }
+  .path-grid .path-card:nth-child(3) { grid-row: 3; }
+  .path-grid .path-card:nth-child(4) { grid-row: 4; }
 
-  .surface code {
-    width: 2.6rem;
-    height: 2.6rem;
-    font-size: 1.1rem;
-  }
-
-  .surface-head {
-    margin-bottom: 1rem;
-  }
-
-  .surface h3 {
-    font-size: 1.5rem;
+  .sketch-pair {
+    grid-template-columns: 1fr;
   }
 
   .hero .eyebrow,
   .page-hero .eyebrow,
-  .playground-intro .eyebrow,
   .path-card .eyebrow {
     font-size: 0.64rem;
     letter-spacing: 0.06em;
@@ -2441,7 +2664,7 @@ html.has-calliper::-webkit-scrollbar {
   }
 
   .article .code-window {
-    width: calc(100vw - 2rem);
+    width: calc(100vw - 2 * var(--edge));
   }
 
   .claude-installation-shots {
@@ -2498,6 +2721,13 @@ html.has-calliper::-webkit-scrollbar {
   .giallo [style*="color: #0184BC"] {
     color: #5ccfe6 !important;
   }
+
+  /* The names of errors, in the red of the eyebrows (--rust-dark) in light
+     mode. The amber that the eyebrows have in dark mode is too close to the
+     colour of keywords here, so this is a red. */
+  .giallo [style*="color: #7F4552"] {
+    color: #f28779 !important;
+  }
 }
 
 .news-list {
@@ -2524,8 +2754,47 @@ html.has-calliper::-webkit-scrollbar {
   transform: translateY(-2px);
 }
 
-.news-list > li > :last-child {
+.news-list > li > div > :last-child {
   margin-bottom: 0;
+}
+
+/* Each entry shows its page's image beside its text, and above it in a narrow
+   window. An entry without an image is only text. */
+.list-layout {
+  max-width: none;
+}
+
+.list-layout .news-list {
+  padding: 0;
+}
+
+/* The images are 880 pixels wide, so at 440 they need no scaling on a screen
+   with two pixels to each CSS pixel. */
+.list-layout .news-list > li:has(.list-image) {
+  display: grid;
+  padding: 1.5rem;
+  align-items: center;
+  gap: 1.25rem clamp(1.5rem, 3vw, 2.25rem);
+  grid-template-columns: min(440px, 40%) minmax(0, 1fr);
+}
+
+.list-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.list-layout .list-image img {
+  width: 100%;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .list-layout .news-list > li:has(.list-image) {
+    padding: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .news-list li + li {
@@ -2552,24 +2821,46 @@ html.has-calliper::-webkit-scrollbar {
   margin-bottom: 0.8rem;
 }
 
-.article .footnote-definition {
-  display: flex;
-  gap: 0.6rem;
-  margin: 2.5rem 0 0;
-  padding-top: 1rem;
+/* The footnotes, at the end of the page. Zola ends each one with a link back
+   to the place that refers to it. The place that a footnote link leads to is
+   highlighted, so that it can be found in a long paragraph. */
+.article .footnotes {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: 0.92rem;
 }
 
-.article .footnote-definition-label {
+.article .footnotes-list {
+  margin-bottom: 0;
+}
+
+.article .footnotes-list li {
+  margin-bottom: 0.6rem;
+}
+
+.article .footnotes-list li::marker {
   color: var(--rust);
   font-family: "Iosevka Term", ui-monospace, monospace;
   font-size: 0.8rem;
 }
 
-.article .footnote-definition p {
+.article .footnotes-list p {
   margin: 0;
+}
+
+.article .footnotes-list a[href*="#fr-"] {
+  color: var(--rust);
+  /* The arrow as text, which phones otherwise show as an emoji. */
+  font-variant-emoji: text;
+  text-decoration: none;
+}
+
+.article .footnote-reference:target,
+.article .footnotes-list li:target {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--rust) 20%, transparent);
 }
 
 /* Raise superscripts without stretching the line they sit on. */
@@ -2865,12 +3156,10 @@ sub {
   .giallo [style*="color: #0184BC"] {
     color: #0184bc !important;
   }
-}
 
-/* Ritchie at a Glance quotes long runs of code inline, such as the list of
-   keywords, which would push the page sideways unless they wrap at spaces. */
-.glance-document code:not(pre code) {
-  white-space: normal;
+  .giallo [style*="color: #7F4552"] {
+    color: #7f4552 !important;
+  }
 }
 
 /* Links to related pages, under the page hero's lede. */

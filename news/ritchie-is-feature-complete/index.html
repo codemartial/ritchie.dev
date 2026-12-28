@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritchie is Feature Complete — Ritchie News</title>
+  <meta name="description" content="Ritchie programs can now store records, query them and react to events, and the compiler no longer needs Go.">
+  <meta name="author" content="Tahir Hashmi">
+  <link rel="canonical" href="https://ritchie.dev/news/ritchie-is-feature-complete/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ritchie">
+  <meta property="og:title" content="Ritchie is Feature Complete">
+  <meta property="og:description" content="Ritchie programs can now store records, query them and react to events, and the compiler no longer needs Go.">
+  <meta property="og:url" content="https://ritchie.dev/news/ritchie-is-feature-complete/">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/news-entities.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/news-entities.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Ritchie is feature complete, beside a method that sells seats and publishes an event in one transaction.">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ritchie is Feature Complete">
+  <meta name="twitter:description" content="Ritchie programs can now store records, query them and react to events, and the compiler no longer needs Go.">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/news-entities.png">
+  <meta name="twitter:image:alt" content="Ritchie is feature complete, beside a method that sells seats and publishes an event in one transaction.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3edf5">
+  <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ritchie.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "News",
+        "item": "https://ritchie.dev/news/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ritchie is Feature Complete",
+        "item": "https://ritchie.dev/news/ritchie-is-feature-complete/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://ritchie.dev/news/ritchie-is-feature-complete/#article",
+    "url": "https://ritchie.dev/news/ritchie-is-feature-complete/",
+    "mainEntityOfPage": "https://ritchie.dev/news/ritchie-is-feature-complete/",
+    "headline": "Ritchie is Feature Complete",
+    "description": "Ritchie programs can now store records, query them and react to events, and the compiler no longer needs Go.",
+    "image": "https://ritchie.dev/assets/social/news-entities.png",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Person",
+      "name": "Tahir Hashmi"
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://tahirhashmi.com/#person",
+      "url": "https://tahirhashmi.com/",
+      "name": "Tahir Hashmi"
+    },
+    "isPartOf": { "@id": "https://ritchie.dev/#website" },
+    "inLanguage": "en-GB"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
+  <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
+  <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
+  <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
+  <script src="https://ritchie.dev/assets/run-key.js?h=35d76e8f660874e9d847" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ritchie home">
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/tour/">Tour</a>
+        <a href="/playground/">Playground</a>
+        <a href="/tech/">Technology</a>
+        <a href="/downloads/">Downloads</a>
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
+    </div>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
+
+  <main id="content">
+    <header class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">News</p>
+        <h1>Ritchie is Feature Complete</h1>
+        <p class="lede">Services had nowhere to keep their data until now. This release adds stored entities, queries over them and event streams, all in one file that needs no database server.</p>
+        <p class="document-meta">Tahir Hashmi · 28 December 2026</p>
+      </div>
+    </header>
+
+    <div class="shell doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+
+        <ol>
+          <li><a href="#what-s-new">What&#39;s New</a></li>
+          <li><a href="#new-learning-resources">New Learning Resources</a></li>
+          <li><a href="#installing-ritchie-without-go">Installing Ritchie Without Go</a></li>
+          <li><a href="#smaller-improvements">Smaller Improvements</a></li>
+          <li><a href="#what-to-expect">What to Expect</a></li>
+        </ol>
+
+      </aside>
+
+      <article class="article rite-document">
+<p>When <a href="/news/services-arrive-in-ritchie/">services arrived</a> in October, they could compute and call each other, but they could not remember anything. Today's release adds the other three archetypes of the language: <strong>entities</strong> store records, <strong>views</strong> query them and <strong>streams</strong> carry events between services.</p>
+<h2 id="what-s-new">What's New</h2>
+<ol>
+<li><strong>Entities</strong> are records with an identity. Each call of an entity method is one transaction.</li>
+<li><strong>Views and queries</strong> read stored entities with clauses that resemble SQL, and the compiler checks their names and types.</li>
+<li><strong>Streams</strong> deliver events to consumers, in order for each key. An event can also be delayed or repeated.</li>
+<li><strong>Messages</strong> hand work to a method without waiting for its result.</li>
+<li><strong>Go is no longer required.</strong> The installation now contains everything that is needed to build a program.</li>
+<li><strong>The <a href="/skill/">Ritchie Skill</a></strong> teaches coding agents all of the above.</li>
+</ol>
+<h2 id="new-learning-resources">New Learning Resources</h2>
+<p>Previously, the only way to learn Ritchie was to read through the instructions that were part of the Ritchie agent skill. Now I'm happy to share new learning material for us people!</p>
+<ul>
+<li><a href="/tour/">A Tour of Ritchie</a> introduces the whole language, with programs that you can run on the page.</li>
+<li><a href="/video/pathlab/">System Design with Ritchie</a> is a 16-minute video in which a consultant and a client design a diagnostic laboratory and run it.</li>
+<li><a href="/tech/system-design-benchmark/">The Agentic System Design Benchmark</a> compares business systems that coding agents built in Ritchie, Rust and TypeScript. Ritchie scored highest with both models that we tested. Selected samples from this benchmark are now on <a href="https://github.com/codemartial/ritchie/tree/main/docs/examples">Github</a>.</li>
+</ul>
+<h2 id="installing-ritchie-without-go">Installing Ritchie Without Go</h2>
+<p>Earlier releases used the Go toolchain on your computer to build each program. The installation now includes the compiled Ritchie runtime and the Go tools that it needs, so there is nothing else to install. The download has grown from about 3 MB to between 40 and 50 MB as a result.</p>
+<h2 id="smaller-improvements">Smaller Improvements</h2>
+<ul>
+<li>Structs and dictionaries can be compared with <code>==</code>, and <code>contains</code> and <code>indexOf</code> accept structs.</li>
+<li><code>Decimal.fromString</code> reads a decimal number from text.</li>
+<li>An f-string can contain quotes inside its braces, as in <code>f"tea: {stock["tea"]}"</code>.</li>
+<li>Both the compiler and the compiled programs are now faster.</li>
+<li>Many other quirks and gotchas that our hardworking agents tripped on have been ironed out.</li>
+</ul>
+<h2 id="what-to-expect">What to Expect</h2>
+<p>Entities, views and streams are of prototype quality in this release. They are suitable for designing an application, building an internal tool or running a pilot. These are the main limits today:</p>
+<ul>
+<li>A program runs as one process. Separate processes and clusters are planned, and will not require changes to the source code.</li>
+<li>A transaction covers entities of one type. A change that spans several types takes several transactions, or an event.</li>
+<li>There is no migration of stored data. If you change the fields of an entity, the program refuses to open a file that was written with the earlier declaration.</li>
+<li>Messages are held in memory, so they are lost if the process is killed. Work that must not be lost belongs in a stream.</li>
+</ul>
+<p>To try the release, <a href="/downloads/releases/">install the compiler</a>, run the <a href="/tour/">tour</a> or try some new examples in the <a href="/playground/">Playground</a>.</p>
+
+      </article>
+    </div>
+  </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
+
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
+    </div>
+  </footer>
+</body>
+</html>

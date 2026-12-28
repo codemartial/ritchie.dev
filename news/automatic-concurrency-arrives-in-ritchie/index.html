@@ -15,18 +15,18 @@
   <meta property="og:title" content="Automatic Concurrency Arrives in Ritchie">
   <meta property="og:description" content="Announcing Ritchie&#39;s most complex feature to date, along with fundamental compiler improvements">
   <meta property="og:url" content="https://ritchie.dev/news/automatic-concurrency-arrives-in-ritchie/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/news-concurrency.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/news-concurrency.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="Automatic concurrency arrives in Ritchie. Two remote calls take 500 ms in sequence and 300 ms in Ritchie.">
   <meta property="article:published_time" content="2026-11-19">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Automatic Concurrency Arrives in Ritchie">
   <meta name="twitter:description" content="Announcing Ritchie&#39;s most complex feature to date, along with fundamental compiler improvements">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/news-concurrency.png">
+  <meta name="twitter:image:alt" content="Automatic concurrency arrives in Ritchie. Two remote calls take 500 ms in sequence and 300 ms in Ritchie.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -65,7 +65,7 @@
     "mainEntityOfPage": "https://ritchie.dev/news/automatic-concurrency-arrives-in-ritchie/",
     "headline": "Automatic Concurrency Arrives in Ritchie",
     "description": "Announcing Ritchie's most complex feature to date, along with fundamental compiler improvements",
-    "image": "https://ritchie.dev/assets/social-card.png",
+    "image": "https://ritchie.dev/assets/social/news-concurrency.png",
     "datePublished": "2026-11-19",
     "dateModified": "2026-11-19",
     "author": {
@@ -87,7 +87,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -97,7 +97,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
@@ -114,9 +114,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -150,7 +151,7 @@
 <li><a href="/rite">RITE</a> was thoroughly revised and rigorously checked. It is now in a shape where it can be used as an abstract machine and architecture that we can build against and match or exceed, but not fall short of.</li>
 <li>The error handling model was revised to decouple it from concurrency. Previously concurrency was enabled only inside a handled block. Now Automatic Concurrency is always on, independent of error handling syntax.</li>
 <li>Much more compact and competent Ritchie Skill for coding agents.</li>
-<li>A new <a href="/tech/ritchie-at-a-glance/">Ritchie at a Glance</a> page for you to get familiar with the language.</li>
+<li>A new page for you to get familiar with the language, which <a href="/tour/">A Tour of Ritchie</a> has since replaced.</li>
 </ol>
 <h2 id="automatic-concurrency">Automatic Concurrency</h2>
 <p>When you write something like:</p>
@@ -204,9 +205,36 @@
   </main>
   <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

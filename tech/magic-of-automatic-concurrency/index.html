@@ -15,18 +15,18 @@
   <meta property="og:title" content="Automatic Concurrency Without async/await">
   <meta property="og:description" content="This article traces evolving product requirements and how Ritchie copes with them compared to a mainstream language.">
   <meta property="og:url" content="https://ritchie.dev/tech/magic-of-automatic-concurrency/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/concurrency.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/concurrency.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="Two timelines of the same checkout. The first is out of time at 1400 ms. The second is done at 700 ms.">
   <meta property="article:published_time" content="2026-11-18">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Automatic Concurrency Without async/await">
   <meta name="twitter:description" content="This article traces evolving product requirements and how Ritchie copes with them compared to a mainstream language.">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/concurrency.png">
+  <meta name="twitter:image:alt" content="Two timelines of the same checkout. The first is out of time at 1400 ms. The second is done at 700 ms.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -65,7 +65,7 @@
     "mainEntityOfPage": "https://ritchie.dev/tech/magic-of-automatic-concurrency/",
     "headline": "Automatic Concurrency Without async/await",
     "description": "This article traces evolving product requirements and how Ritchie copes with them compared to a mainstream language.",
-    "image": "https://ritchie.dev/assets/social-card.png",
+    "image": "https://ritchie.dev/assets/social/concurrency.png",
     "datePublished": "2026-11-18",
     "dateModified": "2026-11-18",
     "author": {
@@ -87,7 +87,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -97,7 +97,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/" aria-current="page">Technology</a>
         <a href="/downloads/">Downloads</a>
@@ -114,9 +114,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -178,11 +179,11 @@
 </figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="checkout.ri"><span class="giallo-l"><span style="color: #4078F2;">checkout</span><span>(</span><span style="color: #C18401;">String</span><span> sku) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    Decimal</span><span> price =</span><span style="color: #C18401;"> @Pricing</span><span>.</span><span style="color: #4078F2;">quote</span><span>(sku)</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { </span><span style="color: #A626A4;">return</span><span> SoldOut! { sku: sku } }</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    return</span><span style="color: #50A14F;"> f&quot;sold at ${price}&quot;</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Decimal</span><span> price =</span><span style="color: #C18401;"> @Pricing</span><span>.</span><span style="color: #4078F2;">quote</span><span>(sku)</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { </span><span style="color: #A626A4;">return</span><span> </span><span style="color: #7F4552;">SoldOut!</span><span> { sku: sku } }</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  return</span><span style="color: #50A14F;"> f&quot;sold at ${price}&quot;</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre>
 
 </figure>
@@ -229,16 +230,16 @@
 </figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="diff" data-file="checkout.ri"><span class="giallo-l"><span>  checkout(String sku) -&gt; String {</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     {</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-     Decimal price = @Pricing.quote(sku)</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
-<span class="giallo-l"><span>          Int stock = @Inventory.check(sku)</span></span>
-<span class="giallo-l"><span>          if stock == 0 { return SoldOut! { sku: sku } }</span></span>
-<span class="giallo-l"><span>          @Ledger.record(sku, price)</span></span>
-<span class="giallo-l"><span>          return f&quot;sold at ${price}&quot;</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     } handle {</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   {</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-   Decimal price = @Pricing.quote(sku)</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
+<span class="giallo-l"><span>      Int stock = @Inventory.check(sku)</span></span>
+<span class="giallo-l"><span>      if stock == 0 { return SoldOut! { sku: sku } }</span></span>
+<span class="giallo-l"><span>      @Ledger.record(sku, price)</span></span>
+<span class="giallo-l"><span>      return f&quot;sold at ${price}&quot;</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   } handle {</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   }</span></span>
 <span class="giallo-l"><span>  }</span></span></code></pre>
 
 </figure>
@@ -288,23 +289,23 @@
 </figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="diff" data-file="checkout.ri"><span class="giallo-l"><span>  checkout(String sku) -&gt; String {</span></span>
-<span class="giallo-l"><span>      {</span></span>
-<span class="giallo-l"><span>          Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
-<span class="giallo-l"><span>          Int stock = @Inventory.check(sku)</span></span>
-<span class="giallo-l"><span>          if stock == 0 { return SoldOut! { sku: sku } }</span></span>
-<span class="giallo-l"><span>          @Ledger.record(sku, price)</span></span>
-<span class="giallo-l"><span>          return f&quot;sold at ${price}&quot;</span></span>
-<span class="giallo-l"><span>      } handle {</span></span>
-<span class="giallo-l"><span>          Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Cancelled! =&gt; return OutOfTime!</span></span>
-<span class="giallo-l"><span>      }</span></span>
+<span class="giallo-l"><span>    {</span></span>
+<span class="giallo-l"><span>      Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
+<span class="giallo-l"><span>      Int stock = @Inventory.check(sku)</span></span>
+<span class="giallo-l"><span>      if stock == 0 { return SoldOut! { sku: sku } }</span></span>
+<span class="giallo-l"><span>      @Ledger.record(sku, price)</span></span>
+<span class="giallo-l"><span>      return f&quot;sold at ${price}&quot;</span></span>
+<span class="giallo-l"><span>    } handle {</span></span>
+<span class="giallo-l"><span>      Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Cancelled! =&gt; return OutOfTime!</span></span>
+<span class="giallo-l"><span>    }</span></span>
 <span class="giallo-l"><span>  }</span></span></code></pre>
 
 </figure>
 <p>Deadlines are built into the runtime, so there is nothing to thread through your code. Every entry already runs its calls under a deadline, 1400 ms unless configured, and holds back a grace period after it to wrap up and deliver the response. Every remote call inherits what is left of it. Honestly, this would've been a zero-code change if we hadn't decided to rename the error from <code>Cancelled!</code> to <code>OutOfTime!</code>.</p>
 <p>TypeScript has to thread the deadline by hand, and every call must remember to carry it. Leave <code>{ signal }</code> off one of them and that call ignores the budget, and the compiler has no opinion on the matter.</p>
 <h2 id="customers-want-to-buy-multiple-items">Customers Want to Buy Multiple Items</h2>
-<p>Product has noticed that people would be happier to buy multiple things in one checkout. So checkout now takes a whole cart. An SKU that is sold out or discontinued gets skipped and counted, and the rest of the cart carries on. So we do what anyone would do — we add a loop.<sup class="footnote-reference"><a href="#1">1</a></sup></p>
+<p>Product has noticed that people would be happier to buy multiple things in one checkout. So checkout now takes a whole cart. An SKU that is sold out or discontinued gets skipped and counted, and the rest of the cart carries on. So we do what anyone would do — we add a loop.<sup class="footnote-reference" id="fr-1-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-1">[1]</a></sup></p>
 <figure class="code-window">
 <figcaption class="code-window-bar"><span class="code-window-file">checkout.ts</span><span class="code-window-title">Diff</span>
 <button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
@@ -352,25 +353,25 @@
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="diff" data-file="checkout.ri"><span class="giallo-l"><span style="color: #E45649;">- checkout(String sku) -&gt; String {</span></span>
 <span class="giallo-l"><span style="color: #50A14F;">+ checkout(String[] skus) -&gt; String {</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     Decimal total = 0.00</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     Int skipped, reconcile = 0, 0</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-     {</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     for sku in skus {</span></span>
-<span class="giallo-l"><span>          Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
-<span class="giallo-l"><span>          Int stock = @Inventory.check(sku)</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-         if stock == 0 { return SoldOut! { sku: sku } }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         if stock == 0 { skipped += 1; continue }</span></span>
-<span class="giallo-l"><span>          @Ledger.record(sku, price)</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-         return f&quot;sold at ${price}&quot;</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         total += price</span></span>
-<span class="giallo-l"><span>      } handle {</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-         Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
-<span class="giallo-l"><span style="color: #E45649;">-         Cancelled! =&gt; return OutOfTime!</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Discontinued! =&gt; { skipped += 1; continue }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Unverified! =&gt; { reconcile += 1; continue }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+         Cancelled! =&gt; return OutOfTime! { recorded: total }</span></span>
-<span class="giallo-l"><span>      }</span></span>
-<span class="giallo-l"><span style="color: #50A14F;">+     return f&quot;total ${total}, skipped {skipped}, reconcile {reconcile}&quot;</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   Decimal total = 0.00</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   Int skipped, reconcile = 0, 0</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-   {</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   for sku in skus {</span></span>
+<span class="giallo-l"><span>      Decimal price = @Pricing.quote(sku) handle Unavailable! =&gt; listPrice(sku)</span></span>
+<span class="giallo-l"><span>      Int stock = @Inventory.check(sku)</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-     if stock == 0 { return SoldOut! { sku: sku } }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     if stock == 0 { skipped += 1; continue }</span></span>
+<span class="giallo-l"><span>      @Ledger.record(sku, price)</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-     return f&quot;sold at ${price}&quot;</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     total += price</span></span>
+<span class="giallo-l"><span>    } handle {</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-     Unverified! =&gt; return Reconcile! { sku: sku }</span></span>
+<span class="giallo-l"><span style="color: #E45649;">-     Cancelled! =&gt; return OutOfTime!</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Discontinued! =&gt; { skipped += 1; continue }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Unverified! =&gt; { reconcile += 1; continue }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+     Cancelled! =&gt; return OutOfTime! { recorded: total }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span style="color: #50A14F;">+   return f&quot;total ${total}, skipped {skipped}, reconcile {reconcile}&quot;</span></span>
 <span class="giallo-l"><span>  }</span></span></code></pre>
 
 </figure>
@@ -461,20 +462,20 @@
 </figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="checkout.ri"><span class="giallo-l"><span style="color: #4078F2;">checkout</span><span>(</span><span style="color: #C18401;">String</span><span>[] skus) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    Decimal</span><span> total =</span><span style="color: #986801;"> 0.00</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    Int</span><span> skipped, reconcile =</span><span style="color: #986801;"> 0</span><span>, </span><span style="color: #986801;">0</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    for</span><span> sku </span><span style="color: #A626A4;">in</span><span> skus {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">        Decimal</span><span> price =</span><span style="color: #C18401;"> @Pricing</span><span>.</span><span style="color: #4078F2;">quote</span><span>(sku) </span><span style="color: #A626A4;">handle</span><span> Unavailable! =&gt;</span><span style="color: #4078F2;"> listPrice</span><span>(sku)</span></span>
-<span class="giallo-l"><span style="color: #C18401;">        Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">        if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
-<span class="giallo-l"><span style="color: #C18401;">        @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
-<span class="giallo-l"><span>        total += price</span></span>
-<span class="giallo-l"><span>    } </span><span style="color: #A626A4;">handle</span><span> {</span></span>
-<span class="giallo-l"><span>        Discontinued! =&gt; { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
-<span class="giallo-l"><span>        Unverified! =&gt; { reconcile +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
-<span class="giallo-l"><span>        Cancelled! =&gt;</span><span style="color: #A626A4;"> return</span><span> OutOfTime! { recorded: total }</span></span>
-<span class="giallo-l"><span>    }</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    return</span><span style="color: #50A14F;"> f&quot;total ${total}, skipped {skipped}, reconcile {reconcile}&quot;</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Decimal</span><span> total =</span><span style="color: #986801;"> 0.00</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Int</span><span> skipped, reconcile =</span><span style="color: #986801;"> 0</span><span>, </span><span style="color: #986801;">0</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  for</span><span> sku </span><span style="color: #A626A4;">in</span><span> skus {</span></span>
+<span class="giallo-l"><span style="color: #C18401;">    Decimal</span><span> price =</span><span style="color: #C18401;"> @Pricing</span><span>.</span><span style="color: #4078F2;">quote</span><span>(sku) </span><span style="color: #A626A4;">handle</span><span> </span><span style="color: #7F4552;">Unavailable!</span><span> =&gt;</span><span style="color: #4078F2;"> listPrice</span><span>(sku)</span></span>
+<span class="giallo-l"><span style="color: #C18401;">    Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">    if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
+<span class="giallo-l"><span style="color: #C18401;">    @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
+<span class="giallo-l"><span>    total += price</span></span>
+<span class="giallo-l"><span>  } </span><span style="color: #A626A4;">handle</span><span> {</span></span>
+<span class="giallo-l"><span>    </span><span style="color: #7F4552;">Discontinued!</span><span> =&gt; { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
+<span class="giallo-l"><span>    </span><span style="color: #7F4552;">Unverified!</span><span> =&gt; { reconcile +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
+<span class="giallo-l"><span>    </span><span style="color: #7F4552;">Cancelled!</span><span> =&gt;</span><span style="color: #A626A4;"> return</span><span> </span><span style="color: #7F4552;">OutOfTime!</span><span> { recorded: total }</span></span>
+<span class="giallo-l"><span>  }</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  return</span><span style="color: #50A14F;"> f&quot;total ${total}, skipped {skipped}, reconcile {reconcile}&quot;</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre>
 
 </figure>
@@ -495,13 +496,13 @@
 <p>That is the same trace our 39 lines of TypeScript produce.</p>
 <p>But wait. How does Ritchie know that it can send every price and stock read right away, yet has to send the ledger writes one at a time? That's the Automatic Concurrency feature of Ritchie in action. It does two things that we had to do manually in TypeScript:</p>
 <p><strong>Dataflow.</strong> A remote call is sent where it is written, and the program waits for its response at the first place that needs to look inside it. <code>@Pricing.quote(sku)</code> and <code>@Inventory.check(sku)</code> need only a <code>sku</code>, and nothing that an earlier line of the cart computes, so the loop sends them ahead for every iteration and all eight reads get dispatched at once. <code>@Ledger.record(sku, price)</code> needs a <code>price</code>, so it has to wait for that response. And <code>price</code> is still a <code>Decimal</code> in the source instead of some futuristic template with a promise.</p>
-<p><strong>Effect Tracking.</strong> The compiler marks every method that has externally observable effects, such as changing remote state, and every method that calls such a method, all the way up. An unmarked call is a read, and a read can be thrown away: if the program turns out not to need it, it is cancelled and nothing has changed. A marked call cannot be taken back. So it starts only after everything written above it that could stop it has responded, and marked calls go one at a time, in written order.<sup class="footnote-reference"><a href="#2">2</a></sup> That is why the Ledger stays in line, and why a sold-out item does not reach it.</p>
+<p><strong>Effect Tracking.</strong> The compiler marks every method that has externally observable effects, such as changing remote state, and every method that calls such a method, all the way up. An unmarked call is a read, and a read can be thrown away: if the program turns out not to need it, it is cancelled and nothing has changed. A marked call cannot be taken back. So it starts only after everything written above it that could stop it has responded, and marked calls go one at a time, in written order.<sup class="footnote-reference" id="fr-2-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-2">[2]</a></sup> That is why the Ledger stays in line, and why a sold-out item does not reach it.</p>
 <p>Your handlers did not move either, because a failure takes effect at the statement that made the call, whatever time its response turns up.</p>
 <p>To go fast, TypeScript had to change almost half the code. Ritchie did not change at all. It was never slow.</p>
 <p><em>Thank you. You have been a wonderful audience.</em></p>
 <blockquote>
 <p>This may seem very futuristic (pardon the pun), but it's actually 1970s and 80s tech!</p>
-<p>Dataflow execution, where an operation runs as soon as its inputs are ready, goes back to Jack Dennis's dataflow machines at MIT in the mid-1970s<sup class="footnote-reference"><a href="#dataflow">3</a></sup> and to languages such as Lucid and Id. Lucid ran the other way round, computing a value only when something <em>demanded</em> it.<sup class="footnote-reference"><a href="#lucid">4</a></sup> Ritchie pairs eager execution with lazy blocking using Futures, to minimise the time spent waiting for remote results. Futures, the placeholders for a result still on its way, appeared later in the 1970s,<sup class="footnote-reference"><a href="#futures">5</a></sup> and Liskov and Shrira's Promises brought them to remote calls in 1988.<sup class="footnote-reference"><a href="#promises">6</a></sup> Effect systems, which tell a compiler which calls change the world, come from John Lucassen and David Gifford at MIT in the same decade.<sup class="footnote-reference"><a href="#effects">7</a></sup></p>
+<p>Dataflow execution, where an operation runs as soon as its inputs are ready, goes back to Jack Dennis's dataflow machines at MIT in the mid-1970s<sup class="footnote-reference" id="fr-dataflow-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-dataflow">[3]</a></sup> and to languages such as Lucid and Id. Lucid ran the other way round, computing a value only when something <em>demanded</em> it.<sup class="footnote-reference" id="fr-lucid-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-lucid">[4]</a></sup> Ritchie pairs eager execution with lazy blocking using Futures, to minimise the time spent waiting for remote results. Futures, the placeholders for a result still on its way, appeared later in the 1970s,<sup class="footnote-reference" id="fr-futures-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-futures">[5]</a></sup> and Liskov and Shrira's Promises brought them to remote calls in 1988.<sup class="footnote-reference" id="fr-promises-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-promises">[6]</a></sup> Effect systems, which tell a compiler which calls change the world, come from John Lucassen and David Gifford at MIT in the same decade.<sup class="footnote-reference" id="fr-effects-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-effects">[7]</a></sup></p>
 <p>So what makes the magic work this time? The balance of cost and benefit. At the granularity of remote calls, the latency is high enough to justify the extra bookkeeping. And, errors are raised at the call site, not wherever its result is demanded.</p>
 </blockquote>
 <h2 id="erm-actually">Erm, Actually...</h2>
@@ -531,13 +532,13 @@
 <button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
 </figcaption>
 
-<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="checkout.ri"><span class="giallo-l"><span style="color: #C18401;">    Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">    if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
-<span class="giallo-l"><span style="color: #C18401;">    @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
-<span class="giallo-l"><span>    total += price</span></span>
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="checkout.ri"><span class="giallo-l"><span style="color: #C18401;">  Int</span><span> stock =</span><span style="color: #C18401;"> @Inventory</span><span>.</span><span style="color: #4078F2;">check</span><span>(sku)</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  if</span><span> stock ==</span><span style="color: #986801;"> 0</span><span> { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  @Ledger</span><span>.</span><span style="color: #4078F2;">record</span><span>(sku, price)</span></span>
+<span class="giallo-l"><span>  total += price</span></span>
 <span class="giallo-l"><span>} </span><span style="color: #A626A4;">handle</span><span> {</span></span>
-<span class="giallo-l"><span>    Discontinued! =&gt; { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
-<span class="giallo-l"><span>    Unverified! =&gt; { reconcile +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span></code></pre>
+<span class="giallo-l"><span>  </span><span style="color: #7F4552;">Discontinued!</span><span> =&gt; { skipped +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span>
+<span class="giallo-l"><span>  </span><span style="color: #7F4552;">Unverified!</span><span> =&gt; { reconcile +=</span><span style="color: #986801;"> 1</span><span>; </span><span style="color: #A626A4;">continue</span><span> }</span></span></code></pre>
 
 </figure>
 <p>The Ritchie version neatly separates the "happy path" from the error handling. Even if you've never read Ritchie, you can follow it, while the TypeScript-with-frameworks example has turned into an unreadable keyword salad.</p>
@@ -553,43 +554,74 @@
 <tr><td>A failed write can confirm whether nothing was modified</td><td>Yes, <code>Unmodified!</code> is built-in</td><td>Not built in</td></tr>
 </tbody></table>
 <p>Wherever the right-hand column requires explicit coding, <code>tsc --strict</code> accepts the program with that code left out, and therefore without the guarantee. Ritchie won't save you from every mistake, but its guarantees are not yours to forget.</p>
-<p>If you're going to write it in someone else's language<sup class="footnote-reference"><a href="#3">8</a></sup> anyway, try Ritchie. It means business.</p>
+<p>If you're going to write it in someone else's language<sup class="footnote-reference" id="fr-3-1"><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fn-3">[8]</a></sup> anyway, try Ritchie. It means business.</p>
 <blockquote>
 <p>Try <a href="/playground/?example=concurrent-checkout">concurrent checkout in the Playground</a>.</p>
 </blockquote>
-<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
-<p>This is where you put your foot down and say, "No, we need a batch API instead", and you'd be right. Except, I've seen three very large e-commerce stacks and one of them did the loop. I won't say which one, but I can say that if you made an educated guess, you'd be more wrong than the random sampling chances of ~67%!</p>
-</div>
-<div class="footnote-definition" id="2"><sup class="footnote-definition-label">2</sup>
-<p>Sequential execution applies within a scheduling scope, such as a function body. Ritchie units (Services, Entities, etc.) are themselves concurrent and can serve multiple overlapping requests.</p>
-</div>
-<div class="footnote-definition" id="dataflow"><sup class="footnote-definition-label">3</sup>
-<p>Jack B. Dennis and David P. Misunas, "<a href="https://doi.org/10.1145/641675.642111">A Preliminary Architecture for a Basic Data-Flow Processor</a>", <em>ACM SIGARCH Computer Architecture News</em> 3(4), 1974.</p>
-</div>
-<div class="footnote-definition" id="lucid"><sup class="footnote-definition-label">4</sup>
-<p>William W. Wadge and Edward A. Ashcroft, <em>Lucid, the Dataflow Programming Language</em>, Academic Press, 1985.</p>
-</div>
-<div class="footnote-definition" id="futures"><sup class="footnote-definition-label">5</sup>
-<p>Henry C. Baker Jr. and Carl Hewitt, "<a href="https://doi.org/10.1145/872734.806932">The Incremental Garbage Collection of Processes</a>", <em>ACM SIGPLAN Notices</em> 12(8), 1977.</p>
-</div>
-<div class="footnote-definition" id="promises"><sup class="footnote-definition-label">6</sup>
-<p>Barbara Liskov and Liuba Shrira, "<a href="https://doi.org/10.1145/53990.54016">Promises: Linguistic Support for Efficient Asynchronous Procedure Calls in Distributed Systems</a>", <em>ACM SIGPLAN Conference on Programming Language Design and Implementation</em>, 1988.</p>
-</div>
-<div class="footnote-definition" id="effects"><sup class="footnote-definition-label">7</sup>
-<p>David K. Gifford and John M. Lucassen, "<a href="https://doi.org/10.1145/319838.319848">Integrating Functional and Imperative Programming</a>", <em>ACM Conference on LISP and Functional Programming</em>, 1986.</p>
-</div>
-<div class="footnote-definition" id="3"><sup class="footnote-definition-label">8</sup>
-<p>By the time you're writing <code>Effect.gen</code> and <code>yield*</code>, you're no longer writing the TypeScript everyone knows. Your team has to learn it, agents have to reason through it, and most <code>npm</code> libraries need wrapping before they'll play along. While preparing this article, Opus 5.5 spent about 53,000 reasoning tokens on Effect and Encore, against 19,000 on Ritchie, a language it had never seen. The incumbency you chose TypeScript for is gone.</p>
-</div>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-1">
+<p>This is where you put your foot down and say, "No, we need a batch API instead", and you'd be right. Except, I've seen three very large e-commerce stacks and one of them did the loop. I won't say which one, but I can say that if you made an educated guess, you'd be more wrong than the random sampling chances of ~67%! <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-1-1">↩</a></p>
+</li>
+<li id="fn-2">
+<p>Sequential execution applies within a scheduling scope, such as a function body. Ritchie units (Services, Entities, etc.) are themselves concurrent and can serve multiple overlapping requests. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-2-1">↩</a></p>
+</li>
+<li id="fn-dataflow">
+<p>Jack B. Dennis and David P. Misunas, "<a href="https://doi.org/10.1145/641675.642111">A Preliminary Architecture for a Basic Data-Flow Processor</a>", <em>ACM SIGARCH Computer Architecture News</em> 3(4), 1974. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-dataflow-1">↩</a></p>
+</li>
+<li id="fn-lucid">
+<p>William W. Wadge and Edward A. Ashcroft, <em>Lucid, the Dataflow Programming Language</em>, Academic Press, 1985. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-lucid-1">↩</a></p>
+</li>
+<li id="fn-futures">
+<p>Henry C. Baker Jr. and Carl Hewitt, "<a href="https://doi.org/10.1145/872734.806932">The Incremental Garbage Collection of Processes</a>", <em>ACM SIGPLAN Notices</em> 12(8), 1977. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-futures-1">↩</a></p>
+</li>
+<li id="fn-promises">
+<p>Barbara Liskov and Liuba Shrira, "<a href="https://doi.org/10.1145/53990.54016">Promises: Linguistic Support for Efficient Asynchronous Procedure Calls in Distributed Systems</a>", <em>ACM SIGPLAN Conference on Programming Language Design and Implementation</em>, 1988. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-promises-1">↩</a></p>
+</li>
+<li id="fn-effects">
+<p>David K. Gifford and John M. Lucassen, "<a href="https://doi.org/10.1145/319838.319848">Integrating Functional and Imperative Programming</a>", <em>ACM Conference on LISP and Functional Programming</em>, 1986. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-effects-1">↩</a></p>
+</li>
+<li id="fn-3">
+<p>By the time you're writing <code>Effect.gen</code> and <code>yield*</code>, you're no longer writing the TypeScript everyone knows. Your team has to learn it, agents have to reason through it, and most <code>npm</code> libraries need wrapping before they'll play along. While preparing this article, Opus 5.5 spent about 53,000 reasoning tokens on Effect and Encore, against 19,000 on Ritchie, a language it had never seen. The incumbency you chose TypeScript for is gone. <a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/#fr-3-1">↩</a></p>
+</li>
+</ol>
+</section>
 
       </article>
     </div>
   </main>
   <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

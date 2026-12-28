@@ -15,17 +15,17 @@
   <meta property="og:title" content="Ritchie — Distributed Application Programming Language">
   <meta property="og:description" content="Build stateful distributed applications as one program. Ritchie makes services, durable entities, streams and recoverable failures first-class language concepts.">
   <meta property="og:url" content="https://ritchie.dev/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/home.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/home.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="Ritchie, the distributed application programming language, beside a short program that registers a user and greets them.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ritchie — Distributed Application Programming Language">
   <meta name="twitter:description" content="Build stateful distributed applications as one program. Ritchie makes services, durable entities, streams and recoverable failures first-class language concepts.">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/home.png">
+  <meta name="twitter:image:alt" content="Ritchie, the distributed application programming language, beside a short program that registers a user and greets them.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -65,10 +65,11 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
-  <script src="https://ritchie.dev/assets/run-key.js?h=2536d74c1058a60cbb7c" defer></script>
-  <script src="https://ritchie.dev/assets/code-notes.js?h=080e7685f1741160b850" defer></script>
+  <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
+  <script src="https://ritchie.dev/assets/run-key.js?h=35d76e8f660874e9d847" defer></script>
+  <script src="https://ritchie.dev/assets/code-notes.js?h=89c97c369e4e14927eaa" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -78,7 +79,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
@@ -95,9 +96,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
 <main id="content" class="home">
 <section class="hero">
@@ -106,158 +108,267 @@
 <p class="eyebrow">Distributed Application Programming Language</p>
 <h1 class="hero-brand"><span class="visually-hidden">Ritchie</span><picture aria-hidden="true"><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.2.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></h1>
 <p class="hero-claim">Always Distributed,<br />Laptop to Cloud</p>
-<p class="lede">Unified backend language for the agentic era. Less code. Easy to review. Correct by design.</p>
+<p class="lede">Executable architecture for the agentic&nbsp;era. Less&nbsp;code. Easy to review. Correct by design.</p>
 <div class="hero-actions">
-<a class="button" href="/playground/">Try Ritchie in the browser</a>
-<a class="button button-secondary" href="/downloads/">Get the compiler and agent skill</a>
-<a class="button button-secondary" href="/preview/">Preview distributed Hello World</a>
+<a class="button" href="/tour/">Take a Tour</a>
+<a class="button button-secondary" href="/tech/">See the Technology</a>
+<a class="button button-secondary" href="/downloads/">Get Ritchie</a>
 </div>
 </div>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">catalog.ri</span><span class="code-window-title">Ritchie</span>
+<figcaption class="code-window-bar"><span class="code-window-file">greetings.ri</span><span class="code-window-title">Ritchie</span>
 <button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
 <button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
 
-<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="catalog.ri" data-run="true"><span class="giallo-l"><span>Missing! { </span><span style="color: #C18401;">String</span><span> item }</span></span>
-<span class="giallo-l"><span style="color: #C18401;">@Catalog</span><span> {}                           </span><span style="color: #A0A1A7;font-style: italic;">// a stateless service</span></span>
-<span class="giallo-l"><span style="color: #C18401;">@Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #C18401;">String</span><span> item) -&gt;</span><span style="color: #C18401;"> Decimal</span><span> | Missing! {</span></span>
-<span class="giallo-l"><span>  r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">sleep</span><span>(</span><span style="color: #986801;">50ms</span><span>)                      </span><span style="color: #A0A1A7;font-style: italic;">// a slow lookup</span></span>
-<span class="giallo-l"><span>  [</span><span style="color: #C18401;">String</span><span>: </span><span style="color: #C18401;">Decimal</span><span>] prices = [</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>: </span><span style="color: #986801;">3.50</span><span>, </span><span style="color: #50A14F;">&quot;cake&quot;</span><span>: </span><span style="color: #986801;">4.25</span><span>]</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">  if</span><span style="color: #4078F2;"> has</span><span>(prices, item) { </span><span style="color: #A626A4;">return</span><span> prices[item] }</span></span>
-<span class="giallo-l"><span style="color: #A626A4;">  return</span><span> Missing! { item: item }</span></span>
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="greetings.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">$User</span><span>.</span><span style="color: #4078F2;">register</span><span>(</span><span style="color: #C18401;">String</span><span> name, </span><span style="color: #C18401;">Email</span><span> email) -&gt;</span><span style="color: #C18401;"> $User</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  $User</span><span> u =</span><span style="color: #A626A4;"> create</span><span style="color: #C18401;"> $User</span><span> { name, email }</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  Events</span><span>~&gt;</span><span style="color: #C18401;">Joined</span><span> { u.id, name, email }</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  return</span><span> u</span></span>
 <span class="giallo-l"><span>}</span></span>
 <span class="giallo-l"></span>
-<span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
-<span class="giallo-l"><span style="color: #C18401;">  Decimal</span><span> tea, scone, cake</span></span>
-<span class="giallo-l"><span style="color: #C18401;">  DateTime</span><span> start = r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">time</span><span>()</span></span>
-<span class="giallo-l"><span>  {</span></span>
-<span class="giallo-l"><span>    tea =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>)              </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
-<span class="giallo-l"><span>    scone =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;scone&quot;</span><span>)          </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
-<span class="giallo-l"><span>    cake =</span><span style="color: #C18401;"> @Catalog</span><span>.</span><span style="color: #4078F2;">price</span><span>(</span><span style="color: #50A14F;">&quot;cake&quot;</span><span>)            </span><span style="color: #A0A1A7;font-style: italic;">// sent at 0 ms</span></span>
-<span class="giallo-l"><span style="color: #4078F2;">    print</span><span>(</span><span style="color: #50A14F;">f&quot;total {tea + scone + cake}&quot;</span><span>)     </span><span style="color: #A0A1A7;font-style: italic;">// 50 ms in all</span></span>
-<span class="giallo-l"><span>  } </span><span style="color: #A626A4;">handle</span><span> Missing! =&gt;</span><span style="color: #986801;"> 0.00</span></span>
-<span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;elapsed time: {r::Clock.time() - start}&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #C18401;">@Service</span><span>.</span><span style="color: #4078F2;">consume</span><span>(</span><span style="color: #C18401;">Joined</span><span> e) &lt;~ </span><span style="color: #C18401;">Events</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;Sending mail to {e.name} &lt;{e.email}&gt;&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"><span style="color: #C18401;">@Service</span><span>.</span><span style="color: #4078F2;">hello</span><span>(</span><span style="color: #C18401;">String</span><span> name, </span><span style="color: #C18401;">Email</span><span> email) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #C18401;">  $User</span><span>.</span><span style="color: #4078F2;">register</span><span>(name, email) </span><span style="color: #A626A4;">handle</span><span> </span><span style="color: #7F4552;">Duplicate!</span><span> =&gt; \</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">    return</span><span style="color: #50A14F;"> f&quot;Hello registered user {$User[email: email].name()}&quot;</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">  return</span><span style="color: #50A14F;"> f&quot;Hello new user {name}&quot;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #C18401;">%View</span><span>.</span><span style="color: #4078F2;">userStats</span><span>() {</span></span>
+<span class="giallo-l"><span>  from </span><span style="color: #C18401;">$User</span><span> u</span></span>
+<span class="giallo-l"><span>  group by u.name</span></span>
+<span class="giallo-l"><span>  select { name: u.name, total: </span><span style="color: #4078F2;">count</span><span>(u) }</span></span>
+<span class="giallo-l"><span>  sort total desc</span></span>
 <span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
-</figure><ol class="code-notes visually-hidden" data-for="catalog.ri" aria-label="What each line of catalog.ri does">
-<li value="1">Declares an error type, Missing!, that carries the name of the item that was not found. A name that ends in <code>!</code> is an error type.</li>
-<li value="2">Declares a service, @Catalog. A name that starts with <code>@</code> is a remote service. It has no fields, so it does not keep any state between calls.</li>
-<li value="3">Defines the service's method <code>price</code>. A call returns the item's price as a Decimal, or raises Missing! when the catalog has no price for the item. The <code>|</code> list names every error the method can raise.</li>
-<li value="4">Suspends this call for 50 ms, to stand in for a slow lookup such as a database query.</li>
-<li value="5">Builds a dictionary from item names to prices. Decimal holds exact decimal amounts, so the total adds up to exactly 7.75.</li>
-<li value="6">Returns the item's price when the dictionary has an entry for it.</li>
-<li value="7">Raises Missing! with the item's name, because the dictionary has no entry for it. Returning an error value raises it to the caller.</li>
-<li value="10">The program's entry point.</li>
-<li value="11">Declares the three prices in one statement. Decimal is a 128-bit decimal type, so 0.1 + 0.2 is exactly 0.3, and an overflow raises an error instead of wrapping around.</li>
-<li value="12">Reads the current time, in UTC with nanosecond precision, so that the last line can report how long the lookups took.</li>
-<li value="13">Opens a block whose statements are all protected by the handler on its closing line.</li>
-<li value="14">Sends a price request for tea to @Catalog. The call starts here, and the program waits for its result only where the result is first used, so the next line runs at once.</li>
-<li value="15">Sends a price request for scone, also at 0 ms. The catalog has no scone, so this call raises Missing!. The handler gives <code>scone</code> the value 0.00, and the block continues with the next line.</li>
-<li value="16">Sends a price request for cake, also at 0 ms, because nothing before it has used a result yet. It runs although the scone lookup failed, because the handler resumes the block after the statement that failed.</li>
-<li value="17">Adds the three prices and prints <code>total 7.75</code>, which is 3.50 + 0.00 + 4.25. This is the first use of the results, so the program waits here for all three calls. The calls ran at the same time, so the wait is about 50 ms rather than 150 ms.</li>
-<li value="18">Handles Missing! for every statement in the block with a fallback value. Unlike exceptions, a block handler resumes execution at the next statement.</li>
-<li value="19">Prints the time since <code>start</code> as a Duration. It is about 50 ms because the three lookups ran concurrently.</li>
-</ol>
+</figure><ul class="code-notes visually-hidden" data-for="greetings.ri" aria-label="What the keywords of greetings.ri mean">
+<li data-term="$User"><code>$User</code> An entity: each user has a durable identity and stored state. It has a <code>name</code> and a unique <code>email</code>.</li>
+<li data-term="register"><code>register</code> A method of the type itself, not of one user. It creates a user, publishes that the user joined, and returns the user.</li>
+<li data-term="create"><code>create</code> Stores a new user. It raises <code>Duplicate!</code> when another user already has the email.</li>
+<li data-term="{ name, email }"><code>{ name, email }</code> Values given by position: they fill the fields in the order in which the fields are declared, <code>name</code> and then <code>email</code>.</li>
+<li data-term="~&gt;"><code>~&gt;</code> Publishes a <code>Joined</code> event to the <code>Events</code> stream. The event is committed together with the new user.</li>
+<li data-term="@Service"><code>@Service</code> A stateless service. A name that starts with <code>@</code> is a service.</li>
+<li data-term="&lt;~"><code>&lt;~</code> Subscribes <code>consume</code> to the <code>Events</code> stream. It runs asynchronously, once an event has been published.</li>
+<li data-term="handle"><code>handle</code> Handles an error from the call before it. Here the handler returns from <code>hello</code> early.</li>
+<li data-term="Duplicate!"><code>Duplicate!</code> A built-in error type. A name that ends in <code>!</code> is an error.</li>
+<li data-term="\"><code>\</code> Continues the statement on the next line.</li>
+<li data-term="$User[email: email]"><code>$User[email: email]</code> Looks up the user who has this email. A unique field can be used as a key.</li>
+<li data-term="name()"><code>name()</code> Reads the name through a method of <code>$User</code>, because an entity's fields are reachable only in its own methods.</li>
+<li data-term="%View"><code>%View</code> Read-only rows computed from stored entities. This one counts the users of each name.</li>
+</ul>
+<!-- The window shows only part of greetings.ri. The "before" and "after" parts are the rest of the program, which the Run key sends to the playground with it. -->
+<script type="text/plain" data-for="greetings.ri" data-part="before">// greetings.ri, the program on the home page of https://ritchie.dev/
+// Run it with: ritchie run greetings.ri
+// Users are kept in greetings.db, so a second run finds them registered.
+
+// A type of its own for email addresses, distinct from other strings.
+Email := String
+
+// An entity: a stored user. No two users have the same email.
+$User {
+  String name;  unique Email email
+}
+
+// Fields are private to the entity, so other code reads the name through this.
+$User.name() -> String { return self.name }
+
+// A service. It has no state of its own.
+@Service {}
+
+// A stream of events. `#` indicates the event ordering key.
+Events~> { Joined { $User #user, String name, Email email } }
+
+// A row of the view: number of users for every unique name.
+%View {
+  String name; Int total
+}
+
+</script>
+<script type="text/plain" data-for="greetings.ri" data-part="after">
+// The program starts here.
+main() {
+  print(@Service.hello("Ada", "ada@example.com"))
+  print(@Service.hello("Ada", "ada@example.com"))
+  print(@Service.hello("Ada", "a.l@example.com"))
+  print(@Service.hello("Zoe", "zoe@example.com"))
+  print(%View.userStats())
+}
+</script>
+<script type="text/plain" data-for="greetings.ri" data-part="placeholder">Click "Run" to try the following calls:
+
+@Service.hello("Ada", "ada@example.com") // new user
+@Service.hello("Ada", "ada@example.com") // same user
+@Service.hello("Ada", "a.l@example.com") // new user, same name
+@Service.hello("Zoe", "zoe@example.com") // new user
+%View.userStats()                        // the name stats</script>
+<!-- Sets the output screen's placeholder while the page is being parsed, so that the screen never shows other text first. -->
+<script>
+(() => {
+  const code = document.querySelector('code[data-file="greetings.ri"]');
+  const text = code.closest(".code-window").querySelector(".code-window-output-text");
+  text.textContent = document.querySelector('script[data-for="greetings.ri"][data-part="placeholder"]').textContent;
+})();
+</script>
+<!-- One line for each line that the program prints: the line, " // " and the call that printed it, which is its tooltip. Lines can arrive in another order; equal lines take their calls in the order given here. " via " clauses, which say what led to that call, are left out where the whole does not fit on one line. -->
+<script type="text/plain" data-for="greetings.ri" data-part="calls">Hello new user Ada // @Service.hello("Ada", "ada@example.com")
+Sending mail to Ada <ada@example.com> // @Service.consume via $User.register via @Service.hello("Ada", "ada@example.com")
+Hello registered user Ada // @Service.hello("Ada", "ada@example.com")
+Hello new user Ada // @Service.hello("Ada", "a.l@example.com")
+Hello new user Zoe // @Service.hello("Zoe", "zoe@example.com")
+Sending mail to Ada <a.l@example.com> // @Service.consume via $User.register via @Service.hello("Ada", "a.l@example.com")
+Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via @Service.hello("Zoe", "zoe@example.com")
+[%View { name: "Ada", total: 2 }, %View { name: "Zoe", total: 1 }] // %View.userStats()</script>
+</div>
+</section>
+<section class="section section-plain">
+<div class="shell">
+<div class="section-head section-plate">
+<h2>The code is the architecture.</h2>
+<p>This is the program above, drawn from its source code. Each box is a unit of a distributed system: a service, a stored entity, a stream or a view. Each line is an interaction between units, solid for a call or a query and dashed for an event. In most stacks this picture lives on a whiteboard and drifts away from the code. In Ritchie it is generated from the program, and the compiler checks it on every build.</p>
+</div>
+<figure class="wide-diagram">
+<picture><source media="(prefers-color-scheme: dark)" srcset="/assets/greetings-atlas-dark.svg" /><img src="/assets/greetings-atlas-light.svg" width="852" height="318" alt="The endpoint hello of @Service and the query %View.userStats both use the entity $User. $User publishes Joined to the stream Events, which delivers it to the consumer of @Service." loading="lazy" /></picture>
+</figure>
+<div class="sketch-pair">
+<article class="sketch-panel sketch-domain">
+<h3>The language speaks your domain.</h3>
+<p>Ritchie's semantics are rooted in Domain Driven Design. A module is a bounded context, an entity guards its invariants and a stream carries domain events. The words in your code are the words your business uses.</p>
+<p><a href="/tour/#domain-driven-design">See how DDD maps to Ritchie</a></p>
+<p><a href="/video/pathlab/">Watch a laboratory designed in Ritchie</a></p>
+</article>
+<article class="sketch-panel sketch-machine">
+<h3>The runtime is a distributed machine.</h3>
+<p>Ritchie is built on an abstract machine designed from decades of expertise and proven techniques in large scale operations. Your program is distributed by design, even when it runs as one process.</p>
+<a href="/rite/">Read the RITE specification</a>
+</article>
+</div>
+</div>
+</section>
+<section class="section section-plain">
+<div class="shell">
+<div class="section-pane">
+<div class="section-head">
+<h2>Zero code changes as you grow.</h2>
+<p>Ritchie source code describes business concepts like orders, payments and customers. It does not mention connection strings, serialisation protocols or rate-limiters. So the same code carries you from a monolith to a cluster, from one developer to many teams and from one infrastructure provider to the next, and it stays the same when we upgrade the technology stack beneath it.</p>
+</div>
+<!-- A conceptual drawing without measured values. Its colours come from site.css, so it follows the light and dark themes. -->
+<figure class="wide-diagram growth">
+<svg viewBox="0 0 1130 560" role="img" aria-labelledby="growth-title growth-desc">
+<title id="growth-title">Effort against growth, for Ritchie and for other languages</title>
+<desc id="growth-desc">With other languages, effort climbs steeply and spikes three times: a refactor when teams multiply, a port when scale increases and a migration when the infrastructure changes. With Ritchie, effort starts at the same level and rises gently, without spikes.</desc>
+<g class="growth-guides"><path d="M262 273V484" /><path d="M489 212V484" /><path d="M739 76V484" /></g>
+<g class="growth-axes"><path d="M70 484V24M62 38L70 22L78 38" /><path d="M70 484H1104M1090 476L1106 484L1090 492" /><path d="M262 477V491M489 477V491M739 477V491" /></g>
+<path class="growth-other" d="M70 411C140 407 205 382 250 347C257 335 259 305 262 273C265 305 266 384 276 384C345 377 425 335 474 289C483 275 486 245 489 212C492 245 492 323 503 323C590 315 664 243 723 181C732 167 736 125 739 76C742 125 742 217 753 217C853 180 915 130 967 31" />
+<path class="growth-ritchie" d="M70 413C330 408 660 370 1008 276" />
+<g class="growth-other-text"><text x="248" y="284" text-anchor="end">Refactor</text><text x="475" y="223" text-anchor="end">Port over</text><text x="725" y="88" text-anchor="end">Migrate</text><text x="1125" y="186" text-anchor="end">Other languages</text></g>
+<text class="growth-ritchie-text" x="922" y="348">Ritchie</text>
+<g class="growth-axis-text" text-anchor="middle"><text x="262" y="524">More teams</text><text x="489" y="524">More scale</text><text x="739" y="524">New infrastructure</text><text x="1060" y="524">Growth</text><text transform="translate(42 254) rotate(-90)">Effort</text></g>
+</svg>
+</figure>
+</div>
 </div>
 </section>
 <section class="section section-plain">
 <div class="shell">
 <div class="section-head">
-<h2>First-class support for distributed concepts.</h2>
-<p>Ritchie has built-in archetypes for distributed system components like stateless services, transactional state, queryable state, and streams, each with interaction semantics defined by <a href="/rite/">RITE</a>. Choose the right archetype for each domain type to match the distributed architecture you need.</p>
+<h2>More correctness for every hour and every token.</h2>
+<p>Correctness costs effort: someone has to write the transaction, the timeout and the error path, and someone else has to check them. In our benchmark, 12 of the 30 systems that Opus built in Rust and TypeScript never stored their data durably. Ritchie puts that work in the compiler, so it is always there for every program.</p>
 </div>
-<div class="surface-grid">
-<article class="surface">
-<div class="surface-head">
-<code>@T</code>
-<div class="status" data-state="done">
-<span class="visually-hidden">Status: Done</span>
-<span class="led led-done" aria-hidden="true"></span>
-<span class="led led-progress" aria-hidden="true"></span>
+<div class="effort-grid">
+<div class="effort-people">
+<h3>For people</h3>
+<p>Calls run concurrently without <code>async</code>, and events commit together with the records they describe. The compiler checks which service may use which data and which errors a caller has to expect. Reviewers can spend their attention on the business rules, because those are most of what is left to read.</p>
+<h3>For agents</h3>
+<p>Coding agents built five business systems in three languages and then revised them through 27 changes of requirements. Sonnet writing Ritchie scored higher than Opus writing Rust or TypeScript, at less than half the cost.</p>
+<p><a href="/tech/system-design-benchmark/">Read the benchmark</a></p>
 </div>
+<div class="effort-results">
+<table class="effort-table">
+<caption>Design quality and coder cost for each stage of work</caption>
+<thead><tr><th scope="col">Agent and language</th><th scope="col">Score of 100</th><th scope="col">Cost</th></tr></thead>
+<tbody>
+<tr class="effort-lead"><th scope="row">Ritchie <span>Sonnet 5.5</span></th><td>62.3</td><td>$0.45</td></tr>
+<tr><th scope="row">TypeScript <span>Opus 5.5</span></th><td>61.7</td><td>$0.97</td></tr>
+<tr><th scope="row">Rust <span>Opus 5.5</span></th><td>59.9</td><td>$0.97</td></tr>
+<tr class="effort-lead"><th scope="row">Ritchie <span>Opus 5.5</span></th><td>67.2</td><td>$1.39</td></tr>
+</tbody>
+</table>
 </div>
-<h3>Services</h3>
-<p>Stateless, networked application operations.</p>
-</article>
-<article class="surface">
-<div class="surface-head">
-<code>$T</code>
-<div class="status" data-state="progress">
-<span class="visually-hidden">Status: In progress</span>
-<span class="led led-done" aria-hidden="true"></span>
-<span class="led led-progress" aria-hidden="true"></span>
-</div>
-</div>
-<h3>Entities</h3>
-<p>Durable identity and transactional state.</p>
-</article>
-<article class="surface">
-<div class="surface-head">
-<code>%T</code>
-<div class="status" data-state="progress">
-<span class="visually-hidden">Status: In progress</span>
-<span class="led led-done" aria-hidden="true"></span>
-<span class="led led-progress" aria-hidden="true"></span>
-</div>
-</div>
-<h3>Projections</h3>
-<p>Read-only rows over committed state.</p>
-</article>
-<article class="surface">
-<div class="surface-head">
-<code>T~></code>
-<div class="status" data-state="progress">
-<span class="visually-hidden">Status: In progress</span>
-<span class="led led-done" aria-hidden="true"></span>
-<span class="led led-progress" aria-hidden="true"></span>
-</div>
-</div>
-<h3>Streams</h3>
-<p>Continuous facts and subscriptions.</p>
-</article>
-<article class="surface">
-<div class="surface-head">
-<code>T!</code>
-<div class="status" data-state="done">
-<span class="visually-hidden">Status: Done</span>
-<span class="led led-done" aria-hidden="true"></span>
-<span class="led led-progress" aria-hidden="true"></span>
-</div>
-</div>
-<h3>Errors</h3>
-<p>Typed, recoverable domain outcomes.</p>
-</article>
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section section-plain">
 <div class="shell">
 <div class="path-grid">
-<a class="path-card" href="/preview/">
+<article class="path-card">
+<p class="eyebrow">In the design review</p>
 <div>
-<small class="eyebrow">Preview</small>
-<h3>A Distributed Program in Ritchie</h3>
-<p>Write Hello World in Go with basic state, concurrency and a network boundary, then see the resulting application expressed in Ritchie.</p>
+<h2>Use it as a design language</h2>
+<p>Write the next system's services, records and events in Ritchie before anyone picks a stack. The design compiles, runs and draws its own diagram, so the review discusses a working model. Build the real thing in whatever your company already uses.</p>
 </div>
-<strong>Open preview →</strong>
-</a>
-<a class="path-card" href="/rite/">
+<a href="/tour/#domain-driven-design">Design with Ritchie</a>
+</article>
+<article class="path-card">
+<p class="eyebrow">In the agent's prompt</p>
 <div>
-<small class="eyebrow">Runtime model</small>
-<h3>Reliable Interaction with Typed Endpoints</h3>
-<p>RITE is the architectural style and abstract machine that turns Ritchie’s program graph into a reliable distributed system.</p>
+<h2>Use it as a specification</h2>
+<p>Give your coding agents a Ritchie program in place of a ten-page brief. It states every operation, invariant, event and failure precisely, and it runs, so the agent can compare its Java or Go against the behaviour you specified.</p>
 </div>
-<strong>Read about RITE →</strong>
-</a>
+<a href="/skill/">Teach your agent Ritchie</a>
+</article>
+<article class="path-card">
+<p class="eyebrow">In a quiet corner</p>
+<div>
+<h2>Ship one internal tool</h2>
+<p>Pick the approval queue that still lives in a spreadsheet. Ritchie runs it as one process that keeps its data in one file and serves its operations over HTTP. There is no cluster to request and no database to provision.</p>
+</div>
+<a href="/downloads/releases/">Install the compiler</a>
+</article>
+<article class="path-card">
+<p class="eyebrow">In a side project</p>
+<div>
+<h2>Keep the vibe. Gain the guarantees.</h2>
+<p>You describe the result and your agent writes the code. In Ritchie that code goes further, because saved records, transactions and ordered events are what the agent gets by default, and the compiler sends its mistakes back to it before they reach your users.</p>
+</div>
+<a href="/playground/">Open the Playground</a>
+</article>
 </div>
 </div>
 </section>
 </main>
 
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

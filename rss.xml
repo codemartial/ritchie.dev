@@ -6,7 +6,35 @@
     <description>Ritchie — distributed computing by default</description>
     <language>en-GB</language>
     <atom:link href="https://ritchie.dev/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 19 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Ritchie is Feature Complete</title>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://ritchie.dev/news/ritchie-is-feature-complete/</link>
+      <guid isPermaLink="true">https://ritchie.dev/news/ritchie-is-feature-complete/</guid>
+      <description>Ritchie programs can now store records, query them and react to events, and the compiler no longer needs Go.</description>
+    </item>
+    <item>
+      <title>Ritchie Cannot Be a Framework</title>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://ritchie.dev/tech/why-a-language/</link>
+      <guid isPermaLink="true">https://ritchie.dev/tech/why-a-language/</guid>
+      <description>Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.</description>
+    </item>
+    <item>
+      <title>Agentic System Design Benchmark with Ritchie</title>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://ritchie.dev/tech/system-design-benchmark/</link>
+      <guid isPermaLink="true">https://ritchie.dev/tech/system-design-benchmark/</guid>
+      <description>Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.</description>
+    </item>
+    <item>
+      <title>System Design with Ritchie: A Pathology Laboratory</title>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://ritchie.dev/video/pathlab/</link>
+      <guid isPermaLink="true">https://ritchie.dev/video/pathlab/</guid>
+      <description>Watch a consultant and a client design a diagnostic laboratory, write it in Ritchie and run it. 16 minutes.</description>
+    </item>
     <item>
       <title>Automatic Concurrency Arrives in Ritchie</title>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>

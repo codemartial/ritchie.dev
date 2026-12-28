@@ -1,157 +1,193 @@
 # Ritchie language capsule
 
-> The complete description of the Ritchie programming language as the current compiler implements it. It is the capsule of the Ritchie Agent Skill, version 2026-12-01-d7d7eb9e, and the text of https://ritchie.dev/tech/ritchie-at-a-glance/. The site index for coding agents is https://ritchie.dev/llms.txt.
+> The complete description of the Ritchie programming language as the current compiler implements it. It is the capsule of the Ritchie Agent Skill, version 2026-12-28-ef724bdc. The topic files that it names follow it. The site index for coding agents is https://ritchie.dev/llms.txt.
 
 ## About
 
-Ritchie is an imperative language. Its variables have value semantics:
-assigning, passing or returning a value copies it, and only an
-assignment or a method of the value can change it. Operations on
-strings and arrays are free functions that return a result and leave
-their arguments unchanged. Local execution is sequential and
-single-threaded. A service call does not hold up the statements after
-it, and the program waits for its result where it first uses the value.
+Ritchie is an imperative language. Assigning, passing or returning a value
+copies it, and only an assignment or a method of the value can change it.
+Operations on strings and arrays are free functions that return a result and
+leave their arguments unchanged. Local execution is sequential and
+single-threaded. A service call that only reads does not hold up the
+statements after it, and the program waits for its result where it first
+uses the value.
 
-## Writing programs
+## Writing and running programs
 
 Every claim about Ritchie comes from the language capsule below. For a
-facility the capsule lacks, say that the skill does not document it
-and offer a documented alternative.
-
-Prefer the smallest program that answers the request, and explain the
-constructs a reader may not know. Check every program you present with the
+facility the capsule lacks, say so and offer a documented alternative.
+Prefer the smallest program that meets the request. Check every program you present with the
 compiler until it prints what it should, and call any unchecked program
-unchecked.
+unchecked. To teach, present one idea at a time with programs you have run,
+and hint before solving.
 
-## Running programs
+Programs run with the commands `ritchie`, `rcc`, and `rcrun`. If `rcrun` is
+not on `PATH`, ask the user before installing it with
+`curl -fsSL https://ritchie.dev/install.sh | sh`, which puts the commands in
+`~/.local/bin` on macOS or Linux. Windows archives are at
+https://ritchie.dev/downloads/releases/. `rcrun --diagnostics=jsonl -` runs
+the source on standard input. `rcc dir/main.ri` writes `main`, or `main.run`
+for a program with a service, into the current directory.
 
-Programs run with the Ritchie compiler, whose commands are `ritchie`,
-`rcc`, and `rcrun`, and with Go 1.27 or newer, which builds them. If `rcrun`
-is not on `PATH`, ask the user before installing it. On macOS or Linux, this
-puts the commands in
-`~/.local/bin`:
+Exit status 1 with only JSON lines on standard error means the compiler
+rejected the source. Exit status 1 after program output means an error
+escaped `main`, and its report with `at` and `raised by` lines follows.
 
-```sh
-curl -fsSL https://ritchie.dev/install.sh | sh
-```
+## A complete program
 
-Windows archives and the licence are at https://ritchie.dev/downloads/releases/.
-In a checkout of the Ritchie source, install from its root instead:
-
-```sh
-go -C src install ./cmd/ritchie
-cp src/bin/rcc src/bin/rcrun "$(dirname "$(command -v ritchie)")"
-```
-
-`rcrun --diagnostics=jsonl -` runs the source on standard input.
-`rcc dir/solution.ri` compiles without running and writes into the current
-directory the bundle `solution.run`, which `rcrun solution.run` runs, for a
-program that declares a service, and the executable `solution` otherwise.
-
-`RITCHIE_LOG_LEVEL` selects what a run writes to standard error and changes
-nothing else: `0` nothing; `1`, the default, `log` output, diagnostics, and
-the report of an error that escapes `main`; `2` and `3` also the errors that
-leave service methods and handler arms.
-
-- Exit status 1 with only JSON lines on standard error: the compiler
-  rejected the source.
-- Exit status 1 after program output: an error escaped `main`, and its
-  report follows on standard error with `at` and `raised by` lines.
-
-## Serving services over HTTP
-
-`rcrun --serve program.ri` runs `main`, if any, and serves every service
-method over HTTP at `127.0.0.1:7824`, or with `--serve=8080` on port 8080,
-until it receives a signal.
-
-Each method is reached at `POST /{module}/{Service}/{method}`, where the
-module is the file name without `.ri`. The request carries
-`Content-Type: application/json` and a JSON object with a property for each
-parameter, keyed by its name. An array is a JSON array, and a dictionary is
-a JSON array of objects such as `{"key": "a", "value": 2}`. A successful
-call returns status 200 and the result as JSON.
+This program uses each kind of declaration once.
 
 ```ritchie
-UnknownSku! { String sku }
+// greetings.ri, the program on the home page of https://ritchie.dev/
+// Run it with: ritchie run greetings.ri
+// Users are kept in greetings.db, so a second run finds them registered.
 
-@Orders {}
+// A type of its own for email addresses, distinct from other strings.
+Email := String
 
-@Orders.total(String[] skus, Int[] qtys) -> Int | UnknownSku! {
-    Int sum = 0
-    for i in range(count(skus)) {
-        if skus[i] != "pear" { return UnknownSku! { sku: skus[i] } }
-        sum += 5 * qtys[i]
-    }
-    return sum
+// An entity: a stored user. No two users have the same email.
+$User {
+  String name;  unique Email email
 }
 
+// Fields are private to the entity, so other code reads the name through this.
+$User.name() -> String { return self.name }
+
+// A service. It has no state of its own.
+@Service {}
+
+// A stream of events. `#` indicates the event ordering key.
+Events~> { Joined { $User #user, String name, Email email } }
+
+// A row of the view: number of users for every unique name.
+%View {
+  String name; Int total
+}
+
+$User.register(String name, Email email) -> $User {
+  $User u = create $User { name, email }
+  Events~>Joined { u.id, name, email }
+  return u
+}
+
+@Service.consume(Joined e) <~ Events {
+  print(f"Sending mail to {e.name} <{e.email}>")
+}
+@Service.hello(String name, Email email) -> String {
+  $User.register(name, email) handle Duplicate! => \
+    return f"Hello registered user {$User[email: email].name()}"
+  return f"Hello new user {name}"
+}
+
+%View.userStats() {
+  from $User u
+  group by u.name
+  select { name: u.name, total: count(u) }
+  sort total desc
+}
+
+// The program starts here.
 main() {
-    print(@Orders.total(["pear"], [2]))
+  print(@Service.hello("Ada", "ada@example.com"))
+  print(@Service.hello("Ada", "ada@example.com"))
+  print(@Service.hello("Ada", "a.l@example.com"))
+  print(@Service.hello("Zoe", "zoe@example.com"))
+  print(%View.userStats())
 }
 ```
 
-Posted to `http://127.0.0.1:7824/program/Orders/total`, the body
-`{"skus": ["pear", "pear"], "qtys": [2, 1]}` gets `15`, and
-`{"skus": ["kiwi"], "qtys": [1]}` gets status 422,
-`Content-Type: application/problem+json`, and this body:
+Its first run prints these lines. The consumer runs concurrently with `main`,
+so the `Sending` lines can appear at other places.
 
-```json
-{"type":"urn:ritchie:error:UnknownSku","title":"UnknownSku!","status":422,"detail":"UnknownSku! { sku: \"kiwi\" }","ritchieFields":{"sku":"kiwi"}}
+```text
+Hello new user Ada
+Sending mail to Ada <ada@example.com>
+Hello registered user Ada
+Hello new user Ada
+Hello new user Zoe
+Sending mail to Ada <a.l@example.com>
+Sending mail to Zoe <zoe@example.com>
+[%View { name: "Ada", total: 2 }, %View { name: "Zoe", total: 1 }]
 ```
 
-Any error that leaves the method gets status 422 in this form, and a built-in
-error such as `OutOfRange!` has no `ritchieFields`. A body that is not JSON,
-lacks a parameter without a default, has a property that is not a parameter,
-or holds a value outside the parameter's type, such as `40000` for an
-`Int16` or 4 elements for an `Int[3]`, gets status 400 with the `Malformed!`
-problem body. A `Float` takes any JSON number, a `Decimal` a number or a
-string, keeping its written scale, and a `Date`, `Time`, or `Duration` a
-string such as `"2026-03-02"`, `"23:30:00"`, or `"90.5s"`, which results and
-`ritchieFields` use too.
+- `$User.register` creates the user and publishes `Joined` in one
+  transaction, so a mail is sent only for a stored user.
+- `Duplicate!` from the creation is raised at the call of `register`.
+- The program ends after the consumer has handled every published event.
+- `--data=PATH` keeps the entities in another file, and `--data=` keeps them in
+  memory only.
 
-Requests run concurrently, each under its own time budget, and one still
-running when its budget ends gets 504 with the `Cancelled!` problem body.
+## Time budget
 
-## Teaching
+Two environment variables, which a program cannot read or set, set the time
+budget of a run.
 
-Teach one idea at a time in capsule order with short programs you have run,
-ask the learner to predict or change something small, give a hint before a
-solution, and explain the rule behind a diagnostic.
+- `RITCHIE_ENTRY_BUDGET_MS` limits the time of each service call that `main`
+  issues and of each HTTP request, including the calls made inside it. The
+  default is 2000 ms.
+- `RITCHIE_HOP_LOSS_MS` is the time by which a nested call ends before its
+  caller, which lets the caller handle the failure. The default is 10 ms.
+
+To give several calls one shared limit, make them from one service method.
+In an ordinary function called from `main`, each service call gets the full
+budget.
+
+## Designing a system
+
+Before writing a program in which several services or callers change shared
+stored data, read `skill/design.md`, which explains which construct suits
+each need.
+
+## Topic files
+
+Before writing a program that does one of the following, read its file.
+
+- `skill/services.md`: calls services, handles their failures, or serves
+  their methods over HTTP with `rcrun --serve program.ri`, which runs
+  `main`, if any.
+- `skill/http.md`: serves entity operations over HTTP or maps failures to
+  statuses.
+- `skill/entities.md`: stores records that outlive one call.
+- `skill/queries.md`: reports over, searches, or pages through stored
+  records.
+- `skill/messaging.md`: hands work to a method without waiting for its
+  result.
+- `skill/streams.md`: reacts to changes, or runs delayed or recurring work.
 
 ## Language capsule
 
 ### Program basics
 
-- Source files use the `.ri` extension, and comments are `//` and
-  `/* ... */`. An executable has one `main()` with no parameters, no
-  result, and no error list.
-- Newlines end statements, and semicolons separate statements on one line.
-  A statement continues onto the next line only inside parentheses, square
-  brackets, or the braces of a construction, so a line break beside a
-  binary operator needs enclosing parentheses.
+- Files end in `.ri`, and an executable has one `main()` with no parameters,
+  result, or error list.
+- Newlines end statements, and semicolons separate statements on a line. A
+  statement continues onto the next line after a trailing `\`, or inside
+  parentheses, square brackets, or the braces of a construction.
 - Values and functions start lowercase, one-letter ones too, so `Int N = 1`
   is rejected with `name.unexpected-class`. Types and services start
   uppercase and contain a lowercase letter, as in `@Db`, and constants are
   all uppercase with at least two characters, such as `MAX_N`.
+- No variable, parameter, field, function, or method takes a reserved word
+  as its name: `and any break case contract continue else embed exhaustive
+  false for handle if in is match none not or resume return self true
+  unique`.
+  The diagnostic is `syntax.unexpected-token` without the word "reserved". A
+  local such as `count` hides the built-in function of that name.
 - Every variable and constant is declared with its type, as in
   `String DIGITS = "0123"`, not `DIGITS = "0123"`. Module level declares
-  constants of any type, such as `[String: Int] RANK`, but no variables, so
-  a lowercase name there is rejected with `name.unexpected-class`.
-- Boolean operators are `and`, `or`, and `not`, and `and` and `or` skip
-  the right operand when the left decides, as in `i < n and xs[i] > 0`.
-  `&&`, `||`, `!x`, `++`, and `--` do not exist; write `n += 1`.
-- Precedence, tightest first: member access, call, index; unary `-`; `*` `/`
-  `%`; `+` `-`; `??`; `<` `<=` `>` `>=`; `==` `!=`; `not`; `and`; `or`;
-  `c ? a : b`, which does not nest. A chain such as `a < b <= c` holds
-  when each neighbouring pair holds, and one that mixes `<` and `>` forms
-  is rejected.
+  constants of any type, such as `[String: Int] RANK`, but no variables
+  (`name.unexpected-class`).
+- Boolean operators are `and`, `or`, and `not`. Precedence is conventional,
+  with `??` between `+` and `<`. Even inside parentheses, a ternary holds no
+  other ternary (`syntax.ternary-nesting`), so use `match` or `if`.
 - `print(v)` writes `v` and a line break to standard output, and `log(v)` to
-  standard error.
-- A local variable that is not read is a compile error; a loop variable or
-  a parameter may stay unread.
-- Keywords cannot be names, locals included: `and any break case contract
-  continue create else embed exhaustive false for handle if in is match
-  none not or resume return self then true unique where`.
+  standard error. A local variable that is not read gets `variable.unread`,
+  so a call whose result is not needed stands as a statement, as `f(x)` or
+  `$Item[sku: s] else create $Item {}`, and a loop variable or a parameter
+  may stay unread.
+- `for range(n)` is rejected, so a counted loop is `for _ in range(n)`.
+  `for i, x in xs` and `for ch in s` are rejected too, so a loop runs over
+  `range(count(xs))` or `split(s, "")`.
 
 ### Variables and functions
 
@@ -168,63 +204,65 @@ main() {
     Int total = double(LIMIT)
     Int left, right = 1, 2
     Int n, Bool ok = pair()
-    Int later
-    later = left + right
     String who = greet(name: "ada")
-    print(f"{total} {n} {ok} {later} {who}")
+    print(f"{total} {n} {ok} {left + right} {who}")
 }
 ```
 
-A call written as a statement discards its results. A declaration binds every
-result, so `Int n = pair()` is rejected with `variable.arity`, and each of its
-variables, `_` too, must be read. A variable must be assigned on every path
-before it is read. Arguments are all positional or all named.
+A declaration takes every result, so `Int n = pair()` is rejected with
+`variable.arity`, and each variable must be read, except `_`, which may repeat,
+as in `Int _, Bool ok = pair()`. `Int at, Bool hit = -1, false` initializes
+variables of mixed types. Arguments are all positional or all named.
 
 Function types are written `(Int, Int) -> Int`. A closure is written with
-`=>` and captures copies of the variables it uses:
+`=>` and captures copies of the variables it uses. Each call starts from those
+copies, so a closure keeps no state between calls:
 
 ```ritchie
 apply(Int x, (Int) -> Int f) -> Int { return f(x) }
 
 main() {
     Int offset = 10
-    (Int) -> Int add = x => x + offset
-    print(apply(1, add))
-    print(apply(2, x => x * x))
     (Int, Int) -> Int plus = (a, b) => a + b
-    print(plus(3, 4))
+    print(apply(1, x => x + offset) + plus(3, 4))  // 18
 }
 ```
 
+`Name = Type` at module level gives a type a second name, and an array of a
+function type needs one, as in `Step = (Int) -> Int` and
+`Step[] steps = [x => x + 1]`.
+
 ### Numbers
 
-- `Int` is 64-bit. `Int8`, `Int16`, and `Int32` widen to wider integers.
-  Integer `/` truncates toward zero, `%` takes the dividend's sign, and
-  division by zero raises `DivisionByZero!`.
+- `Int` is 64-bit. Integer `/` truncates toward zero, `%` takes the dividend's
+  sign, and division by zero raises `DivisionByZero!`. Overflow wraps without
+  an error. Integers have no bit operators, so `n / 256 % 256` and `n * 256`
+  stand in for shifts of a non-negative `n`.
+- `abs`, `min`, and `max` are built in, and `min` and `max` take two or more
+  values of one ordered type, such as strings or dates.
 - `Float` is binary64. `print` and an f-string slot write the shortest
   text that reads back as the same value, so `198.0` prints `198` and
   `0.1 + 0.2` prints `0.30000000000000004`, in exponent form from an
   exponent of 6 or below -4, as in `1.5e+07` and `1e-05`.
-- `Decimal` is exact decimal arithmetic that keeps the written scale. A
-  literal with a fraction part, such as `0.00`, is a `Decimal` where a
-  `Decimal` is required and a `Float` otherwise: after `Decimal a = 1.20`,
-  `print(a + 3.400)` prints `4.600`, `Decimal b = 1.25 * 3.00` holds
-  `3.7500`, and `print(1.20 + 3.400)` prints the `Float` `4.6`.
+- `Decimal` is exact decimal arithmetic that keeps the scale of its
+  literals, so money needs no integer cents or padding helper:
+  `Decimal.fromInt(3) * 2.50` prints `7.50`, and `1.25 * 3.00` gives
+  `3.7500`. A literal with a fraction part, such as `0.00`, is a `Decimal`
+  where a `Decimal` is required and a `Float` otherwise, so
+  `print(1.20 + 3.400)` prints the `Float` `4.6`.
 - Integers, Floats, and Decimals do not mix in arithmetic or comparisons,
   so convert with `Float.fromInt(n)`, `Decimal.fromInt(n)`, or
   `Int.fromFloat(x)`, which truncates toward zero.
 - A `Byte` holds 0 to 255. `Byte.fromInt(n)` and `Int.fromByte(b)` convert,
-  `Byte[].fromString(s)` gives the UTF-8 bytes of `s`, and
-  `String.fromBytes(bs)` decodes them, raising `Malformed!` for invalid
-  UTF-8.
+  and `Byte[].fromString(s)` and `String.fromBytes(bs)` convert UTF-8.
 
 ### Conditions, match, and loops
 
 ```ritchie
 grade(Int score) -> String {
     match {
-        case score >= 90 => { return "A" }
-        any => { return "C" }
+        case score >= 90 => return "A"
+        any => return "C"
     }
 }
 
@@ -233,12 +271,12 @@ main() {
 }
 ```
 
-`if c { } else if d { } else { }` takes no parentheses. A `match` with a
-subject compares it with each `case` value, such as a literal or a constant,
-and one without tries each `case` condition, in order. The first selected arm
-runs, in braces, and `any` is the remainder. A `match` that lists every enum
-member does not count as returning on every path, so when its arms return,
-write the last member as `any`.
+`else` stands on the line of the closing brace before it. A `match` with a
+subject compares it with each `case` value, and one without tries each `case`
+condition, in order. A `case` may list several values, as in
+`case "+", "-" => return 1`, and `any` is the remainder. An arm is one
+statement or a block in braces. A `match` that lists every enum member does not count as returning on
+every path, so when its arms return, write the last member as `any`.
 
 ```ritchie
 main() {
@@ -256,44 +294,55 @@ main() {
 }
 ```
 
-`for { }` loops until `break`. `break` and `continue`, also in a `match`
-arm, act on the innermost loop, and `break name` or `continue name` act on
-the loop labelled `name:`.
+`for { }` loops until `break`. In a `match` arm, `break` and `continue` act on
+the enclosing loop.
 
-### Structs, methods, and enums
+### Structs and methods
 
 ```ritchie
 Point {
-    Int x
+    Int x = 0
     Int y = 0
 }
 
-Point.shift(Int dx) {
+Point.shift(Int dx) -> Int {
     self.x += dx
+    return self.x
 }
 
-Figure { CIRCLE, SQUARE }
+Point.at(Int x) -> Point { return Point { x: x } }  // type-level: no self
+
+Tone { PLAIN, BOLD }
+
+Node {
+    String name
+    Tone tone = Tone.PLAIN
+    Node[] kids = []
+}
+
+Node.size() -> Int {
+    Int n = 1
+    for k in self.kids { n += k.size() }
+    return n
+}
 
 main() {
-    Point p = Point { x: 1 }
-    p.shift(4)
-    print(p)
-    Figure s = Figure.SQUARE
-    match s {
-        case Figure.CIRCLE => { print("round") }
-        case Figure.SQUARE => { print("square") }
-    }
-    print(s)
+    Point p = Point.at(1)
+    Int x = p.shift(3)
+    print(f"{x} {p}")
+    Node root = Node { name: "r", tone: Tone.BOLD, kids: [Node { name: "a" }] }
+    root.kids[0].kids = append(root.kids[0].kids, Node { name: "b" })
+    print(f"{root.tone} {root.size()}")
 }
 ```
 
-This prints `Point { x: 5, y: 0 }` first and `SQUARE` last. A method that
-uses `self` may change its receiver when that is a variable, a field, or an
-element, so `counters[i].advance()` updates the array. A method without
-`self` is called through its type, as in `Point.origin()`. Assigning,
-passing, or returning a struct copies it. A struct contains itself only
-through a nullable field, an array, or a dictionary, such as
-`Node? next = none`.
+This prints `4 Point { x: 4, y: 0 }` and `BOLD 3`. A field default is a
+constant, so a call there gets `constant.nonconstant-expression`. A method may
+change `self` and return a value, also on an element, as in
+`counters[i].advance()`. A method whose body does not use `self` is type-level,
+so `Point.at(1)` is called on its type and `p.at(1)` is rejected with
+`call.receiver-kind`. A loop variable is a copy, so `for p in ps { p.x += 1 }`
+changes nothing in `ps`: assign `ps[i].x` in a loop over `range(count(ps))`.
 
 ### Arrays
 
@@ -302,76 +351,70 @@ main() {
     Int[] xs = [3, 1, 2]
     xs = append(xs, 4)
     xs[0] = 9
-    print(xs[1:3])
-    print(sort(xs))
+    xs = sort(xs)
+    print(xs[1:])            // [2, 4, 9]
+    print(xs[:2] == [1, 2])  // true
+    Int? at = indexOf(xs, 9)
+    print(at ?? -1)          // 3
+    [String: Int] d = zip(["a", "b"], [1, 2])
+    print(d["b"])
 }
 ```
 
 Array operations are free functions: `count`, `contains`, `indexOf` (an
 `Int?`), `first` and `last` (nullable), `append`, `insert(xs, i, v)`,
-`removeAt(xs, i)`, `concat`, `reverse`, `sort`, and `fill(v, n)`. No array
-function changes its argument, so `sort(xs)` alone does nothing: write
-`xs = sort(xs)` and `xs = append(xs, v)`. An empty literal `[]` needs a
-declared type. `grid[r][c] = 0` assigns one element of an `Int[][]`.
-`Int[3]` holds exactly 3 elements and is a type apart from `Int[]`, which
-its slice `k[0:3]` is. A module constant `Int[] MISS = [-1]` acts as an
-`Int[1]` in a handler arm, `append`, and `==`, so bind
-`Int[] miss = MISS` first. Slices `xs[lo:hi]` are half-open, and
-indexing out of range raises `OutOfRange!`. `map`, `filter`, `reduce`,
-`sum`, `find`, and `sortBy` do not exist, and `+` and `+=` do not apply to
-arrays.
+`removeAt(xs, i)`, `concat`, `reverse`, `sort`, `fill(v, n)`, and `zip`. Each
+returns a new value, so write `xs = sort(xs)`. Indexing out of range raises
+`OutOfRange!`. `map`, `filter`, `reduce`, `sum`, `find`, and `sortBy` do not
+exist, and `+` and `+=` do not apply to arrays.
 
-An index or key in an assignment target is a variable or its field, a
-literal, or `+`, `-`, or `*` of them. Any other, such as an element or its
-field, a slice, `/`, `%`, an f-string, or a call such as `toLower(w)`, as in
-`d[f[0]] = 1`, is rejected with `assignment.fallible-operand`, so bind it to
-a variable first. A read takes any index or key.
+`sort` takes no comparator and rejects structs. To visit structs in the
+order of a field, group them by that field and sort the keys:
 
-Assigning an element or entry, also through `self`, and assigning the result
-of `append`, `concat`, `insert`, `removeAt`, or `remove` to the same
-variable, field, element, or entry change the value in place, as in
-`xs = removeAt(xs, count(xs) - 1)` and `d[k] = append(d[k], v)`, and
-`for i in range(n)` builds no array. A function copies an array or
-dictionary parameter at each call only when it assigns to it, and the caller
-sees the change only through a returned value. A slice and `s = f"{s}..."`
-copy the whole value, so repeating them on a large value takes quadratic
-time: collect strings in an array for `join`.
+```ritchie
+Entry {
+    String name
+    Int score
+}
+
+main() {
+    Entry[] es = [Entry { "a", 3 }, Entry { "b", 1 }, Entry { "c", 3 }]
+    [Int: Entry[]] by = [:]
+    for e in es { by[e.score] = append(by.get(e.score) ?? [], e) }
+    for s in sort(keys(by)) {
+        for e in by[s] { print(e.name) }  // b, a, c
+    }
+}
+```
+
+`xs = append(xs, v)` and an element assignment change the value in place,
+but a slice and `s = f"{s}..."` copy the whole value, so a loop collects
+strings in an array for `join`.
 
 ### Strings
 
 ```ritchie
 main() {
-    String[] names = []
-    for name in split("usr/local/bin", "/") {
-        names = append(names, replace(name, "l", "L"))
-    }
-    print(join(reverse(names), " < "))
+    print(f"path: {join(reverse(split("usr/local/bin", "/")), " < ")}")
     String word = "hello"
-    Int at, Bool found = indexOf(word, "l")
-    print(f"{at} {found} {count(word)} {word[1:3]}")
+    Int at = indexOf(word, "l") ?? -1
+    print(f"{at} {count(word)} {word[1:3]}")
 }
 ```
 
-- String operations are free functions that take the string first:
-  `count`, `isEmpty`, `contains`, `startsWith`, `endsWith`, `indexOf`,
-  `toUpper` and `toLower`, which also convert non-ASCII letters, `trim`,
-  `replace(s, old, new)`, `split(s, sep)`, and `join(parts, sep)`. `split`
-  keeps empty fields: `split("a  b", " ")` is `["a", "", "b"]`, and
-  `split("", " ")` is `[""]`.
-- An f-string slot cannot contain a string literal, so `f"{join(xs, "/")}"`
-  is rejected with `interpolation.unterminated`: bind `String sep = "/"`
-  first. Doubled braces write a literal brace. `+` does not join strings.
-- Positions and counts are UTF-8 bytes. `s[i]` is rejected, and a slice
-  whose start or end falls inside a character raises
+- String operations are free functions that take the string first: `count`,
+  `isEmpty`, `contains`, `startsWith`, `endsWith`, `indexOf`, `toUpper`,
+  `toLower`, `trim`, `replace(s, old, new)`, `split(s, sep)`, and
+  `join(parts, sep)`. `split` keeps empty fields, so `split("", " ")` is `[""]`.
+  `join(fill("-", n), "")` repeats a string.
+- `+` does not join strings, so write `f"{a}{b}"` or use `join`. `{{` writes a
+  brace, and a backtick string is raw and may span lines.
+- Positions, counts, and order are UTF-8 bytes, so `"Z" < "a"`. `s[i]` is
+  rejected, and a slice whose start or end falls inside a character raises
   `InvalidStringBoundary!`: for `String s = "é!"`, `count(s)` is 3, `s[0:1]`
-  raises it, and `s[2:3]` is `!`. `split(s, "")` gives the characters,
-  `["é", "!"]`, whose `count` is 2.
-- `<`, `>`, `==`, and `sort` order strings by their UTF-8 bytes, so
-  `"Z" < "a"` and `"é" > "z"`.
-- Quoted strings take escapes such as `\n`, `\t`, and `\"`, and a backtick
-  string is raw and may span lines.
-- `Int.fromString(s)` accepts a sign and digits, so `"075"` gives `75`, and
-  raises `Malformed!` for other text, such as `" 5"`.
+  raises it, and `s[2:3]` is `!`. `split(s, "")` gives the characters.
+- `Int.fromString(s)` and `Decimal.fromString(s)` raise `Malformed!` for text
+  that is not a number, such as `" 5"`.
 
 ### Dictionaries and nullable values
 
@@ -379,26 +422,22 @@ main() {
 main() {
     [String: Int] ages = ["ada": 36]
     String[] f = split("lin 41", " ")
-    String who = f[0]
-    ages[who] = Int.fromString(f[1])  // not ages[f[0]]
+    ages[f[0]] = Int.fromString(f[1])
     ages["ada"] = (ages.get("ada") ?? 0) + 1
     print(ages["ada"])
+    if has(ages, "lin") { ages = remove(ages, "lin") }
     Int? maybe = ages.get("bo")
-    if maybe {
-        print(maybe)
-    } else {
-        print("absent")
-    }
+    if maybe { print(maybe) }
 }
 ```
 
-`[K: V]` is a dictionary and `[:]` is an empty one. `d[k]` raises
-`MissingKey!` for a missing key, `d.get(k)` returns `V?`, and `has`, `keys`,
-`values`, `remove`, and `count` are free functions. Iteration and `keys`
-have no fixed order. `T?` holds a `T` or `none`; test it with `if x` or
-`x != none` before using it as `T`. A test that leaves the function, such as
-`if v == none { return -1 }`, narrows `v` to `T` for the rest of the
-function, so a later `v ?? 0` is rejected there.
+`[:]` is an empty dictionary. `d[k]` raises `MissingKey!` for a missing key,
+`d.get(k)` returns `V?`, and `has`, `keys`, `values`, `remove`, and `count` are
+free functions. Iteration, `keys`, and `print(d)` have no fixed order, so a
+program prints in the order of `sort(keys(d))`. `T?` holds a `T` or `none`, and
+`if x` or `x != none` narrows it to `T`. A test that leaves the function, such
+as `if v == none { return -1 }`, narrows `v` for the rest of the function, so a
+later `v ?? 0` is rejected there.
 
 ### Errors
 
@@ -412,115 +451,603 @@ check(Int n) -> Int {
     return n
 }
 
+num(String text) -> Int {
+    return check(Int.fromString(text)) handle Malformed! => return High!
+}
+
 main() {
-    Int a = check(-2) handle Low! e => e.n * 10
-    Int b = check(20) handle {
+    Int a = num("-2") handle Low! e => e.n * 10
+    Int b = num("x") handle {
         Low! => 0
         High! => 99
     }
-    print(f"{a} {b}")
-    for n in [1, -1, 50] {
-        Int c = check(n) handle {
-            Low! => continue
-            High! => break
-        }
-        print(c)
+    Int c = num("20") handle any => -1
+    print(f"{a} {b} {c}")
+    for n in [1, 50, 2] {
+        print(check(n)) handle High! => break
     }
     print(check(-5))
 }
 ```
 
 Returning an error value raises it, also from `main` or a function without a
-result, and a function's result type stays the success type. A function may
-list its errors after the result with `|`, as in `-> Int | Low! | High!` or
-`-> none | Low!`, and a function without a list may raise any error. A list
-names every declared error type that can leave the function, its callees'
-included, and no other (`contract.undeclared-error`,
-`contract.unraised-error`), and a function that calls a function value cannot
-have one. A function that returns nothing ends with a bare `return` or at its
-end, and `return none` is rejected.
+result, and a function's result type stays the success type, so `-> Low!` is
+rejected with `error.result-position`. An error that no handler catches
+passes up through every caller, so a helper raises an error instead of
+returning a marker such as `-1`, and its callers need no checks.
 
-Built-in errors, such as `OutOfRange!`, `MissingKey!`, `Malformed!`,
-`LengthMismatch!`, and the remote failures, form a catalog: declaring one
-is rejected with `name.reserved-name`, no error list may name one, and
-constructing one is rejected with `error.catalog-construction` except
-under `rcc --debug`.
+A function may list its errors after the result, as in
+`-> Int | Low! | High!` or `-> none | Low!`. A list names exactly the
+declared errors that can leave the function, callees included
+(`contract.undeclared-error`, `contract.unraised-error`). A function that
+calls a function value, directly or through other functions, cannot have
+one and gets the first code, and a function without one may raise any
+error. `return none` is rejected.
 
-`handle` follows the whole statement it protects, not an argument or other
-part of it, on the line where that statement ends. An arm replaces the
-statement's whole value, such as the new `xs` of `xs = append(xs, f(n))`,
-or runs `continue`, `break`, or `return`, `return E!` in an arm raises
-another error, as in `Low! => return High!`, and `E! e` binds the error
-when the arm reads it. A block arm, such as
-`Low! e => { print(e.n); continue }`, supplies a replacement value by ending
-with `resume value`. A handler after a block or a loop, with `handle` on the
-line of the closing brace, protects each statement inside, so after an arm
-that completes, the block continues with its next statement, and `continue`
-and `break` in an arm of `for x in xs { ... } handle { ... }` act on that
-loop. A variable that a protected statement assigns has a value after it
-only when every arm that completes assigns it too, even when it held a
-value before.
+Built-in errors, such as `OutOfRange!`, `MissingKey!`, `Malformed!`, and
+the remote failures, cannot be declared, listed, or constructed, except
+that `rcc --debug` and `rcrun --debug` allow construction.
 
-### Type aliases
+`handle` follows the whole statement it protects, on the line where that
+statement ends, and not an argument inside it. An arm gives the statement's
+whole value, as `e.n * 10` gives `a`, or runs `continue`, `break`, `return`,
+or `return E!`, and `E! e` declares `e` with the error. An error raised while an
+arm runs, also by a call in its `return`, is reported and does not leave the
+function, and the original error continues outward. An arm converts the error
+it handles into another with `return E!`, as `return High!` converts
+`Malformed!` in `num`. `any` and `any e` catch every error, and a block arm
+ends with `resume value` to give the value. After an arm that only completes,
+such as `print("bad")`, the variable that the statement assigns has no value.
+When the statement stores an element, an entry, or a field of `self`, the arm
+ends with `continue`, `break`, or `return` (`handle.no-op-store`), as in the
+worked program below. A handler with `handle` on the line of the closing brace
+of a block or a loop protects each statement inside, and after an arm that
+completes, the block continues with its next statement.
 
-`Name = Type` at module level gives a type a second name. An array of a
-function type needs an alias, as in `Step = (Int) -> Int` and
-`Step[] steps = [x => x + 1]`. A nullable function value such as `Step?`
-cannot be tested, compared with `none`, or called, so pass a function with
-the default behavior instead.
+### Enums and a worked program
+
+```ritchie
+Cup { SMALL, LARGE }
+
+Cup.price() -> Decimal {
+    match self {
+        case Cup.SMALL => return 2.50
+        any => return 4.00
+    }
+}
+
+[String: Cup] CUP_OF = ["S": Cup.SMALL, "L": Cup.LARGE]
+Cup[] CUPS = [Cup.SMALL, Cup.LARGE]
+
+Bad! { String why }
+
+Stand {
+    [Cup: Int] sold = [:]
+    Decimal total = 0.00
+}
+
+Stand.apply(String line) -> none | Bad! {
+    String[] w = split(line, " ")
+    match w[0] {
+        case "BUY" => {
+            Cup? cup = CUP_OF.get(w[1])
+            if cup == none { return Bad! { why: f"no cup {w[1]}" } }
+            Int n = Int.fromString(w[2]) handle Malformed! => return Bad! { why: "count" }
+            self.sold[cup] = (self.sold.get(cup) ?? 0) + n
+            self.total += Decimal.fromInt(n) * cup.price()
+        }
+        case "LIST" => {
+            for c in CUPS { print(f"{c} {self.sold.get(c) ?? 0}") }
+            print(self.total)
+        }
+        any => return Bad! { why: f"unknown command {w[0]}" }
+    }
+}
+
+main() {
+    Stand st = Stand {}
+    for line in ["BUY S 3", "BUY L 1", "BUY M 1", "SELL", "LIST"] {
+        st.apply(line) handle Bad! e => {
+            print(f"error: {e.why}")
+            continue
+        }
+    }
+}
+```
+
+This prints the two errors, `SMALL 3`, `LARGE 1`, and `11.50`. Enums have no
+conversion from text and no member list, so a constant `[String: E]`
+converts text through `get`, and a constant `E[]` lists the members. Either
+every member of an enum carries a value, as in `Level { LOW: 1, HIGH: 3 }`,
+or none does.
 
 ### Services
 
 A service is declared as `@Name {}`, and its methods have no `self`, take
 defaults and list errors like a function, and are called as
 `@Name.method(...)`. Their parameters and results are built-in types,
-structs and enums that have a method whose name does not start with `_`, and
-arrays and dictionaries of them; any other type is rejected with
-`service.boundary-type`. Over HTTP a struct is a JSON object of its fields
-and an enum the name of its member, as in `"GREEN"`.
+structs and enums that have a method whose name does not start with `_`,
+and arrays and dictionaries of them (`service.boundary-type`).
 
 ### Clock, durations, and random numbers
 
 A `Duration` literal is an integer with a unit, `ns`, `us`, `ms`, `s`, `m`,
-`h`, or `d`, such as `1500ms`; `1.5s` is rejected.
+`h`, or `d`, such as `1500ms`, and `1.5s` is rejected.
 
-`r::Clock.sleep(300ms)` suspends the caller, and
-`r::Clock.time()` returns the current `DateTime`. `DateTime.fromUnix(n)` is
-the instant `n` seconds after 1970-01-01 UTC, which prints as
-`2026-03-02T11:00:00Z`, and `t.withOffset(330m)` prints the same instant as
-`2026-03-02T16:30:00+05:30`. `t + d` adds a `Duration`, `t - u` gives one, and
-`n * 1s` makes one, which prints its nonzero parts, as in `1d9h30m` or
-`505ms33us`, and `0s` for zero. Dividing two durations gives a `Float`, so
+`r::Clock.sleep(300ms)` suspends the caller, and `r::Clock.time()` returns
+the current `DateTime` and `DateTime.fromUnix(n)` the instant `n` seconds
+after the Unix epoch, which prints as `2026-03-02T11:00:00Z`, or with
+`t.withOffset(330m)` as `2026-03-02T16:30:00+05:30`. `t + d` adds a
+`Duration`, `t - u` gives one, and `n * 1s` makes one. Durations add, and a
+`Duration` prints its nonzero parts, so `90m + 45m + 30s` prints `2h15m30s`,
+and `0s` prints for zero. Dividing two durations gives a `Float`, so
 `Int.fromFloat(d / 1ms)` is the count of milliseconds.
 
 A `Date` is written and printed as `d2026-03-02` and a `Time` of day as
-`t23:30:00.5`, and `f"{d}"[1:]` drops the letter. A `Time` wraps at
-midnight under `+` and `-` of a `Duration`, `t01:00:00 - t23:30:00` is
-`-22h30m`, and `t23:30:00.until(t01:00:00)` is `1h30m`. A `Date` has
-`addDays(n)`, `addYears(n)`, `daysUntil(other)`, an `Int`, and
-`addMonths(n)`, which gives `d2026-02-28` for `d2026-01-31.addMonths(1)`.
-For a date's parts `y`, `m`, and `d`, the month's first day is
-`Date f = d0001-01-01.addYears(y - 1).addMonths(m - 1)`, its length
-`f.daysUntil(f.addMonths(1))` bounds a valid `d`, and the date is
-`f.addDays(d - 1)`.
+`t23:30:00.5`. Dates and times compare with `<`, `==`, `min`, and `max`. A
+`Time` wraps at midnight under `+` and `-` of a `Duration`, and
+`t23:30:00.until(t01:00:00)` is `1h30m`. A `Date` has `addDays(n)`,
+`addYears(n)`, `daysUntil(other)`, an `Int`, and `addMonths(n)`, which gives
+`d2026-02-28` for `d2026-01-31.addMonths(1)`. The minutes since midnight of
+a `Time t` are `Int.fromFloat((t - t00:00:00) / 1m)`, and
+`t00:00:00 + m * 1m` gives the `Time` back.
 
-`r::Random g = r::Random.seed(s)` makes a generator whose draws are the
-same for the same `Byte[32] s`, and `r::Random.new()` makes an unseeded one.
-`g.range(lo, hi)` draws an `Int` in `[lo, hi)`,
-`g.ratio()` a `Float` in `[0, 1)`, and `g.bits()` a 64-bit `BitSet`, which
-prints as `0x` and 16 lowercase hexadecimal digits and can key a
-dictionary. A literal such as `0` is a `BitSet` where one is required.
-Assigning or passing a generator copies it, so a helper that draws returns
-it, as in `-> (Int, r::Random)`, or draws through a struct field as
-`self.g`. `Byte[32] s = fill(Byte.fromInt(0), 32)` makes a seed.
+`r::Random.seed(s)` with a `Byte[32] s` repeats its draws, `r::Random.new()`
+does not, and `g.range(lo, hi)` draws an `Int` in `[lo, hi)`. A generator
+is copied like any value, so a helper that draws returns it, and a closure
+that captures a generator draws the same numbers at every call.
 
-### Remote failures and the time budget
+### Remote failures
 
-The runtime can fail a service call with a catalog error:
-`Unavailable!`, `Rejected!`, `Conflict!`, `Unmodified!`, and `Cancelled!` mean
-the call changed nothing, and `Unverified!` means a write may or may not have
-happened. This example constructs `Unavailable!` itself to stand in for a
-failing service, so it runs only as `rcrun --debug`.
+The runtime can fail a service call with `Unavailable!`, `Rejected!`,
+`Conflict!`, `Unmodified!`, or `Cancelled!`, which mean that the call
+changed nothing, or `Unverified!`, which means that a write may have
+happened. A call that exceeds its time budget fails with one of the last
+three.
+
+### Futures
+
+A call of a service method that cannot write stored state does not hold up
+the statements after it. It is sent when the program reaches it, or earlier
+in the loops below, and the program waits for its result at the first use of
+the value. A call whose method can write, directly or through the calls it
+makes, and every entity call first wait for every earlier call and then
+finish at their statement, so writes take effect in written order without a
+data dependency or a sleep between them. A routine returns only after every
+call it made has finished.
+
+- Storing a result in a variable, an array element, or a dictionary entry, or
+  appending it to an array, does not wait, but a `T?` target for a `T` result
+  waits. Every other use waits, such as a field, arithmetic, `if`, an argument
+  of another call, and `print`.
+- `print`, `r::Clock.sleep`, and a call of a function value wait for every
+  call sent so far. Inside a service method they do not order the calls of
+  its caller. `log` does not wait, so a routine can write diagnostics with it.
+- A `for ... in` loop whose body holds none of those three sends the calls
+  of all its iterations together. This applies to a call whose arguments are
+  the loop variable, literals, and variables that the loop does not assign.
+  A call that takes a result as an argument is sent when its iteration
+  reaches it, so such calls run in sequence across iterations.
+- Dependent calls for one item go in a local routine, which starts like a
+  service call when it holds no `print`, sleep, call of a function value,
+  closure, assignment to a parameter, `for` loop without `in`, or
+  recursion, so calling it for every item runs the items together.
+- A call's failure is raised at the call's statement, and only a handler
+  there catches it, so an arm on a later use gets `handle.dead-arm`.
+- A handler whose arms each give or return a literal, a constant, or a
+  variable, as in `handle Low! => 0`, does not wait. Any other arm that can
+  catch a failure of the call, such as an f-string, makes the call wait.
+- Leaving a routine cancels the calls written after the exit, and
+  `continue` and `break` cancel the calls sent ahead for the statements they
+  skip, though a cancelled call may already have run.
+
+```ritchie
+@Gauge {}
+@Gauge.level(Int id) -> Int { r::Clock.sleep(50ms); return id }
+@Gauge.trend(Int lv) -> Int { r::Clock.sleep(50ms); return lv * 2 }
+
+reading(Int id) -> Int {
+    Int lv = @Gauge.level(id)
+    return lv + @Gauge.trend(lv)
+}
+
+main() {
+    Int total = 0
+    for id in [1, 2, 3] { total += reading(id) }  // the items overlap
+    print(total)
+}
+```
+
+### Projects and modules
+
+A project is a directory with `NAME.ritchie.toml`, whose `[modules]` table
+maps each module to its directory. Every `.ri` file under that directory
+belongs to the module, and one module declares `main`. This project has
+the files `demo.ritchie.toml`, `main.ri`, and `geo/geo.ri`:
+
+```toml
+[modules]
+app = "."      # main.ri and input.ri sit beside this file
+geo = "geo"
+```
+
+The module at `"."` takes every file beside the `.toml` file and in each
+subfolder that no other module claims. With `app = "app"`, `main.ri`
+and `input.ri` both go in `app/`.
+
+```ritchie
+// geo/geo.ri
+Color { RED, BLUE }
+
+Color.red() -> Color { return Color.RED }
+
+Box { Int side }
+
+Box.of(Int side) -> Box { return Box { side: side } }
+Box.area() -> Int { return self.side * self.side }
+```
+
+```ritchie
+// main.ri
+main() {
+    geo::Box b = geo::Box.of(3)
+    geo::Color c = geo::Color.red()
+    print(f"{b.area()} {c}")  // 9 RED
+}
+```
+
+`rcrun` with no file, run in the project directory, runs the project, and
+`rcc` with no file writes `demo`, or `demo.run` when a service is declared.
+`::` reaches another module, as in `geo::Box.of(3)`, `stock::Missing! e`,
+and `stock::@Depot.level("pen")`, and a bare `@Depot` there gets
+`type.unknown`. Only a type with a method whose name does not start with
+`_`, those methods, an error type and its fields, and a service cross
+modules. Fields, struct literals, enum members, free functions, and
+constants are rejected in another module with `module.unpublished-member`,
+so the declaring module provides type-level methods such as `Box.of` and
+`Color.red`, and another module reads a struct, such as one a service
+returns, through its methods, as `b.area()`. A method cannot share a field's
+name (`member.duplicate-declaration`), so a getter of the field `side` takes
+another name, such as `length()`. Another module cannot construct the error
+either, so it raises its own, as in
+`lib::Gate.check(n) handle lib::Refused! e => return Large! { why: e.why }`.
+
+## Topic file `skill/design.md`
+
+Read this file before choosing the modules, entities, and constructs of a program in which several services or callers change shared stored data, and before any change that concerns more than one entity.
+
+### System design
+
+#### Entity types and transactions
+
+- Declare one entity type for each kind of record that has its own rules.
+- One transaction changes instances of one entity type. An operation on
+  several types is a sequence of method calls that commit separately.
+- Store all the values that a rule compares, such as a limit and the amount
+  used, in instances of one entity type, and compare them in one method of that
+  type. Splitting them across types requires a provisional state, which gives
+  concurrent callers wrong errors.
+- Store data that always changes with its owner as a struct in the owner.
+- Limits on two entity types need two calls, and a compensating method that
+  undoes the first when the second fails.
+- Keep entities small. Calls on one instance execute one after another, and
+  calls on different instances overlap.
+- Do not enforce a limit with a query that counts rows and a later `create`,
+  because two concurrent requests can both count first.
+- Data that one entity or module holds about another can be out of date, so
+  their commits can conflict. Choose which one resolves the conflict and
+  stores the correction, such as a rejected or expired status.
+
+In this program, `$Bin.take` enforces the capacity limit, `$Crate` stores its
+bin and whether it was sent, and the consumer `@Books.enter` creates an
+`$Entry` for each `Sent` event:
+
+```ritchie
+Full! {}
+
+Crates~> {
+    Sent {
+        $Crate# #crate
+        Int number
+        Int parts
+    }
+}
+
+Share {
+    Int crate
+    Int parts
+}
+
+$Bin {
+    unique String label
+    Int size
+    Share[] shares = []
+}
+
+$Bin.take(Int crate, Int parts) -> none | Full! {
+    Int used = parts
+    for s in self.shares {
+        if s.crate == crate { return }                  // already reserved
+        used += s.parts
+    }
+    if used > self.size { return Full! }
+    self.shares = append(self.shares, Share { crate: crate, parts: parts })
+}
+
+$Bin.release(Int crate) {                               // idempotent
+    Share[] rest = []
+    for s in self.shares { if s.crate != crate { rest = append(rest, s) } }
+    self.shares = rest
+}
+
+$Crate {
+    unique Int number
+    Int parts
+    String bin = ""
+    Bool sent = false
+}
+
+$Crate.bin() -> String { return self.bin }
+
+$Crate.pack(String label) -> String {                   // returns the assigned bin
+    if self.bin == "" { self.bin = label }
+    return self.bin
+}
+
+$Crate.send() {
+    if self.bin == "" or self.sent { return }
+    self.sent = true
+    Crates~>Sent { crate: self.id, number: self.number, parts: self.parts }
+}
+
+@Yard {}
+
+@Yard.pack(Int number, Int parts, String label) -> none | Full! {
+    $Crate c = $Crate[number: number] else create $Crate { parts: parts }
+    if c.bin() != "" { return }                         // already packed
+    $Bin b = $Bin[label: label]
+    b.take(number, parts)
+    if c.pack(label) != label { b.release(number) }     // compensation
+}
+
+@Yard.send(Int number) { $Crate[number: number].send() }
+
+$Entry {
+    unique Int crate
+    Int parts
+}
+
+%entries() -> %Entry { from $Entry e }
+
+@Books {}
+
+@Books.enter(Sent e) <~ Crates { $Entry[crate: e.number] else create $Entry { parts: e.parts } }
+
+@Books.entries() -> Int {
+    for Crates~>.lag(@Books.enter) > 0 { r::Clock.sleep(5ms) }
+    return count(%entries())
+}
+
+main() {
+    $Bin[label: "a"] else create $Bin { size: 10 }
+    @Yard.pack(1, 4, "a")
+    @Yard.pack(2, 7, "a") handle Full! => print("full")
+    @Yard.send(1)
+    print(@Books.entries())                             // 1
+}
+```
+
+#### Operations on several entities
+
+- **Waiting**: a service method waits for the calls that determine its result.
+  If its caller relies on a consumer's work, or the method itself uses data
+  that a consumer writes, it first polls until the consumer has finished, as
+  `@Books.entries` does. Put the loop in that method, because a query does not
+  wait for an earlier call of a service method that only reads.
+- **Events**: an entity method publishes an event for the effects of its change
+  on other entities. The event states what happened, and the entity has no
+  field or call for each consumer.
+- **One commit**: set a field that marks work as requested in the commit that
+  stores the request, as `$Crate.send` sets `sent` and publishes the event. A
+  `create` or a publication in a later call can fail and lose the request.
+  The event carries the values that the consumer needs.
+- **Compensation**: when a later call returns an error, the service undoes the
+  committed changes, as `@Yard.pack` does with `$Bin.release`.
+- **Idempotence**: each method compares its arguments with the stored state and
+  does nothing when the change is already present. A reservation stores the key
+  of its request, as `Share` stores the crate number, so two concurrent requests
+  for one crate reserve capacity once. Release it only when the crate is not
+  assigned to this bin, because the other request may have succeeded.
+- **Outdated rows**: an instance may have changed since a query returned it. Its
+  method returns an error declared for this case alone, and the service repeats
+  the query and the call.
+- **Several results**: when an operation completes after several results, one
+  entity records them, and the method that records the last one completes the
+  operation. A query after each result can miss the completion, because its rows
+  may lack the last two results.
+- **Event order**: consumers of one stream have separate positions, so one can
+  handle an `Ended` event before another has handled the `Began` event of the
+  same key. Put steps that must execute in order in one untyped consumer with a
+  `match`.
+
+#### Recovery after a restart
+
+A program that must finish interrupted work after a restart stores which work
+is unfinished. Change the program above as follows:
+
+- `$Crate` gets the field `Bool open = false`.
+- `$Crate.send` sets `open` and calls `self.tell()` instead of publishing.
+- `@Books.entries` waits until `%open()` has no rows.
+- `main` first calls `recover()`.
+
+```ritchie
+$Crate.tell() { Crates~>Sent { crate: self.id, number: self.number, parts: self.parts } }
+$Crate.booked() { self.open = false }
+
+%open() -> %Crate {
+    from  $Crate c
+    where c.open == true
+}
+
+%bins() -> %Bin { from $Bin b }
+
+@Books.enter(Sent e) <~ Crates {
+    $Entry[crate: e.number] else create $Entry { parts: e.parts }
+    $Crate[e.crate].booked()                            // the last step
+}
+
+recover() {                                             // the first call of main
+    for c in %open() { $Crate[c.id].tell() }
+    for b in %bins() {
+        for s in b.shares {
+            if $Crate[number: s.crate].bin() != b.label { $Bin[b.id].release(s.crate) }
+        }
+    }
+}
+```
+
+- `recover()` republishes unfinished events for every consumer, because an
+  event whose consumer is executing when the process ends is not delivered
+  again.
+- It also updates stored copies: each source publishes its present state, and
+  the copy deletes records that its sources no longer have.
+- It completes work whose event was committed, and undoes the changes of a
+  request that ended between two commits, because the caller got no result. No
+  entity records the progress of a request. An operation that lasts longer than
+  one request gets an entity with a status field.
+- `open` tracks the event and not one consumer. An entity that can change again
+  before the consumer has finished counts its changes, and the consumer passes
+  back the count that it handled.
+- A long-running program republishes unfinished work from a recurring event.
+
+#### Copied data
+
+Store the identifier `$T#` of another entity and read its data when needed.
+Copy a value that must stay as it was, such as the price at the time of an
+order.
+
+A copy that must follow its source can miss a change between the read and the
+`create`, so the service reads the source again after the `create` and passes
+the value to the copy. Updates can arrive in either order, so the source counts
+its changes in a version field, and the copy accepts only a higher version.
+
+#### Reading
+
+- Methods that read do not change stored data.
+- Search, filter, sort, group, and limit in the query, so that the program
+  receives only the rows that it shows.
+- A query returns the current state. To report an earlier state, store records
+  with their times, such as one entity for each change.
+- Maintain a stored copy for reading only when a query cannot give the result,
+  for example across modules that must not depend on each other.
+
+#### Choosing constructs
+
+| Need | Construct |
+|---|---|
+| One operation changes several instances of one entity type atomically | an entity method, which runs in one transaction. Use it only when separate commits do not suffice |
+| Other code, also in other modules, reacts to a change | an event on a declared stream, published by the entity method that makes the change |
+| Code runs after every change of an entity type, creation included | a consumer of its change stream, in the same module |
+| The caller does not wait for the work, and the work may be lost when the process ends | a message |
+| Code runs after a delay | a delayed event, whose consumer calls a method that checks the stored state. The method that changes the state publishes the event |
+| Several independent reads in one request | service calls without a use of a result between them (`services.md`) |
+
+#### Modules
+
+- A module contains the entities whose rules change together. Other modules
+  call only its service.
+- It publishes events on its own stream and does not depend on their consumers.
+- Module dependencies have no cycle. When two modules need each other's events,
+  one calls the service of the other, or a third consumes both streams.
+
+## Topic file `skill/services.md`
+
+Read this file when a program serves its methods over HTTP, calls services concurrently, or handles remote failures.
+
+### Services in depth
+
+This file extends the core sections "Services", "Remote failures", and
+"Futures".
+
+#### A served program
+
+```ritchie
+UnknownItem! { String item }
+
+Line {
+    String item
+    Int qty
+}
+
+Line.text() -> String { return f"{self.qty} x {self.item}" }
+
+@Pantry {}
+
+@Pantry.total(String[] items, Int[] qtys) -> Int | UnknownItem! {
+    Int sum = 0
+    for i in range(count(items)) {
+        if items[i] != "pear" { return UnknownItem! { item: items[i] } }
+        sum += 5 * qtys[i]
+    }
+    return sum
+}
+
+@Pantry.lines(Line[] lines, Int limit = 10) -> String[] {
+    String[] out = []
+    for l in lines { out = append(out, l.text()) }
+    return out
+}
+
+@Pantry.price(Decimal unit, Int[] qtys, Date day) -> Decimal {
+    return unit * Decimal.fromInt(qtys[0] + qtys[1] + qtys[2])
+}
+
+main() {
+    print(@Pantry.total(["pear"], [2]))         // 10
+}
+```
+
+`rcrun --serve pantry.ri` prints `10`, then serves each service method at
+`POST http://127.0.0.1:7824/{module}/{Service}/{method}`, here
+`/pantry/Pantry/total`. `--serve=8080` selects another port. The module of a
+one-file program is its file name without `.ri`. Requests run concurrently.
+
+A request has `Content-Type: application/json` and a JSON object with one
+property per parameter. A parameter with a default may be left out.
+
+| Type | JSON form |
+|---|---|
+| struct | an object of its fields |
+| enum | its member name, as in `"GREEN"` |
+| dictionary | an array of `{"key": ..., "value": ...}` objects |
+| `Decimal` | a number or a string in a request, a string that keeps its scale in a response |
+| `Date`, `Time` | a string, as in `"2026-03-02"` and `"23:30:00"` |
+| `Duration` | seconds followed by `s`, as in `"90.5s"`. `"200ms"` gets 400 |
+
+These are requests to `/pantry/Pantry/{method}`:
+
+| Method | Body | Status | Response |
+|---|---|---|---|
+| `total` | `{"items": ["pear", "pear"], "qtys": [2, 1]}` | 200 | `15` |
+| `total` | `{"items": ["kiwi"], "qtys": [1]}` | 422 | `UnknownItem!` problem, `"ritchieFields":{"item":"kiwi"}` |
+| `total` | `{"items": ["pear"]}` | 400 | `Malformed!: missing property "qtys"` |
+| `lines` | `{"lines": [{"item": "fig", "qty": 2}]}` | 200 | `["2 x fig"]` |
+| `price` | `{"unit": "1.50", "qtys": [1, 2, 3], "day": "2026-03-02"}` | 200 | `"9.00"` |
+
+- A declared error, `OutOfRange!`, or `DivisionByZero!` that leaves the method
+  returns 422 with `Content-Type: application/problem+json`. The body has
+  `type`, `title`, `status`, `detail`, and `ritchieFields`, which holds the
+  error's fields.
+- The `detail` of a `Malformed!` body identifies the property or value that
+  failed.
+- A method without a result returns 204, and a path that matches no method
+  returns 404. `http.md` lists the other statuses.
+
+#### Remote failures
+
+To test a handler, a service can return a built-in error, such as
+`Unavailable!`, only under `rcc --debug` or `rcrun --debug`. The handler code is
+the same without `--debug`.
 
 ```ritchie
 @Weather {}
@@ -534,116 +1061,1041 @@ failing service, so it runs only as `rcrun --debug`.
 main() {
     Int a = @Weather.reading("north", 0ms) handle Unavailable! => -1
     Int c = @Weather.reading("west", 2500ms) handle Cancelled! => -2
-    print(f"{a} {c}")
+    print(f"{a} {c}")                           // -1 -2
 }
 ```
 
-Every program runs under a time budget, 2000 ms by default, which limits
-its service calls; other code, such as an `r::Clock.sleep` in `main`,
-continues past it. `RITCHIE_ENTRY_BUDGET_MS` sets it for a run, and the
-program text cannot set or read it. A service call starts only within the
-first 70 percent of the budget, and a later one fails at once with
-`Cancelled!`. A started call without a response when the budget ends fails
-with `Cancelled!`, not `Unverified!`. Enforce time limits through this
-budget and its errors, not by timing calls.
+The second call exceeds the default limit of 2000 ms, so the runtime fails it
+with `Cancelled!`. `RITCHIE_ENTRY_BUDGET_MS=300` shortens the limit, also for
+served requests, which makes a timeout test fast.
 
-### Futures
+#### Futures and cancellation
 
-A service call does not hold up the statements after it. It is sent when
-the program reaches it, or earlier in the loops below, and the program
-waits for its result at the first use of the value.
+- A use of a result waits for its call and for every call sent before it. Of
+  two failed calls, the program sees the one sent first.
+- A call waits for the earlier ones, and does not overlap them, when it takes
+  the result of one, or when a use of a result, such as an `if`, or an entity
+  call stands between them.
+- To overlap a read of an entity with other calls, put it in a service method
+  that only reads.
+- A loop sends the reading calls of all its iterations before a `break`, so
+  they may all run although the loop uses only some results.
 
-- Storing a result in a variable or an array element, or appending it to an
-  array, does not wait when the target has the result's type, but a `T?`
-  target for a `T` result waits. `count(xs)` of an array of results does
-  not wait either. Every other use waits, such as a dictionary entry, a
-  field, arithmetic, `if`, an argument of another call, and `print`.
-- A use waits for its call and every call sent before it, so of two failed
-  calls the program sees the earlier one.
-- `print`, `r::Clock.sleep`, and a call of a function value wait for every
-  call sent so far. Inside a service method they do not order the calls of
-  its caller.
-- A `for ... in` loop whose body holds none of those three sends the calls
-  of all its iterations together, and each iteration uses its results in
-  turn. This applies to a call whose arguments are the loop variable,
-  literals, and variables that the loop does not assign. A call that takes
-  a result as an argument is sent when its iteration reaches it, so such
-  calls run in sequence across iterations.
-- Several dependent calls for one item therefore go in a local routine. A
-  routine that calls services and holds no `print`, sleep, call of a
-  function value, closure, assignment to a parameter, `for` loop without
-  `in`, or call of itself, also through other routines, starts like a
-  service call, so calling it for every item runs the items together.
-- A loop that prints each result runs its calls in sequence. To parallelise
-  them, collect the results in an array in one loop and print them in a
-  second.
-- A call's failure is raised at the call's statement, and only a handler
-  there catches it; an arm on a later use that nothing else selects is
-  rejected with `handle.dead-arm`.
-- A handler whose arms are each a literal, a constant, or a variable, such
-  as `handle Low! => 0`, or only return one, as in
-  `handle Low! => { return 0 }`, does not wait, so a stored marker can
-  stand for a failure. Any other arm that can catch a failure of the call,
-  such as an f-string, makes the call wait.
-- Leaving a routine waits for every call written before the exit and
-  cancels every later one, and `continue` and `break` cancel the calls that
-  the loop sent ahead for the statements they skip. A cancelled call may
-  have started, so a service method can run for an item that the loop then
-  skips.
-- A call starts only after an earlier call has succeeded when it takes that
-  call's result as an argument or stands inside an `if` on that result.
+#### Standard error
+
+`RITCHIE_LOG_LEVEL=2` writes, besides `log` output, each error that leaves a
+service method, handled or not, with its `at` and `raised by` lines, which show
+the method behind a failing HTTP test. Level 0 writes nothing, and level 1 is
+the default.
+
+## Topic file `skill/http.md`
+
+Read this file when a program with entities serves its operations over HTTP or maps failures to statuses.
+
+### HTTP gateway
+
+`services.md` describes requests and JSON forms, and `entities.md` describes
+stored instances.
 
 ```ritchie
-Low!
+Short! { Int level }
 
-@Gauge {}
-@Gauge.level(Int id) -> Int | Low! {
-    r::Clock.sleep(50ms)
-    if id == 9 { return Low! }
-    return id
+$Jar {
+    unique String label
+    Int level = 0
 }
-@Gauge.trend(Int lv) -> Int { r::Clock.sleep(50ms); return lv * 2 }
 
-reading(Int id) -> Int | Low! {
-    Int lv = @Gauge.level(id)
-    Int tr = @Gauge.trend(lv)
-    return lv + tr
+$Jar.__invariants() -> Bool { return self.level <= 100 }
+
+$Jar.fill(Int amount) -> Int {
+    self.level += amount
+    return self.level
+}
+
+$Jar.spill(Int amount) -> Int | Short! {
+    if amount > self.level { return Short! { level: self.level } }
+    self.level -= amount
+    return self.level
+}
+
+$Jar.lock() { self.freeze() }
+
+@Shelf {}
+
+@Shelf.fill(String label, Int amount) -> Int {
+    $Jar j = $Jar[label: label] else create $Jar {}
+    return j.fill(amount)
+}
+
+@Shelf.spill(String label, Int amount) -> Int | Short! {
+    return $Jar[label: label].spill(amount)
+}
+
+@Shelf.make(String label) { create $Jar { label: label } }
+
+@Shelf.lock(String label) { $Jar[label: label].lock() }
+
+@Shelf.slowFill(String label, Int ms) -> Int {
+    r::Clock.sleep(ms * 1ms)
+    $Jar j = $Jar[label: label] else create $Jar {}
+    return j.fill(1)
 }
 
 main() {
-    Int total = 0
-    for id in [1, 2, 3] {
-        total += reading(id)
-    }
-    print(total)
-    Int bad = reading(9) handle Low! => -1
-    print(bad)
+    print(@Shelf.fill("a", 5))                  // 5
 }
 ```
 
-### Projects and modules
+`rcrun --serve --data=shelf.db shelf.ri` serves the methods at
+`http://127.0.0.1:7824/shelf/Shelf/{method}` and keeps the instances in
+`shelf.db`. These requests run in order on a new database file, after `main`
+has set `level` of the `$Jar` with label `a` to 5:
 
-A project is a directory with `NAME.ritchie.toml`, whose `[modules]` table
-maps each module to its directory, as in `stock = "stock"`. Every `.ri` file
-under that directory belongs to the module, and at most one module declares
-`main`. `rcc` with no file, run in the project directory, writes `NAME`, or
-`NAME.run` when a service is declared.
+| Request | Status | Response |
+|---|---|---|
+| `fill` `{"label":"a","amount":45}` | 200 | `50` |
+| `fill` `{"label":"a","amount":500}` | 500 | `Rejected!`, because the invariant fails |
+| `spill` `{"label":"a","amount":500}` | 422 | `Short!` with `"ritchieFields":{"level":50}` |
+| `spill` `{"label":"zz","amount":1}` | 404 | `NotFound!` |
+| `make` `{"label":"b"}` | 204 | no body |
+| `make` `{"label":"b"}` again | 409 | `Duplicate!` |
+| `lock` `{"label":"b"}`, then `fill` `{"label":"b","amount":1}` | 204, 409 | `Frozen!` |
+| `slowFill` `{"label":"c","ms":2500}` | 504 | `Unmodified!`, because the time ran out before the write |
 
-`::` reaches another module, as in `stock::Item.find("pen")`,
-`stock::Missing! e`, and `stock::@Depot.level("pen")`. Only a type with a
-method whose name does not start with `_`, those methods, an error type and
-its fields, and a service cross modules. Fields, struct literals, free
-functions, and constants are rejected in another module with
-`module.unpublished-member`. A served method's path names its module, as in
-`/stock/Depot/level`.
+#### Statuses
 
-## Known defects
+| Status | Cause |
+|---|---|
+| 200, 204 | a result, no result |
+| 400 | `Malformed!`, a body that does not match the parameters |
+| 404 | `NotFound!`, a path that names no served method |
+| 405 | a method other than `POST` |
+| 409 | `Duplicate!`, `Conflict!`, `Frozen!` |
+| 422 | a declared error, `OutOfRange!`, `DivisionByZero!` |
+| 500 | `Rejected!`, `Unverified!` |
+| 503 | `Unavailable!` |
+| 504 | `Cancelled!`, `Unmodified!` |
 
-The current compiler departs from the language in these forms, so write the
-alternative.
+- A consumer is not a route, so a request to it gets 404.
+- `RITCHIE_ENTRY_BUDGET_MS` limits the time of a request, 2000 ms by default. A
+  request that runs out of time returns 504 if it changed nothing, and a client
+  can repeat it. It returns 500 with `Unverified!` if a write may be stored, and
+  a client repeats only an idempotent request.
 
-- An enum that gives values to some members only crashes `rcc`, so give
-  values to every member or to none.
-- A struct field cannot hold a function, but `rcc` accepts one and can fail
-  to build the program, so pass a function as a parameter or keep it in a
-  variable, an array, or a dictionary.
+#### Choosing the routes
+
+```ritchie
+@Shelf {}
+
+@Shelf.wait(Int ms) -> Int {
+    r::Clock.sleep(ms * 1ms)
+    return ms
+}
+
+@Shelf.peek() -> Int { return 0 }
+
+main() {
+    r::@Gateway.external(method: @Shelf.wait, budget: 3000ms)
+}
+```
+
+Without a registration, a program serves every service method. With one, it
+serves only the registered methods, so `peek` gets 404, and `wait` with
+`{"ms": 2500}` returns 200 because its limit is 3000 ms. The `budget` argument
+is optional.
+
+## Topic file `skill/entities.md`
+
+Read this file when a program stores records that outlive one call, with `$Type` entities, unique keys, and transactions.
+
+### Entities
+
+#### Instances
+
+```ritchie
+Low! {
+    Int stock
+    Int wanted
+}
+
+Level {
+    Int stock
+    Bool low
+}
+
+isLow(Int n) -> Bool { return n < 5 }
+
+$Item {
+    unique String sku
+    Int stock = 0
+}
+
+$Item.__invariants() -> Bool { return self.stock >= 0 }
+
+$Item.receive(Int n) -> Int {
+    self.stock += n
+    return self.stock
+}
+
+$Item.take(Int n) -> Int | Low! {
+    if n > self.stock { return Low! { stock: self.stock, wanted: n } }
+    self.stock -= n
+    return self.stock
+}
+
+$Item.stock() -> Int { return self.stock }
+$Item.level() -> Level { return Level { stock: self.stock, low: isLow(self.stock) } }
+$Item.lock() { self.freeze() }
+
+main() {
+    $Item pen = $Item[sku: "pen"] else create $Item {} then {
+        print("created")
+    }
+    print(pen.receive(10))                      // 10
+    pen.take(50) handle {
+        Low! e => print(f"{e.stock} in stock, {e.wanted} wanted")
+    }
+    $Item# id = pen.id
+    print($Item[id].take(3))                    // 7
+    print($Item[sku: "pen"] == pen)             // true
+    print(pen.level())                          // Level { stock: 7, low: false }
+    print(has($Item, sku: "ink"))               // false
+    $Item? ink = $Item.get(sku: "ink")          // none
+    print(ink == none ? 0 : ink.stock())        // 0
+    $Item[sku: "cap"] else create $Item {}      // a statement: nothing reads it
+    create $Item { sku: "pen" } handle Duplicate! => print("taken")
+    pen.lock()
+    pen.receive(1) handle Frozen! => print("frozen")
+}
+```
+
+**Declaration and references**
+
+- `$Item { ... }` declares a stored type. In a body, `$Item` is a reference to
+  an instance, and references to one instance are equal.
+- `pen.id` returns the identifier, of type `$Item#`, for the lookup `$Item[id]`.
+- A query lists the instances of a type, as in
+  `%all() -> %Item { from $Item i }` (`queries.md`).
+
+**Lookup and creation**
+
+- `create $Item { ... }` returns a reference, or raises `Duplicate!` when the
+  unique key exists.
+- `$Item[sku: "pen"] else create $Item {}` gets or creates an instance. The
+  lookup sets the unique field, so the braces leave it out. A `then` block runs
+  only on creation, and a get-or-create with `then` cannot be assigned to an
+  existing variable.
+- Of several concurrent get-or-create calls, one creates the instance and the
+  others find it.
+- Lookups follow the dictionary forms: `$Item[key]` raises `NotFound!` when no
+  instance matches, `$Item.get(key)` returns `$Item?`, and `has($Item, key)`
+  returns a `Bool`. The key is `sku: value` or an identifier. When only existence
+  matters, use `has`, because the other two also fetch the state of the instance.
+
+**Fields and methods**
+
+- Only the entity's own methods use its fields, as `self.field`. Elsewhere
+  `pen.stock` gets `module.unpublished-member`, so write a method for each field
+  that other code reads. It may share the field's name.
+- `self.freeze()` makes later changes raise `Frozen!`.
+- `self.archive()` deletes the instance, so a later lookup or call raises
+  `NotFound!`.
+
+#### Transactions
+
+A method call is one transaction. Its field changes and the events it
+publishes commit together, and a method that returns an error stores nothing.
+`__invariants()` runs before each commit. When two calls change one instance
+at the same time, the runtime executes one of them again on the committed
+state, so no update is lost.
+
+```ritchie
+Short! { Int level }
+
+$Jar {
+    unique String label
+    Int level = 0
+}
+
+$Jar.pour($Jar to, Int amount) -> none | Short! {
+    if amount > self.level { return Short! { level: self.level } }
+    self.level -= amount
+    to.level += amount
+}
+
+$Jar.share($Jar[] others, Int each) {
+    for o in others { o.level += each }
+    self.level -= each * count(others)
+}
+
+$Jar.level() -> Int { return self.level }
+
+main() {
+    $Jar a = $Jar[label: "a"] else create $Jar { level: 100 }
+    $Jar b = $Jar[label: "b"] else create $Jar {}
+    $Jar c = $Jar[label: "c"] else create $Jar {}
+    a.pour(b, 30)
+    a.pour(b, 500) handle { Short! e => print(f"a holds {e.level}") }
+    a.share([b, c], 10)
+    print(f"{a.level()} {b.level()} {c.level()}")    // 50 40 10
+}
+```
+
+- One transaction changes instances of one entity type only: `self`, the `$T` and
+  `$T[]` parameters, and those that the method looks up, creates, or reaches
+  through a field of type `$T` or `$T?`. Use several instances only when they
+  must change atomically.
+- Pass an instance of another type as its identifier `$U#`, which the method can
+  store and compare but not look up. Changing two types takes two method calls
+  that commit separately (`design.md`).
+- Because an entity method executes again after a conflict, it cannot run
+  queries, call services, or read the clock or a random value. A service method
+  passes such values as arguments.
+
+#### Field values
+
+```ritchie
+Status { OPEN, PAID }
+Channel { WEB: "web", POST: "post" }
+
+Status.settled() -> Bool { return self != Status.OPEN }
+
+Email := String
+
+Unknown! { String holder }
+
+Email.host() -> String { return self }
+
+$Account {
+    unique Email holder
+    Status status
+    Channel channel
+    UUId batch
+}
+
+$Account.pay() -> Status {
+    self.status = Status.PAID
+    return self.status
+}
+
+@Ledger {}
+
+@Ledger.pay(String holder) -> Status | Unknown! {
+    $Account a = $Account[holder: holder] handle NotFound! => return Unknown! { holder: holder }
+    return a.pay()
+}
+
+main() {
+    UUId batch = UUId.fromString("0193a1f0-0000-7000-8000-000000000001")
+    create $Account { holder: "bo@example.com", status: Status.OPEN, channel: Channel.WEB, batch: batch }
+    Status now = @Ledger.pay("bo@example.com")
+    print(f"{now} {now.settled()} {Channel.WEB}")    // PAID true web
+    @Ledger.pay("cy@example.com") handle Unknown! e => print(e.holder)
+}
+```
+
+- Field types are the basic types, enums, distinct types, `Decimal`, the
+  temporal types, structs, arrays, and identifiers `$T#`.
+- A member of an enum with values prints its value.
+- `Email := String` declares a distinct type. Inside its module, a `String`
+  and an `Email` are interchangeable. Its methods read the value as `self`.
+- `UUId` values come from `UUId.fromString(text)` and
+  `r::Random.new().uuid()`.
+- An entity refers to an instance of another type with an identifier field,
+  such as `$Owner# ownerId`, and not a field of type `$Owner`. Set it with
+  `create $Crate { ownerId: o.id }`, and join with `where c.ownerId == o.id`.
+
+#### Other modules
+
+```ritchie
+// stock/stock.ri
+$Item {
+    unique String sku
+    Int stock = 0
+}
+
+$Item.add(Int n) -> Int {
+    self.stock += n
+    return self.stock
+}
+
+@Depot {}
+
+@Depot.open(String sku) -> $Item# {
+    $Item i = $Item[sku: sku] else create $Item {}
+    return i.id
+}
+
+@Depot.add($Item# id, Int n) -> Int { return $Item[id].add(n) }
+```
+
+```ritchie
+// app/main.ri
+$Hold {
+    unique Int number
+    stock::$Item# item
+}
+
+$Hold.item() -> stock::$Item# { return self.item }
+
+main() {
+    stock::$Item# id = stock::@Depot.open("pen")
+    $Hold h = $Hold[number: 1] else create $Hold { item: id }
+    print(stock::@Depot.add(h.item(), 3))      // 3
+}
+```
+
+Another module can store, pass, and compare `stock::$Item#`. To read or change
+the instance, it passes the identifier to a service of the owning module. In
+another module, a field of type `stock::$Item`, a lookup `stock::$Item[id]`,
+and a creation get `module.unpublished-member`.
+
+#### Runs and stored data
+
+- `rcrun program.ri` keeps the entities in `program.db` in the working folder.
+  `--data=PATH` selects another file, and `--data=` keeps them in memory for
+  one run.
+- With a kept file, a bare `create` in `main` raises `Duplicate!` on the second
+  run, and a `then` block runs only on the first. Set up data with
+  get-or-create, and test with `--data=` to start empty.
+- The store has no migration. A build whose entity declarations differ from
+  those that wrote the file stops with exit status 2 and the message
+  `the database was written by a build with different declarations`.
+
+## Topic file `skill/queries.md`
+
+Read this file when a program reports over stored entities with `%` views and queries, serves a list that readers search, filter, sort, and page through, or lets another module read its data.
+
+### Views and queries
+
+`entities.md` describes the stored instances that queries read.
+
+```ritchie
+Size { SMALL, LARGE }
+
+Size.text() -> String { return f"{self}" }
+
+$Owner {
+    unique String name
+    String town
+}
+
+$Crate {
+    unique Int number
+    $Owner# ownerId
+    Decimal weight
+    Size size
+    Bool sealed
+}
+
+$Crate.seal() { self.sealed = true }
+
+%CrateLine {
+    from   $Crate c
+    select { number: c.number, weight: c.weight, sealed: c.sealed }
+}
+
+%heavy(Decimal floor) -> %CrateLine {
+    from  %CrateLine l
+    where l.weight >= floor and l.sealed == true
+    sort  l.weight desc
+}
+
+%open() -> %Crate {
+    from  $Crate c
+    where c.sealed == false
+    sort  c.size, c.number desc
+}
+
+%Load {
+    String name
+    Int crates
+    Decimal weight
+}
+
+%loads() -> %Load {
+    from   $Owner o, $Crate? c
+    where  c.ownerId == o.id and c.sealed == true
+    group  by o
+    select { name: o.name, crates: count(c), weight: sum(c.weight) }
+    sort   name
+}
+
+%heaviest(Decimal floor) -> %Load {
+    from   $Owner o, $Crate c
+    where  c.ownerId == o.id
+    group  by o
+    select { name: o.name, crates: count(c), weight: sum(c.weight) }
+    having weight > floor
+    sort   weight desc, name
+}
+
+%Name { String name }
+
+%idle() -> %Name {
+    from   $Owner o
+    where  not exists($Crate c where c.ownerId == o.id)
+    select { name: o.name }
+}
+
+%towns() -> %Name {
+    from   $Owner o
+    select distinct { name: o.town }
+}
+
+@Yard {}
+
+@Yard.sealAll() -> Int {
+    Int n = 0
+    for r in %open() {
+        $Crate[r.id].seal()
+        n += 1
+    } handle { Unavailable! => return -1 }
+    return n
+}
+
+main() {
+    $Owner ana = create $Owner { name: "Ana", town: "Pune" }
+    $Owner ben = create $Owner { name: "Ben", town: "Pune" }
+    create $Owner { name: "Cy", town: "Izmir" }
+    create $Crate { number: 1, ownerId: ana.id, weight: 150.00, size: Size.LARGE, sealed: true }
+    create $Crate { number: 2, ownerId: ana.id, weight: 20.00, size: Size.SMALL, sealed: false }
+    create $Crate { number: 3, ownerId: ben.id, weight: 80.00, size: Size.LARGE, sealed: true }
+    create $Crate { number: 4, ownerId: ben.id, weight: 5.00, size: Size.LARGE, sealed: false }
+    for l in %heavy(50.00) { print(f"{l.number}: {l.weight}") }      // 1: 150.00, 3: 80.00
+    for c in %open() { print(c.number) }                            // 4, 2
+    for r in %loads() { print(f"{r.name} {r.crates} {r.weight}") }   // Ana 1 150.00, Ben 1 80.00, Cy 0 0
+    for r in %heaviest(100.00) { print(r.name) }                    // Ana
+    for n in %idle() { print(n.name) }                              // Cy
+    print(count(%towns()))                                          // 2
+    print(@Yard.sealAll())                                          // 2
+    print(count(%heavy(0.00)))                                      // 4
+}
+```
+
+#### Declarations
+
+- `%heavy(Decimal floor) -> %CrateLine` declares a query, which returns the rows
+  of a view. Its first letter is lowercase, and `%Heavy(...)` gets
+  `syntax.unexpected-token`.
+- `%Crate` is the implicit view of `$Crate`. A query that returns it from
+  `$Crate c` needs no `select`. Its rows have every field and `id`, read as
+  `r.number` and `r.id`, and `$Crate[r.id]` looks the instance up, as in
+  `sealAll`.
+- `%Load { ... }` declares columns only. A query that returns it builds its rows
+  with `select`.
+- `%CrateLine`, which has `from` and `select`, is a sourced view.
+  `%CrateLine.unsealed() { from %CrateLine x where ... }` declares a query
+  method on it.
+
+#### Clauses
+
+The clauses are `from`, `where`, `group by`, `select`, `having`, `sort`, and
+`limit`, in this order.
+
+- **where**: accepts `contains`, `startsWith`, `endsWith`, `toLower`, and
+  `toUpper`. It continues on the next line only inside parentheses.
+- **select**: an entry is a field path, an aggregate, or `bucket(...)`. A call
+  such as `toUpper(o.town)` is a syntax error.
+- **sort**: takes several keys, refers to select columns in a query with
+  `select`, and orders an enum by the text of its members.
+- **Joins**: an identity field links two sources, as in
+  `where c.ownerId == o.id`. A source marked `$Crate? c` keeps rows of the other
+  sources that have no match, with `count(c)` zero and `sum` printing `0`.
+- **Aggregates**: `count`, `sum`, `avg`, `min`, `max`, and
+  `count(distinct c.ownerId)`. A query with aggregates and no `group by`
+  returns no row when its source is empty.
+- **group by**: returns only groups that have rows. To report keys without rows
+  too, store the groups in a dictionary, as `got[t.name] = t.parts` in a loop
+  over `%totals()` below, and print `got.get(k) ?? 0` for each key.
+  `group by bucket(h.at, 1h)` groups `DateTime` values by hour.
+- **Reserved words**: a query parameter `from` and a sort key `group` are read
+  as clauses, with the message `Add a query path`.
+
+#### Reading the rows
+
+- A query reads each source at one snapshot taken when the call starts. A row
+  that the loop body creates or changes is not a row of the loop.
+- A row may be out of date when the body uses it, so the entity method that the
+  body calls checks the condition again.
+- A query loop needs no handler. A handler on the loop covers its body. To
+  handle a failure of the query itself, put the loop in a block with a handler:
+  `{ for r in %q() { ... } } handle { Unavailable! => return -1 }`.
+- Outside a loop, a query call such as `count(%heavy(0.00))` returns every row
+  as an array.
+- An entity method cannot run a query.
+- `RITCHIE_QUERY_DEADLINE` limits the time in which a query loop fetches all its
+  rows, as in `500ms` or `5s`. The default is `1s`. After that time, the next
+  fetch fails with `Cancelled!`.
+- `RITCHIE_QUERY_BATCH` is the number of bytes of rows that a query loop fetches
+  at a time. The default is 65536.
+
+#### A list to search and page through
+
+```ritchie
+Size { SMALL, LARGE }
+
+Size.text() -> String { return f"{self}" }
+
+Size[] SIZES = [Size.SMALL, Size.LARGE]
+
+$Box {
+    unique Int number
+    String label
+    Int parts
+    Size size
+}
+
+%BoxLine {
+    from   $Box b
+    select { number: b.number, label: b.label, parts: b.parts, size: b.size }
+}
+
+%find(String text, Int least, Size[] sizes, Int parts, Int number, Int rows) -> %BoxLine {
+    from  %BoxLine l
+    where (contains(toLower(l.label), toLower(text)) and l.parts >= least
+        and l.size in sizes
+        and (l.parts < parts or (l.parts == parts and l.number > number)))
+    sort  l.parts desc, l.number
+    limit rows
+}
+
+@Boxes {}
+
+@Boxes.list(String text = "", Int least = 0, Size[] sizes = [],
+        Int parts = 1000000, Int number = 0) -> %BoxLine[] {
+    Size[] wanted = sizes
+    if count(sizes) == 0 { wanted = SIZES }
+    return %find(text, least, wanted, parts, number, 2)
+}
+
+main() {
+    create $Box { number: 1, label: "Blue lamp", parts: 4, size: Size.SMALL }
+    create $Box { number: 2, label: "Red Lamp", parts: 9, size: Size.LARGE }
+    create $Box { number: 3, label: "Lamp oil", parts: 9, size: Size.LARGE }
+    create $Box { number: 4, label: "Rope", parts: 7, size: Size.SMALL }
+    %BoxLine[] page = @Boxes.list(text: "lamp")
+    for l in page { print(l.label) }                    // Red Lamp, Lamp oil
+    %BoxLine last = page[count(page) - 1]
+    for l in @Boxes.list(text: "lamp", parts: last.parts, number: last.number) {
+        print(l.label)                                  // Blue lamp
+    }
+    for l in @Boxes.list(sizes: [Size.SMALL]) { print(l.label) }  // Rope, Blue lamp
+}
+```
+
+**Optional filters.** Each comparison in `where` has a field among its operands.
+Disable a filter with an argument that every row satisfies: an empty string for
+`contains`, 0 for a minimum, or an array of every enum member. `in` with an
+empty array matches no row, so `list` replaces it. A filter without such an
+argument, such as `l.ownerId == owner`, needs a second query, and the service
+chooses between the two.
+
+**Paging.** End the sort with a unique key, so that the order is the same in
+every call. A page starts after the sort keys of the last row of the previous
+page. For `sort l.number` the condition is `l.number > number`. For two keys it
+is the one above, with `<` for a `desc` key. The first page passes values that
+sort before every row, such as 1000000 for `parts`.
+
+#### Views across modules
+
+```ritchie
+// store/store.ri
+$Owner {
+    unique String name
+}
+
+$Crate {
+    unique Int number
+    $Owner# ownerId
+    Int parts
+}
+
+%OwnerLine {
+    from   $Owner o
+    select { ownerId: o.id, name: o.name }
+}
+
+%CrateLine {
+    from   $Crate c
+    select { number: c.number, ownerId: c.ownerId, parts: c.parts }
+}
+
+%CrateLine.small() {
+    from  %CrateLine x
+    where x.parts < 3
+}
+
+@Yard {}
+
+@Yard.add(Int number, String name, Int parts) {
+    $Owner o = $Owner[name: name] else create $Owner {}
+    create $Crate { number: number, ownerId: o.id, parts: parts }
+}
+```
+
+```ritchie
+// app/main.ri
+%Total {
+    String name
+    Int parts
+}
+
+%totals() -> %Total {
+    from   store::%CrateLine x, store::%OwnerLine o
+    where  x.ownerId == o.ownerId
+    group  by o.name
+    select { name: o.name, parts: sum(x.parts) }
+    sort   name
+}
+
+main() {
+    store::@Yard.add(1, "ana", 2)
+    store::@Yard.add(2, "ana", 5)
+    store::@Yard.add(3, "ben", 1)
+    for x in store::%CrateLine.small() { print(x.number) }     // 1, 3
+    for t in %totals() { print(f"{t.name} {t.parts}") }        // ana 7, ben 1
+}
+```
+
+- Another module can use a view in its own queries and call its query methods, as
+  `store::%CrateLine.small()`. It cannot read the entity, its implicit
+  view, or a free query such as `store::%all()`
+  (`module.unpublished-member`).
+- A view has only `from` and `select`, and a view without `select` gets
+  `Add a select clause`. Its columns are fields of its own entity. Include an
+  identity field such as `ownerId`, so that a query can join two views.
+
+## Topic file `skill/messaging.md`
+
+Read this file when a program hands work to a service or entity method without waiting for its result, with `->` messages.
+
+### Messaging
+
+```ritchie
+$Count {
+    unique String name
+    Int total = 0
+}
+
+$Count.add(Int n) { self.total += n }
+$Count.total() -> Int { return self.total }
+
+@Notes {}
+
+@Notes.write(String note) {
+    r::Clock.sleep(100ms)
+    print(f"note: {note}")
+}
+
+main() {
+    $Count c = $Count[name: "hits"] else create $Count {}
+    @Notes->write("started")
+    c->add(2)
+    print("sent")                               // before the note line
+    for $Count[c.id].total() < 2 { r::Clock.sleep(5ms) }
+    print("counted 2")
+}
+```
+
+`@Notes->write("started")` sends a message to a service method, and `c->add(2)`
+to an entity method. Any such method also accepts calls with `.`. The sender
+continues once the destination's channel accepts the message. A run ends after
+every accepted message has executed.
+
+#### What the sender receives
+
+- The sender receives neither the result nor the errors of the destination.
+  `Int k = @Hub->twice(2)` gets `expression.arity` with the message
+  `The call yields no value`.
+- A declared error or a built-in error, such as `Unavailable!`, ends the
+  message and is written to standard error, as in
+  `the message to Hub.check ended with Bad!`. The next message runs.
+- When the sender needs the outcome, the destination publishes an event
+  (`streams.md`) or sends a message back.
+
+#### Channels
+
+```ritchie
+@Slow {}
+
+@Slow.work(Int n) { r::Clock.sleep(200ms) }
+
+main() {
+    Int refused = 0
+    for n in range(10) {
+        @Slow->work(n) handle Rejected! => { refused += 1 }
+    }
+    print(refused)                              // 0
+}
+```
+
+- Each destination has a channel that holds 64 messages and executes 4 at a
+  time. Messages to one destination execute in no stated order.
+- A send to a full channel raises `Rejected!` at the send.
+- `RITCHIE_MESSAGE_CAPACITY` sets the capacity, and `RITCHIE_MESSAGE_WORKERS`
+  the number that execute at a time. With a capacity of 2, the program above
+  prints a number above 0.
+
+#### Limits
+
+- Messages are kept in memory. A message on a channel is lost when the process
+  is killed.
+- A message cannot be delayed: `@Notes->write("x") after 1s` is a syntax error.
+- Use an event with a consumer (`streams.md`) for work that must not be lost,
+  runs in key order, or runs later.
+
+## Topic file `skill/streams.md`
+
+Read this file when code reacts to changes that other code commits, through streams and consumers, change streams, or delayed and recurring events.
+
+### Streams and consumers
+
+#### Publishing and consuming
+
+```ritchie
+// flow/flow.ri
+Moves~> {
+    Added {
+        $Bin# #bin
+        $Bin# source
+        Decimal amount
+    }
+    Voided { $Bin# bin }
+}
+
+$Bin {
+    unique Int number
+    Decimal amount
+}
+
+$Bin.add($Bin# source) { Moves~>Added { bin: self.id, source: source, amount: self.amount } }
+
+$Bin.void() { Moves~>Voided { bin: self.id } }
+
+@Bins {}
+
+@Bins.add(Int number, Decimal amount) {
+    $Bin b = $Bin[number: number] else create $Bin { amount: amount }
+    b.add(b.id)
+}
+
+@Bins.void(Int number) { $Bin[number: number].void() }
+```
+
+```ritchie
+// app/main.ri
+$Tally {
+    unique String name
+    Decimal added = 0.00
+    Int voided = 0
+}
+
+$Tally.add(Decimal a) { self.added += a }
+$Tally.void() { self.voided += 1 }
+$Tally.line() -> String { return f"added {self.added}, voided {self.voided}" }
+
+@Books {}
+
+@Books.sum(Added e) <~ flow::Moves {
+    $Tally t = $Tally[name: "sum"] else create $Tally {}
+    t.add(e.amount)
+}
+
+@Books.journal(e) <~ flow::Moves {
+    $Tally t = $Tally[name: "journal"] else create $Tally {}
+    match e {
+        case flow::Moves~>Added a => t.add(a.amount)
+        case flow::Moves~>Voided v => t.void()
+    }
+}
+
+@Books.settled() -> Bool {
+    return flow::Moves~>.lag(@Books.sum) == 0 and flow::Moves~>.lag(@Books.journal) == 0
+}
+
+main() {
+    flow::@Bins.add(1, 30.00)
+    flow::@Bins.add(2, 12.50)
+    flow::@Bins.void(2)
+    for not @Books.settled() { r::Clock.sleep(10ms) }
+    print($Tally[name: "sum"].line())           // added 42.50, voided 0
+    print($Tally[name: "journal"].line())       // added 42.50, voided 1
+}
+```
+
+**Streams and publication**
+
+- `Moves~> { ... }` declares a stream as a closed list of events, each declared
+  like a struct with the type `Moves~>Added`.
+- The statement `Moves~>Added { ... }` publishes an event, and `Moves~> e` a value
+  `e` of an event type. In an entity method, the publication commits with the
+  method's changes.
+- Only the declaring module publishes (`module.unpublished-member`), so `app`
+  changes `flow` through its service.
+
+**Consumers**
+
+- `@Books.sum(Added e) <~ flow::Moves { ... }` declares a consumer, a service
+  method without a result that the runtime calls once for each event of that
+  type. Another module also writes the bare event type, and `flow::Added e` is
+  rejected.
+- A consumer with an untyped parameter, `@Books.journal(e)`, receives every
+  event and selects with `match e` and arms such as
+  `case flow::Moves~>Added a`. It needs an arm for each event or an `any` arm.
+- A stream with one event takes only the typed form.
+- An entity method cannot consume a stream, so a consumer changes state through
+  entity methods.
+
+**Position and lag**
+
+- Each consumer has its own stored position. A new consumer starts with the
+  first event published after the first run of the build that contains it.
+- `flow::Moves~>.lag(@Books.sum)` counts the events that one consumer has not
+  settled. Only the consumer's module calls it.
+- The lag leaves out events in the quarantine and delayed events that are not
+  due. Code that waits for a consumer polls the lag only when neither can
+  occur, and otherwise polls a query of the unprocessed instances
+  (`design.md`).
+
+**Keys**
+
+- An event with one field of an identifier type `$T#` is keyed by that field.
+  With two such fields, `#` marks the key, as in `$Bin# #bin` above.
+- `#` also makes an `Int`, `String`, or `UUId` field, or a distinct type over
+  one, the key, as in `Tick { String #name }`.
+- An event without a declared key that an entity method publishes is keyed by the
+  publishing instance.
+- A consumer receives the events of one key one at a time in commit order, and
+  events of other keys concurrently.
+
+**Limits**
+
+These environment variables set the limits of every consumer in a run:
+
+- `RITCHIE_ACTIVATION_DEADLINE_MS` limits the time that a consumer takes for one
+  event. The default is 30000 ms.
+- `RITCHIE_ACTIVATION_WORKERS` is the number of events that a consumer executes
+  at a time. The default is 8.
+- `RITCHIE_ACTIVATION_WINDOW` is the number of unsettled events that a consumer
+  holds in memory. The default is 256.
+
+#### Change streams
+
+```ritchie
+$Step {
+    unique Int number
+    String state
+}
+
+$Step.move(String state) { self.state = state }
+$Step.drop() { self.archive() }
+
+@Hub {}
+
+@Hub.watch(e) <~ $Step~> {
+    print(f"version {e.version}: {e.state.state} {e.archived}")
+}
+
+@Hub.settled() -> Bool { return $Step~>.lag(@Hub.watch) == 0 }
+
+main() {
+    $Step s = create $Step { number: 1, state: "new" }
+    s.move("done")
+    s.drop()
+    for not @Hub.settled() { r::Clock.sleep(10ms) }
+}
+```
+
+Every entity type has a change stream `$Step~>` with one event per commit. The
+program prints versions 1 to 3, the last with `archived` true. The event has
+`id`, `version`, `archived`, and `state`, which holds the fields after the
+commit. Only the declaring module consumes a change stream.
+
+#### Failures and replay
+
+A consumer executes once for each event. Its event goes to the quarantine of
+the consumer, with a line on standard error, when the consumer returns an
+error, takes longer than 30 s, or is executing when the process ends. Changes
+that it committed stay, and the next event follows.
+
+Split work that can take longer than 30 s into batches. Each batch is one event,
+and the consumer publishes the next event while a query with a `limit` finds
+unprocessed instances:
+
+```ritchie
+@Boxes.run(Run e) <~ Runs {
+    for b in %open(e.day, 100) { $Box[b.id].close(e.day) }
+    if count(%open(e.day, 1)) > 0 { Runs~>Run { day: e.day } }
+}
+```
+
+`close` stores that the instance was processed for `e.day`, so the event needs no
+position. A method whose caller relies on the processed instances returns only
+when the query has no rows (`design.md`).
+
+`Runs~>.rewind(@Boxes.run)` makes the consumer execute every retained event
+again. Use it for a consumer that maintains a stored copy for reading.
+
+#### Delayed and recurring events
+
+```ritchie
+Ticks~> {
+    Note { Int #slot }
+    Beat { String #name }
+}
+
+$Pulse {
+    unique String name
+    Int beats = 0
+}
+
+$Pulse.beat() -> Int {
+    self.beats += 1
+    return self.beats
+}
+
+$Pulse.beats() -> Int { return self.beats }
+
+@Hub {}
+
+@Hub.start(Int ms) {
+    $Pulse[name: "p"] else create $Pulse {} then {
+        Ticks~>Note { slot: 1 } after ms * 1ms
+        Ticks~>Note { slot: 2 } after ms * 1ms
+        Ticks~>Note.cancel(2)
+        Ticks~>Beat { name: "p" } every ms * 1ms
+    }
+}
+
+@Hub.note(Note n) <~ Ticks { print(f"note {n.slot}") }
+
+@Hub.beat(Beat b) <~ Ticks {
+    if $Pulse[name: b.name].beat() >= 3 { Ticks~>Beat.cancel(b.name) }
+}
+
+main() {
+    @Hub.start(50)
+    for $Pulse[name: "p"].beats() < 3 { r::Clock.sleep(10ms) }
+    r::Clock.sleep(150ms)
+    print($Pulse[name: "p"].beats())            // note 1, then 3
+}
+```
+
+- `... after 15m` publishes the event once the delay has passed. `... every 1h`
+  publishes it once per period until a cancellation. A delay is any `Duration`
+  expression, such as `ms * 1ms`.
+- `Ticks~>Note.cancel(key)` withdraws the pending events of that type with that
+  key, so a delayed event declares a key.
+- An entity method publishes a delayed event in the commit of its change, and
+  `cancel(self.id)` there withdraws by the instance.
+- An event already published is not withdrawn, so its consumer checks the
+  stored state before it acts.
+- The consumer executes shortly after the delay has passed. To report whether a
+  deadline has passed or all work is finished, read the state that the consumer
+  sets, or query for unprocessed instances whose deadline has passed. The clock
+  alone can report completion before the consumer has executed.
+- Pending events are stored. One that fell due while no process ran fires when
+  the next run starts.
+- Each run of `main` schedules again, so schedule in the `then` block of a
+  get-or-create, which runs once per database.

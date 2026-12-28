@@ -1,0 +1,37 @@
+/* What modules.css needs in a page without theme.css. It comes before modules.css and after
+   the style sheets of the page. The colours follow the color-scheme of the page. */
+
+/* These values are those of theme.css. A page can state others for .atlas-embed. */
+.atlas-embed {
+  --text: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --mono: "Iosevka Term", ui-monospace, monospace;
+  --ink: light-dark(#22233b, #dcdcd6);
+  --ink-2: light-dark(#41435f, #b9bdb8);
+  --ink-3: light-dark(#5b5c78, #9ba4b0);
+  --index: light-dark(#b2606d, #ffa759);
+  --index-ink: light-dark(#8d4050, #ffa759);
+  --async: light-dark(#66519c, #d4bfff);
+  --rule: light-dark(rgb(59 43 75 / 14%), rgb(203 204 198 / 13%));
+  --cast: light-dark(rgb(59 43 75 / 26%), rgb(0 0 0 / 52%));
+  --quick: 140ms ease-out;
+  --slide: 420ms cubic-bezier(0.3, 0.9, 0.2, 1);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font: 400 16px/1.45 var(--text);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+
+/* The rules of the page for these elements have no effect in the map. The selectors are as weak
+   as the name of an element, so that every rule of modules.css is stronger. */
+:where(.atlas-embed) :is(div, section, header, p, span, button) { all: revert; box-sizing: border-box; }
+:where(.atlas-embed) p { margin: 0; }
+:where(.atlas-embed) button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+:where(.atlas-embed) svg { display: inline; max-width: none; max-height: none; }
+.atlas-embed :focus { outline: none; }
+.atlas-embed :focus-visible { outline: 1.5px solid var(--index-ink); outline-offset: 3px; border-radius: 2px; }

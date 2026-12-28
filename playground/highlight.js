@@ -10,6 +10,8 @@
 // same rules. THEME holds the one-light colours of the scopes the grammar
 // names, in the inline-style form giallo writes, so that the dark-mode
 // rules in site.css, which match those styles, recolour the editor too.
+// The names of errors have no colour in one-light. Theirs is the site's
+// own, and the code_windows component gives it to them in code windows.
 //
 // The interpreter covers the parts of the TextMate format the grammar uses:
 // `match` rules, `begin`/`end` rules with nested patterns, and `include`
@@ -28,6 +30,7 @@ const RitchieHighlight = (() => {
     ["constant.other", "color: #986801;"],
     ["entity.name.class", "color: #C18401;"],
     ["entity.name.type", "color: #C18401;"],
+    ["entity.name.exception", "color: #7F4552;"],
     ["support.class", "color: #C18401;"],
     ["entity.name.function", "color: #4078F2;"],
     ["keyword.control", "color: #A626A4;"],

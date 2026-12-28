@@ -14,17 +14,17 @@
   <meta property="og:title" content="Ritchie Releases">
   <meta property="og:description" content="Install the Ritchie compiler with one command, or download it for macOS, Linux or Windows.">
   <meta property="og:url" content="https://ritchie.dev/downloads/releases/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/releases.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/releases.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="Install the Ritchie compiler. A terminal runs hello.ri with rcrun and prints Hello from Ritchie.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ritchie Releases">
   <meta name="twitter:description" content="Install the Ritchie compiler with one command, or download it for macOS, Linux or Windows.">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/releases.png">
+  <meta name="twitter:image:alt" content="Install the Ritchie compiler. A terminal runs hello.ri with rcrun and prints Hello from Ritchie.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -59,7 +59,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -69,7 +69,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/" aria-current="page">Downloads</a>
@@ -86,9 +86,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -128,7 +129,7 @@
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #4078F2;">curl</span><span style="color: #986801;"> -fsSL</span><span style="color: #50A14F;"> https://ritchie.dev/install.sh</span><span> |</span><span style="color: #4078F2;"> sh</span></span></code></pre>
 
 </figure>
-<p>The installer picks the archive for your machine, checks its SHA-256 checksum and puts <code>ritchie</code>, <code>rcc</code> and <code>rcrun</code> in <code>~/.local/bin</code>. To install somewhere else, set <code>RITCHIE_BIN_DIR</code>:</p>
+<p>The installer picks the archive for your machine, checks its SHA-256 checksum and puts <code>ritchie</code>, <code>rcc</code> and <code>rcrun</code> in <code>~/.local/bin</code> and the compiled language runtime in <code>~/.local/lib/ritchie</code>. To install the commands somewhere else, set <code>RITCHIE_BIN_DIR</code>. The runtime then goes in <code>lib/ritchie</code> beside that directory:</p>
 <figure class="code-window">
 <figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Shell</span>
 <button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
@@ -137,7 +138,7 @@
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #4078F2;">curl</span><span style="color: #986801;"> -fsSL</span><span style="color: #50A14F;"> https://ritchie.dev/install.sh</span><span> |</span><span style="color: #E45649;"> RITCHIE_BIN_DIR</span><span>=</span><span style="color: #50A14F;">/usr/local/bin</span><span style="color: #4078F2;"> sh</span></span></code></pre>
 
 </figure><h2 id="requirements">Requirements</h2>
-<p>Ritchie compiles programs to Go and builds them with your Go toolchain, so <a href="https://go.dev/dl/">Go 1.27 or newer</a> must be on your <code>PATH</code>. The installer checks for Go and tells you if it is missing or too old.</p>
+<p>Ritchie compiles programs to Go. The installation includes the compiled runtime and the Go tools that build a program, so you do not need to install Go.</p>
 <h2 id="usage">Usage</h2>
 <p><code>ritchie compile</code> compiles Ritchie source and <code>ritchie run</code> builds and runs a program. <code>rcc</code> and <code>rcrun</code> are short names for those two commands.</p>
 <figure class="code-window">
@@ -148,34 +149,61 @@
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #0184BC;">echo</span><span style="color: #50A14F;"> &#39;main() { log(&quot;hello&quot;) }&#39;</span><span> |</span><span style="color: #4078F2;"> rcrun</span><span style="color: #50A14F;"> -</span></span></code></pre>
 
 </figure><h2 id="downloads">Downloads</h2>
-<p>Version <code>2026-12-01-d7d7eb9e</code>, released 01 December 2026.</p>
-<p>Each archive holds a single folder with <code>bin/</code> and the licence. On Windows, unzip it and add its <code>bin</code> folder to your <code>PATH</code>. <code>rcc.cmd</code> and <code>rcrun.cmd</code> work like <code>rcc</code> and <code>rcrun</code>. Windows and Intel-Mac builds have not been tested.</p>
+<p>Version <code>2026-12-28-ef724bdc</code>, released 28 December 2026.</p>
+<p>Each archive holds a single folder with <code>bin/</code>, <code>lib/</code> and the licences. On Windows, unzip it and add its <code>bin</code> folder to your <code>PATH</code>. Keep <code>bin</code> and <code>lib</code> in the same folder, because <code>ritchie</code> looks for its runtime there. <code>rcc.cmd</code> and <code>rcrun.cmd</code> work like <code>rcc</code> and <code>rcrun</code>. Windows and Intel-Mac builds have not been tested.</p>
 <div class="table-scroll">
 <table class="release-table">
 <thead><tr><th scope="col">Platform</th><th scope="col">Download</th><th scope="col">SHA-256</th></tr></thead>
 <tbody>
-<tr><th scope="row">macOS, Apple silicon</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-darwin-arm64.tar.gz" download title="ritchie-2026-12-01-d7d7eb9e-darwin-arm64.tar.gz">.tar.gz</a> · 3252 KB</td><td><code class="release-sha">f2df160405f44f1adb287036fe28a151477683c7f57df1ef08a4afaaede61a00</code></td></tr>
-<tr><th scope="row">macOS, Intel</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-darwin-amd64.tar.gz" download title="ritchie-2026-12-01-d7d7eb9e-darwin-amd64.tar.gz">.tar.gz</a> · 3563 KB</td><td><code class="release-sha">8ff1e09f40a95781ff8d34f56541b9910ffa28519e91576b46964996001b4f34</code></td></tr>
-<tr><th scope="row">Linux, x86-64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-linux-amd64.tar.gz" download title="ritchie-2026-12-01-d7d7eb9e-linux-amd64.tar.gz">.tar.gz</a> · 3528 KB</td><td><code class="release-sha">54b5f2471b81157af013aaf30b50fb25d0cf0b0237756319dca48e18267a5561</code></td></tr>
-<tr><th scope="row">Linux, ARM64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-linux-arm64.tar.gz" download title="ritchie-2026-12-01-d7d7eb9e-linux-arm64.tar.gz">.tar.gz</a> · 3151 KB</td><td><code class="release-sha">94d7aa936efcf7ef6f53fba62b349a915acb59afa8629d06b96e6ca870ce2848</code></td></tr>
-<tr><th scope="row">Windows, x86-64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-windows-amd64.zip" download title="ritchie-2026-12-01-d7d7eb9e-windows-amd64.zip">.zip</a> · 3605 KB</td><td><code class="release-sha">9248eaa6e20275bec8c9449fed8fd27ef284149c693ec3c50a57b156dae92899</code></td></tr>
-<tr><th scope="row">Windows, ARM64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-windows-arm64.zip" download title="ritchie-2026-12-01-d7d7eb9e-windows-arm64.zip">.zip</a> · 3194 KB</td><td><code class="release-sha">8a10bffe56cfc168bb68efdea6bb25e09f619dc9938f70ac8f83d84935c7f073</code></td></tr>
+<tr><th scope="row">macOS, Apple silicon</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-darwin-arm64.tar.gz" download title="ritchie-2026-12-28-ef724bdc-darwin-arm64.tar.gz">.tar.gz</a> · 39 MB</td><td><code class="release-sha">c70db023fbf6f6340e668d6b180d96f5dea6b1843bc89e3d063339d770bb5be3</code></td></tr>
+<tr><th scope="row">macOS, Intel</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-darwin-amd64.tar.gz" download title="ritchie-2026-12-28-ef724bdc-darwin-amd64.tar.gz">.tar.gz</a> · 44 MB</td><td><code class="release-sha">f04a7018a237953f2adf34da3a4da23fd9eb091079c186f46bbc7a4a076014ab</code></td></tr>
+<tr><th scope="row">Linux, x86-64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-linux-amd64.tar.gz" download title="ritchie-2026-12-28-ef724bdc-linux-amd64.tar.gz">.tar.gz</a> · 45 MB</td><td><code class="release-sha">1f255e74a2a9ccfc764071e798d3d02d3b73f745786b69173d07d791711ce33e</code></td></tr>
+<tr><th scope="row">Linux, ARM64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-linux-arm64.tar.gz" download title="ritchie-2026-12-28-ef724bdc-linux-arm64.tar.gz">.tar.gz</a> · 39 MB</td><td><code class="release-sha">cd972c7d50c7c5dc6d23c0c96ca9a0edbf9a8c56d2551b31de53dfca1ff35cb0</code></td></tr>
+<tr><th scope="row">Windows, x86-64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-windows-amd64.zip" download title="ritchie-2026-12-28-ef724bdc-windows-amd64.zip">.zip</a> · 46 MB</td><td><code class="release-sha">3e9a512f755efbbdea690203e73c495869eb4a9b75eb5e4170e838be6dc117b6</code></td></tr>
+<tr><th scope="row">Windows, ARM64</th><td><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-windows-arm64.zip" download title="ritchie-2026-12-28-ef724bdc-windows-arm64.zip">.zip</a> · 41 MB</td><td><code class="release-sha">69176d69822e032ac2aa0f61a26a188eb515ff21159c002a3eca42e4a1bc28ad</code></td></tr>
 </tbody>
 </table>
 </div>
-<p>All checksums in one file: <a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-2026-12-01-d7d7eb9e-SHA256SUMS" download><code>ritchie-2026-12-01-d7d7eb9e-SHA256SUMS</code></a>.</p>
+<p>All checksums in one file: <a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-2026-12-28-ef724bdc-SHA256SUMS" download><code>ritchie-2026-12-28-ef724bdc-SHA256SUMS</code></a>.</p>
 <h2 id="licence">Licence</h2>
 <p>The binaries are licensed under the <a href="/downloads/LICENSE.txt">Functional Source License, Version 1.1, ALv2 Future License</a>. You may use them for any purpose other than a commercial product or service that competes with Ritchie, and each release becomes available under the Apache License, Version 2.0, two years after its publication. For other uses, write to <a href="mailto:queries@ritchie.dev">queries@ritchie.dev</a>.</p>
-<p>The binaries contain the Go standard library, whose licence is reproduced in the appendix of the licence file.</p>
+<p>The binaries contain the Go standard library, whose licence is reproduced in the appendix of the licence file. They also contain a Go translation of SQLite and the modules that it uses, whose licences are in the <code>third-party</code> folder of each archive.</p>
 
       </article>
     </div>
   </main>
   <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

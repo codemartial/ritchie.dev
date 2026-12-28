@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritchie Cannot Be a Framework</title>
+  <meta name="description" content="Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.">
+  <link rel="canonical" href="https://ritchie.dev/tech/why-a-language/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ritchie">
+  <meta property="og:title" content="Ritchie Cannot Be a Framework">
+  <meta property="og:description" content="Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.">
+  <meta property="og:url" content="https://ritchie.dev/tech/why-a-language/">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/framework.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/framework.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Ritchie cannot be a framework. Atoms in the foreground belong to a molecule, which belongs to a folded protein behind it.">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ritchie Cannot Be a Framework">
+  <meta name="twitter:description" content="Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/framework.png">
+  <meta name="twitter:image:alt" content="Ritchie cannot be a framework. Atoms in the foreground belong to a molecule, which belongs to a folded protein behind it.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3edf5">
+  <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ritchie.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tech",
+        "item": "https://ritchie.dev/tech/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ritchie Cannot Be a Framework",
+        "item": "https://ritchie.dev/tech/why-a-language/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://ritchie.dev/tech/why-a-language/#article",
+    "url": "https://ritchie.dev/tech/why-a-language/",
+    "mainEntityOfPage": "https://ritchie.dev/tech/why-a-language/",
+    "headline": "Ritchie Cannot Be a Framework",
+    "description": "Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.",
+    "image": "https://ritchie.dev/assets/social/framework.png",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://tahirhashmi.com/#person",
+      "url": "https://tahirhashmi.com/",
+      "name": "Tahir Hashmi"
+    },
+    "isPartOf": { "@id": "https://ritchie.dev/#website" },
+    "inLanguage": "en-GB"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
+  <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ritchie home">
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/tour/">Tour</a>
+        <a href="/playground/">Playground</a>
+        <a href="/tech/" aria-current="page">Technology</a>
+        <a href="/downloads/">Downloads</a>
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
+    </div>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
+
+  <main id="content">
+    <header class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Technical documents</p>
+        <h1>Ritchie Cannot Be a Framework</h1>
+        <p class="lede">Ritchie is a programming language designed for an abstract machine that can represent entire data centres and programs that span across them. That&#39;s more than a framework can deliver.</p>
+        <p class="document-meta">Tahir Hashmi · 28 December 2026</p>
+      </div>
+    </header>
+
+    <div class="shell doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+
+        <ol>
+          <li><a href="#frameworks-on-host-languages">Frameworks on host languages</a></li>
+          <li><a href="#the-abstract-machine">The Abstract Machine</a></li>
+          <li><a href="#we-can-have-nice-things">We can have nice things</a></li>
+          <li><a href="#what-better-time-than-now">What better time than now?</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+
+      </aside>
+
+      <article class="article">
+<p>"I'm creating a programming language" sounds so <em>absurdly</em> ambitious that it took me <a href="https://tahirhashmi.com/categories/metacomputer/">several years</a> to talk about it among friends and even now that I'm building it, I'm almost too embarrassed to mention it when I talk to people in person!</p>
+<p>Part of that is doubt about whether I'm the right person to do it. The harder part is the question "why do it at all?" I've met nobody who's excited that Ritchie is a language, even if they like what it could deliver -- elastic business applications that can treat their infrastructure as swappable.</p>
+<p>With today's release, I can finally show why a framework can't get there.</p>
+<h2 id="frameworks-on-host-languages">Frameworks on host languages</h2>
+<h3 id="libraries-can-only-add">Libraries can only add</h3>
+<p>A lot of the value of experience lies in knowing what can be done but shouldn't. We see it from parenting to coaching to, well, distributed system development. But once a programming language allows something to be done, it's very difficult to guarantee that it cannot be done. So, paradoxically, the more expressive a language is, the more seamless and ergonomic you can make libraries and DSLs in it be, but that same flexibility makes it more difficult to stop users of the library from accidentally or intentionally working around its restrictions.<sup class="footnote-reference" id="fr-1-1"><a href="https://ritchie.dev/tech/why-a-language/#fn-1">[1]</a></sup></p>
+<h3 id="discipline-does-not-scale">Discipline does not scale</h3>
+<p>Guarantees must hold in code even when it isn't written carefully.</p>
+<p>So we have a situation where libraries can make some things easier to accomplish, but due to their strictly additive nature, they only result in more things you can do, but can't prevent things you shouldn't do. Which doesn't work when you need to apply some restrictions, such as, "no service shall connect directly to another service's database".</p>
+<p>You just need to be disciplined about it. But the problem is that code copied from Stack Overflow or generated by LLMs comes without that discipline. So we reach for checkers and linters.</p>
+<h3 id="a-checker-on-a-host-language-is-a-new-language">A checker on a host language is a new language</h3>
+<p>The alternative to discipline is a static checker over a host language. The problem with checkers is this</p>
+<ul>
+<li>either they're not strong enough to detect all violations of the required guarantees<sup class="footnote-reference" id="fr-2-1"><a href="https://ritchie.dev/tech/why-a-language/#fn-2">[2]</a></sup>,</li>
+<li>or they're so good that the checked language ends up being a subset of the host which makes your program belong to the host language only in syntax. You wouldn't even be able to freely import other libraries written in that language for your program.</li>
+</ul>
+<p>Once you've given up the host's libraries, you've paid the price of a new language and still not reaped its benefits. It's the worst of both worlds!</p>
+<h2 id="the-abstract-machine">The Abstract Machine</h2>
+<p>Distributed systems impose so much burden of correctness on programs that it is impossible to build a system without stating your programming model -- a well-defined system of provisions and guarantees -- that can be generally used for a large class of applications.</p>
+<p>My goal is to enable business applications that encode imperfect models of fast changing realities in the world. These systems need to handle large scale while sustaining a high rate of functional churn. So I came up with <a href="/rite/">RITE</a>. RITE itself is 20+ pages of dense specifications about how an entire large-scale application breaks down into behavioural components and how those components must or should interact with each other.</p>
+<p>RITE is not brand new, deep research into a particular aspect of application development. Instead, it's the "hall of fame" of what's working and winning across different dimensions. The important contribution of RITE is in the integration of all these parts into a coherent model that handles concerns right from domain design all the way down to its implications on infrastructure selection and topology.</p>
+<p>For everything included in RITE, there are already many libraries across major programming languages. There are also frameworks that achieve, and in fact prove the viability of, the goals that specific parts of RITE establish. So that leaves us with options</p>
+<ul>
+<li>assemble a RITE-compliant stack using existing libraries</li>
+<li>create a framework-of-frameworks for all the RITE components</li>
+<li>use a RITE-specific language, like Ritchie</li>
+</ul>
+<p>For a system to realise the productivity and correctness gains that are achievable with RITE, it needs to ensure that any program written against the model is actually compliant.</p>
+<p>We've already seen what the limitations of a compliance checker are. That leaves us with <strong>a model-specific language</strong>. Ritchie, being a language based on RITE, ensures that no program written in Ritchie violates the semantics required by RITE.</p>
+<blockquote>
+<p>If it compiles, it complies.</p>
+</blockquote>
+<p>We already see the superiority of this approach when we look at how Rust has gained traction for memory safety. And nobody today would even choose to use a language that doesn't check for undeclared identifiers or verify function signatures.<sup class="footnote-reference" id="fr-3-1"><a href="https://ritchie.dev/tech/why-a-language/#fn-3">[3]</a></sup></p>
+<h2 id="we-can-have-nice-things">We can have nice things</h2>
+<p>The greatest benefit of having a programming model fit the problem domain and a programming language enforce that model is that you can leverage the provisions and guarantees in ways that are impractical with languages based on a different or lower-level model. Some of these Ritchie has already started exploiting:</p>
+<ol>
+<li>Ritchie programs do not require explicit concurrency control to enable out-of-order dispatch to remote calls. A call site already knows a) whether its callees make a remote call, b) whether those calls mutate state, c) what the dependencies are between them. This lets Ritchie schedule independent calls ahead of time so they can run in parallel, yet be awaited for their results at the appropriate points of usage.</li>
+<li>Ritchie programs have a distributed topology, even when they are deployed as a monolith. The boundaries that the system can be carved along for distribution are already clear, and even as a monolith, the code is written such that it does not depend on memory or process coupling.</li>
+<li>The Ritchie compiler can leverage advanced techniques like continuations and effect tracking to provide sophisticated control flow without requiring programmers to explicitly declare and track the granular details. The guarantees that are sought through explicit tracking in lower level languages are what the programming model provides by itself.</li>
+<li>By working at a higher level of abstraction (relative to computing infrastructure), Ritchie enables independent improvements to non-functional requirements like scalability, reliability and efficiency, which in turn is independent of the operations. Any two units of any Ritchie program would integrate in exactly the same way and have the exact same operational controls as another, which allows general solutions to be built at these layers.</li>
+<li>Ritchie's goal is to keep as much of the machine out of the program code as possible, so it can incorporate new runtime architectures and components in the compiler toolchain while programs that are written for a lower level will continue to require changes.</li>
+</ol>
+<h2 id="what-better-time-than-now">What better time than now?</h2>
+<p>There's a recurring theme that often comes up in the context of innovation -- "ahead of its time". There are many ideas that innovators try to bring to reality at a time when there is either insufficient supporting development to make things feasible or demand that is not developed enough.</p>
+<p>Programming languages for computing clusters have been tried several times over. I believe Ritchie has the opportunity to go farther than those for several reasons (whether it does is to be seen):</p>
+<ul>
+<li>A RITE runtime needs parts that were research
+projects or company internals until about 5-6 years ago. Raft was published in 2014,
+Kubernetes appeared in 2014, Kafka had only just left LinkedIn, the term
+"service mesh" dates from 2016, and change capture meant bespoke commercial systems.</li>
+<li>Adoption was a huge barrier until now. The investor community put its
+money on frameworks inside popular languages because they were quick to
+adopt. Now, agents are writing Ritchie more fluently than I can.</li>
+<li>Creation was another huge barrier. A language, compiler, runtime, and conformance
+suite used to need a funded team for years. AI assistance brings it within
+reach of one person.</li>
+<li>It has become necessary now. When most code is generated, guarantees have to
+come from the language, because discipline cannot be expected of code that no longer
+gets read and reviewed. It must be provably correct, as much as possible.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>While it has traditionally been extremely hard to get a programming language to gain traction due to the cost of re-skilling and the chicken-and-egg problem of talent acquisition, the new programming capabilities of LLMs shift the focus back to problem specification and solutions. We need a language like Ritchie to cleave infrastructure and tech stack considerations from business problem solving so that both human and AI agent can focus more on solving the real business requirements.</p>
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-1">
+<p>The latest trend in this direction is declaring effects on function signatures. That's in the same vein as decorating variables with lifetime annotations and access controls. The more annotations you add to code, the farther it drifts from encoding the problem and into mechanism turning the code into an undecipherable crypt. The bigger problem, however, is that it's an added capability to negate a capability. The negated capability doesn't go away and crafty agents <em>ahem</em> coders can work their way around them. <a href="https://ritchie.dev/tech/why-a-language/#fr-1-1">↩</a></p>
+</li>
+<li id="fn-2">
+<p>Temporal workflow code must be deterministic. The rule is enforced by convention plus a separate analyser for Go, and determinism violations are a known source of production trouble. <a href="https://ritchie.dev/tech/why-a-language/#fr-2-1">↩</a></p>
+</li>
+<li id="fn-3">
+<p>FORTRAN would invent variables if you made a typo and leave their values undefined. Even today, you need to <em>change the code</em> to not allow a statement like <code>RESULT = TOTLA + 1</code> (typo of <code>TOTAL</code>). ANSI C did not require checking that a function invocation matched its signature. This program compiled silently even with <code>-Wall -Wextra</code> in GCC until the C23 standard came out... in October 2024! <a href="https://ritchie.dev/tech/why-a-language/#fr-3-1">↩</a></p>
+<figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">c</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
+
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="c"><span class="giallo-l"><span style="color: #A626A4;">int</span><span style="color: #4078F2;"> f</span><span>() {</span><span style="color: #A626A4;"> return</span><span style="color: #986801;"> 42</span><span>; }</span></span>
+<span class="giallo-l"><span style="color: #A626A4;">int</span><span style="color: #4078F2;"> main</span><span>(</span><span style="color: #A626A4;">void</span><span>) {</span><span style="color: #A626A4;"> return</span><span style="color: #4078F2;"> f</span><span>(</span><span style="color: #986801;">1</span><span>,</span><span style="color: #986801;"> 2</span><span>,</span><span style="color: #986801;"> 3</span><span>); }</span></span></code></pre>
+
+</figure></li>
+</ol>
+</section>
+
+      </article>
+    </div>
+  </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
+
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
+    </div>
+  </footer>
+</body>
+</html>

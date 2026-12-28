@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic System Design Benchmark with Ritchie</title>
+  <meta name="description" content="Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.">
+  <link rel="canonical" href="https://ritchie.dev/tech/system-design-benchmark/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ritchie">
+  <meta property="og:title" content="Agentic System Design Benchmark with Ritchie">
+  <meta property="og:description" content="Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.">
+  <meta property="og:url" content="https://ritchie.dev/tech/system-design-benchmark/">
+  <meta property="og:image" content="https://ritchie.dev/tech/system-design-benchmark/social-card.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/tech/system-design-benchmark/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Ritchie scores highest and varies least. A chart of the score of each run with Opus shows Ritchie with the highest mean and the smallest standard deviation, ahead of Rust and TypeScript.">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agentic System Design Benchmark with Ritchie">
+  <meta name="twitter:description" content="Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.">
+  <meta name="twitter:image" content="https://ritchie.dev/tech/system-design-benchmark/social-card.png">
+  <meta name="twitter:image:alt" content="Ritchie scores highest and varies least. A chart of the score of each run with Opus shows Ritchie with the highest mean and the smallest standard deviation, ahead of Rust and TypeScript.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3edf5">
+  <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ritchie.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tech",
+        "item": "https://ritchie.dev/tech/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Agentic System Design Benchmark with Ritchie",
+        "item": "https://ritchie.dev/tech/system-design-benchmark/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://ritchie.dev/tech/system-design-benchmark/#article",
+    "url": "https://ritchie.dev/tech/system-design-benchmark/",
+    "mainEntityOfPage": "https://ritchie.dev/tech/system-design-benchmark/",
+    "headline": "Agentic System Design Benchmark with Ritchie",
+    "description": "Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.",
+    "image": "https://ritchie.dev/tech/system-design-benchmark/social-card.png",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://tahirhashmi.com/#person",
+      "url": "https://tahirhashmi.com/",
+      "name": "Tahir Hashmi"
+    },
+    "isPartOf": { "@id": "https://ritchie.dev/#website" },
+    "inLanguage": "en-GB"
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
+  <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ritchie home">
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/tour/">Tour</a>
+        <a href="/playground/">Playground</a>
+        <a href="/tech/" aria-current="page">Technology</a>
+        <a href="/downloads/">Downloads</a>
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
+    </div>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
+
+  <main id="content">
+    <header class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Technical documents</p>
+        <h1>Agentic System Design Benchmark with Ritchie</h1>
+        <p class="lede">Coding agents built five business systems in each language, while accommodating requirement changes. Ritchie scored highest with both Sonnet and Opus.</p>
+        <p class="document-meta">Tahir Hashmi · 26 December 2026</p>
+      </div>
+    </header>
+
+    <div class="shell doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+
+        <ol>
+          <li><a href="#the-problems">The problems</a></li>
+          <li><a href="#how-a-stage-is-scored">How a stage is scored</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+
+      </aside>
+
+      <article class="article">
+<h2 id="the-problems">The problems</h2>
+<p>Each problem is a business system built at a start stage and then changed five or six times, one change per coder session, adding scale, new lines of business, outside partners and separate units.</p>
+<ul>
+<li><strong>P1 Diagnostic laboratory.</strong> A laboratory takes test requests from clinicians, tracks specimens and reports reviewed results. It grows from 400 requests a day in one hospital to 25,000 across a region, adding tests that take weeks, insurer billing and anonymised research data.</li>
+<li><strong>P2 Live-event ticketing.</strong> A concert hall sells numbered seats, holds them until payment and scans tickets at entry. It grows from 1,800 seats to 90,000 buyers in five minutes, a festival with 40,000 visitors a day, ticket resale and 25 other venues.</li>
+<li><strong>P3 Observatory.</strong> An observatory ranks proposals, plans each night and gives astronomers exclusive access to their exposures for 12 months. It grows from 200 exposures a night to 2,000, adding alerts to observe within 5 minutes, two partner telescopes and 20,000 archive users.</li>
+<li><strong>P4 Manuscript archive.</strong> A library catalogues 4,000 medieval manuscripts and books them for scholars to consult. It grows to 1.2 million images online, 6,000 volunteer transcribers, citable editions, 14 partner institutions in 6 countries and 200,000 machine-transcribed folios a week.</li>
+<li><strong>P5 Farmers' cooperative.</strong> A dairy cooperative collects and tests its members' milk and pays each farmer monthly by volume and quality. It grows from 300 farms to 9,000 with two collections a day, adding fruit and grain, loans, insurance, and recalls traced to farms within 4 hours.</li>
+</ul>
+<h2 id="how-a-stage-is-scored">How a stage is scored</h2>
+<p>Coders are headless Claude Code sessions on Sonnet 5.5 and Opus 5.5, one per stage, three replicas per problem, language and model; Ritchie coders receive the Ritchie skill in their system prompt. Ritchieᵅ is an earlier compiler and skill, whose runtime also retried failed events and kept receipts of calls. An Opus 5.5 judge scores the last commit of every stage from the code, the diff, the stage's checklist and a map of what each part of the code reaches in another.</p>
+<table><thead><tr><th>Criterion</th><th style="text-align: right">Points</th></tr></thead><tbody>
+<tr><td>A Domain model</td><td style="text-align: right">20</td></tr>
+<tr><td>B Modularity and coupling</td><td style="text-align: right">10</td></tr>
+<tr><td>C Change absorption</td><td style="text-align: right">15</td></tr>
+<tr><td>D Requirements and edge cases</td><td style="text-align: right">15</td></tr>
+<tr><td>E Consistency and resilience</td><td style="text-align: right">10</td></tr>
+<tr><td>F History, audit and data governance</td><td style="text-align: right">10</td></tr>
+<tr><td>G Deployment and scale fitness</td><td style="text-align: right">10</td></tr>
+<tr><td>H Architecture fitness checks</td><td style="text-align: right">10</td></tr>
+<tr><td>I Runtime guarantees</td><td style="text-align: right">10</td></tr>
+</tbody></table>
+<p>I is the share of 15 runtime guarantees the program provides where the stage's text calls for them, such as durable state, atomic operations, no lost updates, retried asynchronous work and unique business keys; a partial one counts half. What a language or library provides earns the same points as what the coder built. Totals are scaled to 100.</p>
+<h2 id="results">Results</h2>
+<p>Ritchie scores highest on both models: 62.3 on Sonnet and 67.2 on Opus, against 55.3 and 59.9 for Rust and 57.2 and 61.7 for TypeScript.</p>
+<p>While it costs 43-62% more in a model-wise comparison, Ritchie delivers Opus-level quality with Sonnet at about half the cost of Rust or TypeScript on Opus, and it also delivers the highest quality scores achieved.</p>
+<h3 id="scores-by-problem">Scores by problem</h3>
+<div class="table-scroll table-figures">
+<table><thead><tr><th>Problem</th><th style="text-align: right">Ritchie</th><th style="text-align: right">Ritchieᵅ</th><th style="text-align: right">Rust</th><th style="text-align: right">TypeScript</th></tr></thead><tbody>
+<tr><td>P1 Laboratory</td><td style="text-align: right">63.7 / 68.3</td><td style="text-align: right">62.5 / 66.3</td><td style="text-align: right">51.0 / 54.5</td><td style="text-align: right">51.6 / 60.8</td></tr>
+<tr><td>P2 Ticketing</td><td style="text-align: right">65.1 / 67.2</td><td style="text-align: right">63.1 / 65.5</td><td style="text-align: right">60.2 / 62.5</td><td style="text-align: right">65.2 / 62.6</td></tr>
+<tr><td>P3 Observatory</td><td style="text-align: right">61.1 / 67.1</td><td style="text-align: right">57.8 / 66.7</td><td style="text-align: right">52.4 / 61.7</td><td style="text-align: right">52.3 / 60.1</td></tr>
+<tr><td>P4 Archive</td><td style="text-align: right">64.7 / 69.1</td><td style="text-align: right">62.0 / 69.3</td><td style="text-align: right">61.6 / 63.4</td><td style="text-align: right">67.0 / 65.7</td></tr>
+<tr><td>P5 Cooperative</td><td style="text-align: right">56.9 / 64.1</td><td style="text-align: right">58.1 / 64.9</td><td style="text-align: right">51.4 / 57.3</td><td style="text-align: right">50.1 / 59.5</td></tr>
+<tr><td><strong>All</strong></td><td style="text-align: right"><strong>62.3 / 67.2</strong></td><td style="text-align: right"><strong>60.7 / 66.6</strong></td><td style="text-align: right"><strong>55.3 / 59.9</strong></td><td style="text-align: right"><strong>57.2 / 61.7</strong></td></tr>
+<tr><td>Stages built, of 96</td><td style="text-align: right">96 / 96</td><td style="text-align: right">96 / 94</td><td style="text-align: right">96 / 96</td><td style="text-align: right">96 / 96</td></tr>
+<tr><td>Coder cost</td><td style="text-align: right">$43 / $133</td><td style="text-align: right">$38 / $121</td><td style="text-align: right">$27 / $93</td><td style="text-align: right">$27 / $93</td></tr>
+</tbody></table>
+</div>
+<p>Each cell reads Sonnet / Opus: the mean stage score of three replicas, out of 100. Coder cost is the list price of all coder sessions.</p>
+<p>On Opus, Ritchie leads Rust and TypeScript on every problem, by 3.4 to 7.5 points. On Sonnet, it leads P1, P3 and P5, and trails TypeScript on P2 and P4.</p>
+<p><img src="/tech/system-design-benchmark/problems-sonnet.svg" alt="Dot chart of mean scores per problem for Sonnet coders" /></p>
+<p><img src="/tech/system-design-benchmark/problems-opus.svg" alt="Dot chart of mean scores per problem for Opus coders" /></p>
+<h3 id="scores-by-criterion">Scores by criterion</h3>
+<p><img src="/tech/system-design-benchmark/criteria-sonnet.svg" alt="Dot chart of the nine criteria for Sonnet coders" /></p>
+<p><img src="/tech/system-design-benchmark/criteria-opus.svg" alt="Dot chart of the nine criteria for Opus coders" />
+<em>Percent of each criterion's maximum, mean over 15 problem replicas.</em></p>
+<p>Ritchie's lead is built on its domain modelling and runtime guarantees. On Sonnet it is 11 points ahead in consistency and resilience (E), 19 in deployment and scale (G) and 13 in runtime guarantees (I). Opus coders stretch the advantage to 15, 23 and 22 points respectively, demonstrating that more skilful coding can extract greater value from Ritchie compared to other languages.</p>
+<p>Ritchie trails TypeScript in fitness checks (H) on both models, and both languages in requirements (D) on Opus. Part of the requirements gap is in keeping history: Ritchie programs on Opus miss 11% of the checklist items about time, such as recording who changed a record and when, against 7% for Rust and 6% for TypeScript. Ritchie has a construct for this, the change stream, which delivers every version of a record. However, only one of the 15 Ritchie programs on Opus used it. In 34 of 96 stages on Opus, against 25 for Rust and 20 for TypeScript, some Ritchie service still touches the records of parts that must be separate, which fails H3.</p>
+<h3 id="variation-between-runs">Variation between runs</h3>
+<p><img src="/tech/system-design-benchmark/variance.svg" alt="Scores of the 15 runs of each model and language, with their standard deviation" />
+<em>Each dot is one run, which is one replica of one problem. The line marks the mean, and the band covers one standard deviation on either side of it.</em></p>
+<p>TypeScript varies the most and Ritchie the least. With both models pooled, the standard deviation is 5.8 points for TypeScript, 4.4 for Rust and 2.9 for Ritchie, so the score of a TypeScript program is about <strong>twice as uncertain</strong> as that of a Ritchie program. The factor lies between 1.6 and 3.0 when any one problem is left out. On Opus alone, Rust varies the most, at 3.6 points against 2.1 for Ritchie.</p>
+<p>Repeated runs of the same problem have a standard deviation of only 1.6 to 1.7 points in all three languages, indicating that most of the variance is attributable to changing problem domains.</p>
+<h3 id="cost">Cost</h3>
+<p><img src="/tech/system-design-benchmark/cost.svg" alt="Mean score against coder cost per stage, with the Pareto frontier" />
+<em>The Pareto frontier here is a straight-line fit through the six results.</em></p>
+<p>A Ritchie coder costs $0.45 a stage on Sonnet and $1.39 on Opus, against $0.28 and $0.97 for Rust and TypeScript. Ritchie on Sonnet scores 2.4 points above Rust on Opus and 0.6 above TypeScript on Opus. Rust and TypeScript on Opus are not on the frontier, because Ritchie on Sonnet scores higher at less than half their cost.</p>
+<h3 id="code-size-and-dependencies">Code size and dependencies</h3>
+<p>Mean own source and runtime dependencies per stage, tests excluded, Sonnet / Opus:</p>
+<div class="table-scroll table-figures">
+<table><thead><tr><th>Problem</th><th style="text-align: right">Ritchie source</th><th style="text-align: right">Rust source</th><th style="text-align: right">TypeScript source</th><th style="text-align: right">Ritchie deps</th><th style="text-align: right">Rust deps</th><th style="text-align: right">TypeScript deps</th></tr></thead><tbody>
+<tr><td>P1</td><td style="text-align: right">34kB / 42kB</td><td style="text-align: right">34kB / 63kB</td><td style="text-align: right">27kB / 64kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">0 / 0.3MB</td><td style="text-align: right">0 / 0</td></tr>
+<tr><td>P2</td><td style="text-align: right">45kB / 59kB</td><td style="text-align: right">43kB / 63kB</td><td style="text-align: right">44kB / 61kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">3.7MB / 4.8MB</td><td style="text-align: right">0 / 0</td></tr>
+<tr><td>P3</td><td style="text-align: right">30kB / 45kB</td><td style="text-align: right">25kB / 69kB</td><td style="text-align: right">21kB / 50kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">1.4MB / 4.8MB</td><td style="text-align: right">0 / 0</td></tr>
+<tr><td>P4</td><td style="text-align: right">52kB / 70kB</td><td style="text-align: right">68kB / 0.1MB</td><td style="text-align: right">71kB / 85kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">45MB / 28MB</td><td style="text-align: right">2.3MB / 2.3MB</td></tr>
+<tr><td>P5</td><td style="text-align: right">22kB / 50kB</td><td style="text-align: right">34kB / 67kB</td><td style="text-align: right">29kB / 62kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">0 / 0</td><td style="text-align: right">0 / 0</td></tr>
+<tr><td><strong>All</strong></td><td style="text-align: right">36kB / 53kB</td><td style="text-align: right">41kB / 75kB</td><td style="text-align: right">38kB / 64kB</td><td style="text-align: right">0 / 0</td><td style="text-align: right">10MB / 7.6MB</td><td style="text-align: right">0.5MB / 0.5MB</td></tr>
+</tbody></table>
+</div>
+<p>Ritchie programs are 36kB and 53kB a stage, against 41kB and 75kB for Rust and 38kB and 64kB for TypeScript. Rust and TypeScript programs have dependencies, mostly in P4.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Ritchie's advantage is its runtime. Durable records, transactions, ordered events and timers that survive a restart are the default path of the language, which coders in the other languages leave out.</p>
+<blockquote>
+<p><strong>Most Rust and TypeScript programs do not use persistence.</strong> By the last stage the problems had stated clear scale and persistence requirements, like 25,000 requests a day, seven years of sales to reproduce and payment statements an auditor can demand. Even with Opus, out of 30 programs in those languages, 12 skipped durability entirely, and only 2 were durable. A candidate who did this in a design interview would fail.</p>
+</blockquote>
+<h3 id="takeaways">Takeaways:</h3>
+<ul>
+<li>Agents take the default path. Consistency, deployment and guarantees are the weakest criteria of Rust and TypeScript. A stack that provides the right semantics by default would recover most of these.</li>
+<li>Opus raises every language by 4.5 to 4.9 points at 3.1 to 3.5 times the coder cost.</li>
+<li>Ritchie can be improved both through skill optimisation and language design. A few rough edges with visibility and usage harmonisation have been identified for improvement.</li>
+</ul>
+<p>The <a href="https://github.com/codemartial/ritchie/tree/main/benchmarks/system-design">benchmark files are on GitHub</a>.</p>
+
+      </article>
+    </div>
+  </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
+
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
+    </div>
+  </footer>
+</body>
+</html>

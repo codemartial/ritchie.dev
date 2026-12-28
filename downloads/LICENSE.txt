@@ -106,8 +106,13 @@ specific language governing permissions and limitations under the License.
 
 Appendix: third-party notices
 
-The Software contains the Go standard library and runtime, which are
-licensed as follows:
+The Software contains modernc.org/sqlite, a Go translation of SQLite, and
+the Go modules that it uses. Each archive of the Software carries their
+licences in its third-party/ folder, and the installer places them in
+~/.local/share/ritchie/third-party.
+
+The Software contains the Go standard library and runtime and Go's compile
+and link tools, which are licensed as follows:
 
 Copyright 2009 The Go Authors.
 

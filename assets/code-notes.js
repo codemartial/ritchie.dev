@@ -1,32 +1,54 @@
-// Shows a note on a line of a code window when the line is hovered with a
-// mouse, or tapped (see "Notes on the lines of a code window" in site.css).
+// Shows a tooltip on a keyword of a code window, or on a line of its output,
+// when the mouse is over it or the keyboard focuses it (see "Tooltips on the keywords of a code window" in site.css). A tap also puts the mouse over
+// what it lands on, because phones send a page mouse events for a tap. An
+// output line, which run-key.js adds, has its tooltip's text in its data-note.
 //
-// The notes are an ordered list after the code window, <ol class="code-notes"
-// data-for="FILE">, in which each item's value is the number of the line it
-// is about. The list is visually hidden, so that a screen reader reads the
-// notes after the code. Each line that has a note is marked with the class
-// has-note, and one tooltip element, appended to the body, shows the note of
-// the hovered or tapped line below that line, starting where the line's
-// text starts, or above the line when there is no room below. The tooltip is hidden when the pointer leaves the line, when
-// the page or the code scrolls, when the window is resized, on Escape, and
-// on a tap elsewhere.
+// The tooltips are a list after the code window, <ul class="code-notes"
+// data-for="FILE">, in which each item's data-term is the text it explains.
+// The first place in the code with that text is wrapped in a span of class
+// code-hint, which has a dotted underline. The wrapping leaves the code's
+// text unchanged, so the copy and Run keys are not affected. The list is
+// visually hidden, so that a screen reader reads the tooltips after the code.
+// One tooltip element, appended to the body, shows the text below the
+// keyword, or above it when there is no room below. It is hidden when the
+// mouse or the focus leaves the keyword, when the page or the code scrolls,
+// when the window is resized, on Escape, and on a press elsewhere.
 (() => {
   const notes = new Map();
-  const codes = [];
-  for (const list of document.querySelectorAll("ol.code-notes[data-for]")) {
+
+  // The first occurrence of term in one piece of text that no hint has
+  // taken, wrapped in a span.
+  const wrap = (code, term) => {
+    const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const at = node.data.indexOf(term);
+      if (at < 0 || node.parentElement.closest(".code-hint")) continue;
+      const found = node.splitText(at);
+      found.splitText(term.length);
+      const span = document.createElement("span");
+      span.className = "code-hint";
+      span.tabIndex = 0;
+      found.replaceWith(span);
+      span.append(found);
+      return span;
+    }
+    return null;
+  };
+
+  for (const list of document.querySelectorAll("ul.code-notes[data-for]")) {
     const code = document.querySelector(`code[data-file="${CSS.escape(list.dataset.for)}"]`);
     if (!code) continue;
-    codes.push(code);
-    const lines = code.querySelectorAll(":scope > .giallo-l");
-    for (const item of list.children) {
-      const line = lines[item.value - 1];
-      if (!line) continue;
-      line.classList.add("has-note");
-      notes.set(line, item);
-    }
+    [...list.children].forEach((item, index) => {
+      const span = wrap(code, item.dataset.term);
+      if (!span) return;
+      item.id = `${list.dataset.for}-note-${index}`;
+      span.setAttribute("aria-describedby", item.id);
+      notes.set(span, item);
+      // Safari on iOS sends mouse events for a tap only to an element that
+      // listens for a click, so the keyword has a listener that does nothing.
+      span.addEventListener("click", () => {});
+    });
   }
-  if (notes.size === 0) return;
-
   const GAP = 6;
   const EDGE = 8;
   const tip = document.createElement("div");
@@ -43,14 +65,24 @@
     tip.hidden = true;
   };
 
-  const show = (line) => {
-    if (line === current) return;
+  const show = (hint) => {
+    if (hint === current) return;
     hide();
-    current = line;
-    line.setAttribute("data-noted", "");
-    tip.innerHTML = notes.get(line).innerHTML;
-    tip.hidden = false;
-    const box = line.getBoundingClientRect();
+    current = hint;
+    hint.setAttribute("data-noted", "");
+    if (hint.dataset.note) {
+      const call = document.createElement("code");
+      call.className = "code-note-call";
+      call.textContent = hint.dataset.note;
+      tip.replaceChildren(call);
+      tip.hidden = false;
+      // The " via " clauses are left out when they do not fit on one line.
+      if (call.scrollWidth > call.clientWidth) call.textContent = hint.dataset.note.split(" via ")[0];
+    } else {
+      tip.innerHTML = notes.get(hint).innerHTML;
+      tip.hidden = false;
+    }
+    const box = hint.getBoundingClientRect();
     const width = tip.offsetWidth;
     const height = tip.offsetHeight;
     const left = Math.max(EDGE, Math.min(box.left, window.innerWidth - width - EDGE));
@@ -59,29 +91,41 @@
     tip.style.translate = `${Math.round(left)}px ${Math.round(top)}px`;
   };
 
-  const lineAt = (target) => target instanceof Element ? target.closest(".has-note") : null;
+  const hintAt = (target) => target instanceof Element ? target.closest(".code-hint") : null;
 
-  for (const code of codes) {
-    code.addEventListener("pointerover", (event) => {
-      if (event.pointerType !== "mouse") return;
-      const line = lineAt(event.target);
-      if (line) show(line);
-      else hide();
-    });
-    code.addEventListener("pointerleave", hide);
-  }
-  // A mouse shows notes by hovering, so only a tap or a pen's press
-  // toggles a note.
-  document.addEventListener("click", (event) => {
-    if (event.pointerType === "mouse") return;
-    const line = lineAt(event.target);
-    if (line && line !== current) show(line);
-    else hide();
+  // The keyword whose tooltip Escape has hidden, until the mouse leaves it.
+  let dismissed = null;
+
+  // mousemove is used and not mouseover, because a second tap on a keyword
+  // sends only a mousemove. The event's pointerType is not used, because
+  // Safari on iOS gives "mouse" for some of a tap's events.
+  document.addEventListener("mousemove", (event) => {
+    const hint = hintAt(event.target);
+    if (hint !== dismissed) dismissed = null;
+    if (!hint) hide();
+    else if (hint !== dismissed) show(hint);
+  });
+  document.documentElement.addEventListener("mouseleave", hide);
+  // Safari on iOS sends no mouse events for a tap on plain text, so a press
+  // hides the tooltip.
+  document.addEventListener("pointerdown", (event) => {
+    dismissed = null;
+    if (!hintAt(event.target)) hide();
+  });
+  document.addEventListener("focusin", (event) => {
+    const hint = hintAt(event.target);
+    if (hint?.matches(":focus-visible")) show(hint);
+  });
+  // A tap on a keyword shows its tooltip before the focus leaves another.
+  document.addEventListener("focusout", (event) => {
+    if (hintAt(event.target) === current) hide();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") hide();
+    if (event.key !== "Escape") return;
+    dismissed = current;
+    hide();
   });
-  // Scrolling the page or the code moves the line away from the tooltip,
+  // Scrolling the page or the code moves the keyword away from the tooltip,
   // which is fixed in the window. A scroll event does not bubble, so it is
   // caught on its way down.
   window.addEventListener("scroll", hide, { passive: true, capture: true });

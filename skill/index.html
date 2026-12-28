@@ -14,17 +14,17 @@
   <meta property="og:title" content="Ritchie Skill">
   <meta property="og:description" content="Give your coding agent a self-contained guide to writing, running, explaining and teaching Ritchie.">
   <meta property="og:url" content="https://ritchie.dev/skill/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/skill.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/skill.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="Teach your coding agent Ritchie. A chat message asks for the most exciting feature of the language.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ritchie Skill">
   <meta name="twitter:description" content="Give your coding agent a self-contained guide to writing, running, explaining and teaching Ritchie.">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/skill.png">
+  <meta name="twitter:image:alt" content="Teach your coding agent Ritchie. A chat message asks for the most exciting feature of the language.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -59,7 +59,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
   <script src="https://ritchie.dev/assets/skill.js?h=6ade0d74bf1d2062cec9" defer></script>
 </head>
 <body>
@@ -70,7 +70,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/" aria-current="page">Downloads</a>
@@ -87,9 +87,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -121,16 +122,16 @@
 
       <article class="article">
 <h2 id="download">Download</h2>
-<p class="hero-actions"><a class="button" href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-skill-2026-12-01-d7d7eb9e.zip" download>Download the Skill</a></p>
-<p>ZIP · 12 KB · 01 December 2026</p>
+<p class="hero-actions"><a class="button" href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-skill-2026-12-28-ef724bdc.zip" download>Download the Skill</a></p>
+<p>ZIP · 31 KB · 28 December 2026</p>
 <h2 id="what-s-inside">What’s Inside</h2>
-<p>The package follows the open Agent Skills folder format: a single <code>SKILL.md</code> holding a compact Ritchie language capsule, guidance on writing, running and serving programs, teaching guidance and the known defects of the current compiler.</p>
+<p>The package follows the open Agent Skills folder format: a <code>SKILL.md</code> holding a compact Ritchie language capsule and guidance on writing, running and teaching programs, and seven topic files that the agent reads when a task needs them. The topic files cover system design, services, HTTP, entities, queries, messaging and streams.</p>
 <p>The agent checks programs with the Ritchie compiler, which you can install from the <a href="/downloads/releases/">Releases Page</a>.</p>
 <p>The entire package is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <h2 id="install-in-claude">Install in Claude</h2>
 <p>Claude can import the downloaded ZIP directly as a skill.</p>
 <ol>
-<li><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-skill-2026-12-01-d7d7eb9e.zip">Download the Ritchie Skill</a> and leave the archive zipped.</li>
+<li><a href="https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-skill-2026-12-28-ef724bdc.zip">Download the Ritchie Skill</a> and leave the archive zipped.</li>
 <li>In a Claude chat, open <strong>+</strong>, choose <strong>Skills → Manage skills</strong>, then open <strong>Add → Upload skill</strong> and select the downloaded ZIP.</li>
 <li>Open a new chat and invoke the Ritchie skill using <code>/ritchie</code>. Try: <em>“/ritchie what’s the most exciting feature of this language?”</em></li>
 </ol>
@@ -156,11 +157,11 @@
 </figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="plain"><span class="giallo-l"><span>Install the Ritchie skill from:</span></span>
-<span class="giallo-l"><span>https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e/ritchie-skill-2026-12-01-d7d7eb9e.zip</span></span>
+<span class="giallo-l"><span>https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc/ritchie-skill-2026-12-28-ef724bdc.zip</span></span>
 <span class="giallo-l"><span>Before installing it:</span></span>
 <span class="giallo-l"><span>1. Download the archive without executing anything.</span></span>
 <span class="giallo-l"><span>2. Verify its SHA-256 checksum is:</span></span>
-<span class="giallo-l"><span>5447962e217d77b9fac331d3dc39a40c243770d9c10aaf6b62ef9934b1bf8711</span></span>
+<span class="giallo-l"><span>7730707fa0b930323d1a0c7feaca5933861715ef444fffe3ddf1efbd7fd69f4f</span></span>
 <span class="giallo-l"><span>3. Confirm it contains one top-level ritchie/ folder, no symlinks,</span></span>
 <span class="giallo-l"><span>and a SKILL.md file directly inside that folder.</span></span>
 <span class="giallo-l"><span>4. Install that folder in this harness&#39;s user-scoped skills location,</span></span>
@@ -177,7 +178,7 @@
 <button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
 </figcaption>
 
-<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="plain"><span class="giallo-l"><span>5447962e217d77b9fac331d3dc39a40c243770d9c10aaf6b62ef9934b1bf8711</span></span></code></pre>
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="plain"><span class="giallo-l"><span>7730707fa0b930323d1a0c7feaca5933861715ef444fffe3ddf1efbd7fd69f4f</span></span></code></pre>
 
 </figure>
 <p>After installation, try: <em>“Use the Ritchie skill to teach me a Ritchie concept with a runnable exercise.”</em></p>
@@ -187,9 +188,36 @@
   </main>
   <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>

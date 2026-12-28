@@ -4,8 +4,8 @@
 #   curl -fsSL https://ritchie.dev/install.sh | sh
 #
 # RITCHIE_BIN_DIR picks the directory the commands go in (default
-# ~/.local/bin). Programs need Go 1.27 or newer on PATH to build and run;
-# this script checks for it but does not install it.
+# ~/.local/bin). The compiled runtime goes in lib/ritchie beside that
+# directory (default ~/.local/lib/ritchie), where ritchie looks for it.
 #
 # The binaries are licensed under the Functional Source License, Version 1.1,
 # ALv2 Future License, at https://ritchie.dev/downloads/LICENSE.txt.
@@ -15,8 +15,8 @@
 set -eu
 
 main() {
-  version='2026-12-01-d7d7eb9e'
-  base=${RITCHIE_DOWNLOAD_URL:-'https://github.com/codemartial/ritchie/releases/download/2026-12-01-d7d7eb9e'}
+  version='2026-12-28-ef724bdc'
+  base=${RITCHIE_DOWNLOAD_URL:-'https://github.com/codemartial/ritchie/releases/download/2026-12-28-ef724bdc'}
   bindir=${RITCHIE_BIN_DIR:-$HOME/.local/bin}
   sharedir=${RITCHIE_SHARE_DIR:-$HOME/.local/share/ritchie}
 
@@ -38,10 +38,10 @@ main() {
   name=ritchie-$version-$os-$arch
   archive=$name.tar.gz
   case $os-$arch in
-    darwin-arm64) expected='f2df160405f44f1adb287036fe28a151477683c7f57df1ef08a4afaaede61a00' ;;
-    darwin-amd64) expected='8ff1e09f40a95781ff8d34f56541b9910ffa28519e91576b46964996001b4f34' ;;
-    linux-amd64) expected='54b5f2471b81157af013aaf30b50fb25d0cf0b0237756319dca48e18267a5561' ;;
-    linux-arm64) expected='94d7aa936efcf7ef6f53fba62b349a915acb59afa8629d06b96e6ca870ce2848' ;;
+    darwin-arm64) expected='c70db023fbf6f6340e668d6b180d96f5dea6b1843bc89e3d063339d770bb5be3' ;;
+    darwin-amd64) expected='f04a7018a237953f2adf34da3a4da23fd9eb091079c186f46bbc7a4a076014ab' ;;
+    linux-amd64) expected='1f255e74a2a9ccfc764071e798d3d02d3b73f745786b69173d07d791711ce33e' ;;
+    linux-arm64) expected='cd972c7d50c7c5dc6d23c0c96ca9a0edbf9a8c56d2551b31de53dfca1ff35cb0' ;;
     *) fail "no build for $os/$arch; see https://ritchie.dev/downloads/releases/" ;;
   esac
 
@@ -67,38 +67,27 @@ main() {
 
   tar -xzf "$tmp/$archive" -C "$tmp"
   mkdir -p "$bindir" "$sharedir"
+  libdir=$(cd "$bindir/.." && pwd -P)/lib
+  mkdir -p "$libdir"
+  rm -rf "$libdir/ritchie.new"
+  cp -R "$tmp/$name/lib/ritchie" "$libdir/ritchie.new"
   for command in ritchie rcc rcrun; do
     cp "$tmp/$name/bin/$command" "$tmp/$command.new"
     chmod 755 "$tmp/$command.new"
     mv -f "$tmp/$command.new" "$bindir/$command"
   done
+  rm -rf "$libdir/ritchie"
+  mv "$libdir/ritchie.new" "$libdir/ritchie"
+  rm -rf "$sharedir/third-party"
   cp "$tmp/$name/LICENSE" "$sharedir/LICENSE"
-  say "installed ritchie $version in $bindir"
+  cp -R "$tmp/$name/third-party" "$sharedir/third-party"
+  say "installed ritchie $version in $bindir, with its runtime in $libdir/ritchie"
   say "licensed under FSL-1.1-ALv2: $sharedir/LICENSE"
 
   case ":$PATH:" in
     *":$bindir:"*) ;;
     *) say "add $bindir to PATH, for example: export PATH=\"$bindir:\$PATH\"" ;;
   esac
-  check_go
-}
-
-check_go() {
-  if ! command -v go >/dev/null 2>&1; then
-    say "Go 1.27 or newer is required to build and run programs and is not on PATH: https://go.dev/dl/"
-    return
-  fi
-  gover=$(go env GOVERSION 2>/dev/null || true)
-  gover=${gover#go}
-  major=${gover%%.*}
-  minor=${gover#*.}
-  minor=${minor%%[!0-9]*}
-  case $major$minor in
-    '' | *[!0-9]*) say "could not read the Go version; Ritchie needs Go 1.27 or newer"; return ;;
-  esac
-  if [ "$major" -lt 1 ] || { [ "$major" -eq 1 ] && [ "$minor" -lt 27 ]; }; then
-    say "Go $gover is on PATH; Ritchie needs Go 1.27 or newer: https://go.dev/dl/"
-  fi
 }
 
 say() { printf 'ritchie-install: %s\n' "$1"; }

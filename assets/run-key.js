@@ -8,7 +8,7 @@
 // status line reads "Running…". When the run ends, the screen shows the
 // compiler's diagnostics, if there are any, and then the program's output,
 // coloured by the run's outcome, and the status line shows the outcome and
-// the run's duration. A single listener on the document serves every key.
+// the run's duration. teletype.js types the text on the screen. A single listener on the document serves every key.
 (() => {
   const LABELS = {
     completed: "Completed",
@@ -22,7 +22,10 @@
   const show = (screen, state, status, lines) => {
     screen.dataset.state = state;
     screen.querySelector(".code-window-output-status").textContent = status;
-    screen.querySelector(".code-window-output-text").replaceChildren(...lines);
+    const text = screen.querySelector(".code-window-output-text");
+    window.ritchieTeletype.stop(text);
+    text.replaceChildren(...lines);
+    window.ritchieTeletype.type(text, lines);
   };
 
   const line = (text, className) => {
@@ -40,9 +43,48 @@
     return line(`${where} ${diagnostic.message || diagnostic.text || JSON.stringify(diagnostic)}`, "code-window-diagnostic");
   };
 
+  // A code window that shows only part of its program (see ritchieProgram in
+  // copy-key.js) may hold other parts of the page's own, in the same kind of
+  // element.
+  const part = (frame, name) => {
+    const file = frame.querySelector("pre code")?.dataset.file;
+    if (!file) return "";
+    return document.querySelector(`script[data-for="${CSS.escape(file)}"][data-part="${name}"]`)?.textContent ?? "";
+  };
+
+  // The program's output, one row for each line. The page's "calls" element, if
+  // it has one, names the call that printed each line as "LINE // CALL", which
+  // code-notes.js shows as the line's tooltip. Lines are matched by their text,
+  // because concurrent calls can print in any order.
+  const outputLines = (frame, output) => {
+    const calls = new Map();
+    for (const entry of part(frame, "calls").split("\n")) {
+      const at = entry.indexOf(" // ");
+      if (at < 0) continue;
+      const text = entry.slice(0, at);
+      calls.set(text, [...(calls.get(text) || []), entry.slice(at + 4)]);
+    }
+    if (!calls.size) return [line(output, "code-window-terminal")];
+    return output.replace(/\n$/, "").split("\n").map((text) => {
+      const call = calls.get(text)?.shift();
+      if (!call) return line(text || " ", "code-window-terminal");
+      const row = line("", "code-window-terminal");
+      const hint = document.createElement("span");
+      hint.textContent = text;
+      hint.className = "code-hint";
+      hint.tabIndex = 0;
+      hint.dataset.note = call;
+      // Makes the line tappable on iOS; see code-notes.js.
+      hint.addEventListener("click", () => {});
+      hint.setAttribute("aria-description", call);
+      row.append(hint);
+      return row;
+    });
+  };
+
   const run = async (key) => {
     const frame = key.closest(".code-window");
-    const source = frame.querySelector("pre code")?.textContent ?? "";
+    const source = window.ritchieProgram(frame);
     const screen = frame.querySelector(".code-window-output");
     if (!screen) return;
     const apiUrl = window.RITCHIE_PLAYGROUND_CONFIG?.apiUrl?.replace(/\/$/, "");
@@ -64,6 +106,8 @@
       if (!result || typeof result.outcome !== "string" || typeof result.stdout !== "string") {
         throw new Error("The playground service returned a malformed response.");
       }
+      // Only the outcome is reported to Umami, never the source or its output.
+      window.umami?.track("program-run", { outcome: result.outcome });
       const state = result.outcome === "completed"
         ? "completed"
         : result.outcome === "timed_out" || result.outcome === "output_limit" ? "limit" : "failed";
@@ -72,7 +116,7 @@
       const output = `${result.stdout}${result.stderr || ""}`;
       show(screen, state, `${LABELS[result.outcome] || result.outcome} · ${took}`, [
         ...(Array.isArray(result.diagnostics) ? result.diagnostics.map(diagnosticLine) : []),
-        line(output || "The program produced no output.", "code-window-terminal"),
+        ...(output ? outputLines(frame, output) : [line("The program produced no output.", "code-window-terminal")]),
       ]);
     } catch (error) {
       show(screen, "failed", "Service unavailable", [

@@ -10,6 +10,7 @@ const sourceStack = document.querySelector(".playground-stack");
 const examplePicker = document.querySelector("#examples");
 const runButton = document.querySelector("#run");
 const outputScreen = document.querySelector(".playground-output");
+const outputText = document.querySelector(".playground-output-text");
 const outcome = document.querySelector("#outcome");
 const duration = document.querySelector("#duration");
 const terminal = document.querySelector("#terminal");
@@ -40,9 +41,14 @@ document.addEventListener("keydown", (event) => {
 // the last run, which are cleared when the source changes.
 let renderedLines = [];
 let errorSpans = [];
+// The number of the latest run. A response to an earlier one is dropped.
+let latestRun = 0;
 // Whether the topology glass is to be emptied when it has slid back (see
 // clearTopology).
 let emptyWhenBack = false;
+// The map on the glass, which is fitted again when the glass changes size.
+let topologyMap = null;
+new ResizeObserver(() => topologyMap?.fit()).observe(topologyCanvas);
 const lineTemplate = document.createElement("template");
 
 for (const example of examples) {
@@ -65,10 +71,8 @@ examplePicker.addEventListener("change", () => {
   if (!selectedExample) return;
   source.value = selectedExample.source;
   updateExampleUrl(selectedExample.id);
-  clearTopology();
-  errorSpans = [];
+  resetOutput();
   renderSource();
-  source.focus();
   source.setSelectionRange(0, 0);
   source.closest("pre").scrollTo(0, 0);
 });
@@ -157,6 +161,8 @@ async function run() {
     showServiceError("The playground API has not been configured. Copy web/config.js.example to web/config.js and set apiUrl.");
     return;
   }
+  latestRun += 1;
+  const thisRun = latestRun;
   setPending(true);
   clearRun();
   try {
@@ -180,11 +186,13 @@ async function run() {
     if (!validResult(result)) {
       throw new Error("The playground service returned a malformed response.");
     }
-    renderResult(result);
+    // Only the outcome is reported to Umami, never the source or its output.
+    window.umami?.track("program-run", { outcome: result.outcome });
+    if (thisRun === latestRun) renderResult(result);
   } catch (error) {
-    showServiceError(error instanceof Error ? error.message : "The playground service is unavailable.");
+    if (thisRun === latestRun) showServiceError(error instanceof Error ? error.message : "The playground service is unavailable.");
   } finally {
-    setPending(false);
+    if (thisRun === latestRun) setPending(false);
   }
 }
 
@@ -193,7 +201,7 @@ function validResult(value) {
     typeof value.exitCode === "number" && typeof value.stdout === "string" &&
     typeof value.stderr === "string" && Array.isArray(value.diagnostics) &&
     typeof value.durationMs === "number" && typeof value.compilerRevision === "string" &&
-    (value.topology === undefined || validTopology(value.topology));
+    (value.model === undefined || (value.model.version === 1 && Array.isArray(value.model.units)));
 }
 
 function renderResult(result) {
@@ -217,109 +225,32 @@ function renderResult(result) {
   const output = `${result.stdout}${result.stderr}`;
   terminal.textContent = output || "The program produced no output.";
   renderDiagnostics(result.diagnostics);
+  typeOutput();
   markErrors(result.diagnostics.map(diagnosticSpan).filter(Boolean));
-  renderTopology(result.topology);
+  renderTopology(result.model);
 }
 
-function validTopology(value) {
-  return value && typeof value.entry === "boolean" && Array.isArray(value.entryCalls) &&
-    value.entryCalls.every(validTopologyLocator) && Array.isArray(value.units) &&
-    value.units.every((unit) => unit && typeof unit.kind === "string" &&
-      typeof unit.name === "string" && validTopologyLocator(unit.locator) &&
-      Array.isArray(unit.methods) && unit.methods.every((method) => typeof method === "string") &&
-      Array.isArray(unit.calls) && unit.calls.every(validTopologyLocator));
-}
-
-function validTopologyLocator(value) {
-  return value && typeof value.publication === "string" && typeof value.module === "string" &&
-    typeof value.unit === "string";
-}
-
-// Draws the topology on the glass and brings the glass out. The glass was
-// pushed back and emptied when the run started, so a run that finds no
-// services leaves it pushed back and empty.
-function renderTopology(topology) {
-  emptyWhenBack = false;
-  if (!topology || topology.units.length === 0) return;
-
-  const nodes = [];
-  if (topology.entry) {
-    nodes.push({ id: "entry", kind: "entry", name: "main", methods: [], calls: topology.entryCalls });
+// Draws the program's model as a map on the glass and brings the glass out.
+// The map is ritchie-explorer's (scripts/sync-atlas.sh copies it into
+// static/assets/atlas/). The glass was pushed back and emptied when the run
+// started, so a run that finds no units leaves it pushed back and empty.
+function renderTopology(model) {
+  emptyTopology();
+  if (!model) return;
+  const map = Atlas.embed(topologyCanvas, model, { entry: true });
+  if (map.empty) {
+    map.remove();
+    return;
   }
-  for (const unit of topology.units) {
-    nodes.push({
-      id: topologyLocatorKey(unit.locator),
-      kind: unit.kind,
-      name: unit.name,
-      methods: unit.methods,
-      calls: unit.calls,
-      locator: unit.locator,
-    });
+  topologyMap = map;
+  topologySummary.hidden = true;
+  // A map that is too wide for the glass widens it (see .topology-glass).
+  const page = map.element.firstElementChild;
+  const excess = page.scrollWidth - page.clientWidth;
+  if (excess > 0) {
+    topologyGlass.style.setProperty("--map-width", `${topologyGlass.offsetWidth + excess}px`);
+    map.fit();
   }
-
-  const nodeIds = new Set(nodes.map((node) => node.id));
-  const edges = [];
-  for (const node of nodes) {
-    for (const call of node.calls) {
-      const destination = topologyLocatorKey(call);
-      if (nodeIds.has(destination)) edges.push({ from: node.id, to: destination });
-    }
-  }
-
-  const layout = layoutTopology(nodes, edges);
-  const svg = svgElement("svg", {
-    class: "topology-svg",
-    width: layout.width,
-    height: layout.height,
-    viewBox: `0 0 ${layout.width} ${layout.height}`,
-    role: "img",
-    "aria-labelledby": "topology-svg-title topology-svg-description",
-  });
-  const title = svgElement("title", { id: "topology-svg-title" });
-  title.textContent = "Logical program topology";
-  const description = svgElement("desc", { id: "topology-svg-description" });
-  description.textContent = topologyDescription(nodes, edges);
-  svg.append(title, description, topologyMarker());
-
-  const edgeLayer = svgElement("g", { "aria-hidden": "true" });
-  edges.forEach((edge, index) => {
-    const from = layout.positions.get(edge.from);
-    const to = layout.positions.get(edge.to);
-    edgeLayer.append(svgElement("path", {
-      class: "topology-edge",
-      d: topologyEdgePath(from, to, layout, index),
-      "marker-end": "url(#topology-arrow)",
-    }));
-  });
-  svg.append(edgeLayer);
-
-  for (const node of nodes) {
-    const position = layout.positions.get(node.id);
-    const group = svgElement("g", {
-      class: `topology-node ${node.kind.replace(/[^a-z0-9_-]/gi, "-")}`,
-      transform: `translate(${position.x} ${position.y})`,
-    });
-    const nodeTitle = svgElement("title");
-    nodeTitle.textContent = topologyNodeTitle(node);
-    group.append(nodeTitle, svgElement("rect", {
-      width: layout.nodeWidth,
-      height: layout.nodeHeight,
-      rx: 6,
-    }));
-    const kind = svgElement("text", { class: "node-kind", x: 12, y: 18 });
-    kind.textContent = node.kind.toUpperCase();
-    const name = svgElement("text", { class: "node-name", x: 12, y: 39 });
-    name.textContent = truncateTopologyText(node.name, 19);
-    const detail = svgElement("text", { class: "node-detail", x: 12, y: 57 });
-    detail.textContent = topologyNodeDetail(node);
-    group.append(kind, name, detail);
-    svg.append(group);
-  }
-
-  topologyCanvas.replaceChildren(svg);
-  const nodeCount = nodes.length;
-  const callCount = edges.length;
-  topologySummary.textContent = `${nodeCount} ${nodeCount === 1 ? "node" : "nodes"} · ${callCount} ${callCount === 1 ? "call" : "calls"}`;
   setGlass("out");
 }
 
@@ -330,8 +261,11 @@ function renderTopology(topology) {
 // a note saying what it is for.
 function emptyTopology() {
   emptyWhenBack = false;
-  topologyCanvas.replaceChildren();
-  topologySummary.textContent = "Run a program that defines services to see how they call each other.";
+  topologyMap?.remove();
+  topologyMap = null;
+  topologyGlass.style.removeProperty("--map-width");
+  topologySummary.hidden = false;
+  topologySummary.textContent = "Run a program that declares services, entities, views or streams to see how they connect.";
 }
 function clearTopology() {
   setGlass("peek");
@@ -341,165 +275,6 @@ function clearTopology() {
 topologyGlass.addEventListener("transitionend", (event) => {
   if (event.target === topologyGlass && emptyWhenBack && topologyGlass.dataset.state === "peek") emptyTopology();
 });
-
-function topologyLocatorKey(locator) {
-  return `${locator.publication}\u0000${locator.module}\u0000${locator.unit}`;
-}
-
-// Lays the graph out from the top down, which suits the tall, narrow
-// sheet of glass: the entry, or the nodes nothing calls, in the first
-// row, and every other node one row below the first node found to call it.
-// The nodes of a row are centred across the widest row. A call to a node in
-// an earlier row is routed up the left margin, which widens the drawing,
-// and a node calling itself loops out of and back into the right end of its
-// top edge, which needs room above the first row.
-function layoutTopology(nodes, edges) {
-  const nodeWidth = 176;
-  const nodeHeight = 68;
-  const columnGap = 28;
-  const rowGap = 40;
-  const padding = 16;
-  const incoming = new Map(nodes.map((node) => [node.id, 0]));
-  const outgoing = new Map(nodes.map((node) => [node.id, []]));
-  for (const edge of edges) {
-    incoming.set(edge.to, (incoming.get(edge.to) || 0) + 1);
-    outgoing.get(edge.from).push(edge.to);
-  }
-
-  const entry = nodes.find((node) => node.kind === "entry");
-  let roots = entry ? [entry.id] : nodes.filter((node) => incoming.get(node.id) === 0).map((node) => node.id);
-  if (roots.length === 0 && nodes.length > 0) roots = [nodes[0].id];
-  const depth = new Map(roots.map((id) => [id, 0]));
-  const queue = [...roots];
-  for (let index = 0; index < queue.length; index += 1) {
-    const from = queue[index];
-    for (const to of outgoing.get(from)) {
-      if (depth.has(to)) continue;
-      depth.set(to, depth.get(from) + 1);
-      queue.push(to);
-    }
-  }
-  let maxDepth = Math.max(0, ...depth.values());
-  for (const node of nodes) {
-    if (!depth.has(node.id)) depth.set(node.id, maxDepth + 1);
-  }
-  maxDepth = Math.max(0, ...depth.values());
-
-  const layers = Array.from({ length: maxDepth + 1 }, () => []);
-  for (const node of nodes) layers[depth.get(node.id)].push(node);
-  const columns = Math.max(1, ...layers.map((layer) => layer.length));
-  const graphWidth = columns * nodeWidth + (columns - 1) * columnGap;
-  const left = edges.some((edge) => depth.get(edge.to) < depth.get(edge.from)) ? 40 : 0;
-  const top = edges.some((edge) => edge.to === edge.from) ? 24 : 0;
-  const width = padding * 2 + left + graphWidth;
-  const height = padding * 2 + top + layers.length * nodeHeight + (layers.length - 1) * rowGap;
-  const positions = new Map();
-  layers.forEach((layer, row) => {
-    const layerWidth = layer.length * nodeWidth + Math.max(0, layer.length - 1) * columnGap;
-    const startX = padding + left + (graphWidth - layerWidth) / 2;
-    layer.forEach((node, column) => positions.set(node.id, {
-      x: startX + column * (nodeWidth + columnGap),
-      y: padding + top + row * (nodeHeight + rowGap),
-      depth: row,
-      column,
-    }));
-  });
-  return { width, height, positions, nodeWidth, nodeHeight, padding };
-}
-
-function topologyEdgePath(from, to, layout, index) {
-  const w = layout.nodeWidth;
-  const h = layout.nodeHeight;
-  const fromCentreX = from.x + w / 2;
-  const toCentreX = to.x + w / 2;
-  const fromMiddleY = from.y + h / 2;
-  const toMiddleY = to.y + h / 2;
-
-  if (from.x === to.x && from.y === to.y) {
-    const startX = from.x + w - 44;
-    const endX = from.x + w - 14;
-    const loopY = from.y - 26;
-    return `M ${startX} ${from.y} C ${startX} ${loopY}, ${endX} ${loopY}, ${endX} ${from.y}`;
-  }
-
-  // Down to a later row: from the caller's bottom edge to the callee's top.
-  if (to.depth > from.depth) {
-    const startY = from.y + h;
-    const middle = (startY + to.y) / 2;
-    return `M ${fromCentreX} ${startY} C ${fromCentreX} ${middle}, ${toCentreX} ${middle}, ${toCentreX} ${to.y}`;
-  }
-
-  // Within a row: side to side between neighbours, a little above the
-  // middle going right and below it going left, so that calls both ways
-  // between two nodes do not overlap; between nodes further apart, under
-  // the nodes between them.
-  if (to.depth === from.depth) {
-    const rightwards = to.x > from.x;
-    if (Math.abs(to.column - from.column) === 1) {
-      const y = fromMiddleY + (rightwards ? -9 : 9);
-      const startX = rightwards ? from.x + w : from.x;
-      const endX = rightwards ? to.x : to.x + w;
-      return `M ${startX} ${y} L ${endX} ${y}`;
-    }
-    const startY = from.y + h;
-    const below = startY + 26 + (index % 3) * 6;
-    return `M ${fromCentreX} ${startY} C ${fromCentreX} ${below}, ${toCentreX} ${below}, ${toCentreX} ${to.y + h}`;
-  }
-
-  // Up to an earlier row: out of the caller's left side, up the left
-  // margin and into the callee's left side.
-  const routeX = layout.padding + 8 - (index % 3) * 4;
-  return `M ${from.x} ${fromMiddleY} C ${routeX} ${fromMiddleY}, ${routeX} ${toMiddleY}, ${to.x} ${toMiddleY}`;
-}
-
-function topologyMarker() {
-  const defs = svgElement("defs");
-  const marker = svgElement("marker", {
-    id: "topology-arrow",
-    markerWidth: 10,
-    markerHeight: 10,
-    refX: 8,
-    refY: 5,
-    viewBox: "0 0 10 10",
-    orient: "auto",
-    markerUnits: "userSpaceOnUse",
-  });
-  marker.append(svgElement("path", { class: "topology-arrow", d: "M 1 1 L 8 5 L 1 9" }));
-  defs.append(marker);
-  return defs;
-}
-
-function topologyNodeTitle(node) {
-  if (node.kind === "entry") return "main — program entry";
-  const locator = [node.locator.publication, node.locator.module, node.locator.unit].filter(Boolean).join("/");
-  const methods = node.methods.length ? `; methods: ${node.methods.join(", ")}` : "; no methods";
-  return `${node.kind} ${locator}${methods}`;
-}
-
-function topologyNodeDetail(node) {
-  if (node.kind === "entry") return "program entry";
-  if (node.methods.length === 0) return "no methods";
-  return truncateTopologyText(node.methods.join(" · "), 25);
-}
-
-function topologyDescription(nodes, edges) {
-  if (edges.length === 0) return `${nodes.length} logical program nodes with no calls between them.`;
-  const names = new Map(nodes.map((node) => [node.id, node.name]));
-  const calls = edges.map((edge) => `${names.get(edge.from)} calls ${names.get(edge.to)}`);
-  return `${nodes.length} logical program nodes. ${calls.join(". ")}.`;
-}
-
-function truncateTopologyText(value, length) {
-  return value.length <= length ? value : `${value.slice(0, length - 1)}…`;
-}
-
-function svgElement(name, attributes = {}) {
-  const element = document.createElementNS("http://www.w3.org/2000/svg", name);
-  for (const [attribute, value] of Object.entries(attributes)) {
-    element.setAttribute(attribute, String(value));
-  }
-  return element;
-}
 
 function renderDiagnostics(items) {
   diagnostics.hidden = items.length === 0;
@@ -588,12 +363,34 @@ function showServiceError(message) {
   outcome.textContent = "Service unavailable";
   outputScreen.dataset.state = "failed";
   terminal.textContent = message;
+  typeOutput();
+}
+
+// Types the diagnostics and then the output on the screen, as a terminal does
+// (see static/assets/teletype.js).
+function typeOutput() {
+  window.ritchieTeletype.type(outputText, [...diagnostics.children, terminal]);
+}
+
+// Returns the output to its state before the first run, for another program.
+// The response to a run that is still pending will be dropped.
+function resetOutput() {
+  latestRun += 1;
+  setPending(false);
+  clearRun();
+  delete outputScreen.dataset.state;
+  outcome.textContent = "Ready";
+  const placeholder = document.createElement("span");
+  placeholder.className = "muted";
+  placeholder.textContent = "Output will appear here.";
+  terminal.append(placeholder);
 }
 
 // Clears what the last run showed: its diagnostics and their marks in the
 // editor, its output, its duration and compiler revision, and its
 // topology.
 function clearRun() {
+  window.ritchieTeletype.stop(outputText);
   diagnostics.hidden = true;
   diagnostics.replaceChildren();
   markErrors([]);

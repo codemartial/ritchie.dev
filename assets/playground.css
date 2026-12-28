@@ -1,33 +1,5 @@
-/* The introduction is on a pane of frosted glass like the other pages'
-   heroes (see "The writing on each textured hero" in site.css), with less
-   padding: the tape label above, and the title with the description to its
-   right, on wide windows. */
-.playground-intro {
-  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1rem, 2vw, 1.5rem);
-}
-
-.playground-intro > .shell {
-  padding: 1.25rem clamp(1.5rem, 3vw, 2.25rem) 1.5rem;
-}
-
-.playground-intro .eyebrow {
-  margin-bottom: 0.75rem;
-}
-
-.playground-intro h1 {
-  margin: 0;
-  font-size: clamp(2.6rem, 5vw, 4rem);
-  line-height: 1;
-}
-
-.playground-intro .lede {
-  margin: 0.75rem 0 0;
-  font-size: 1.1rem;
-}
-
-.playground-skill-link {
-  margin: 0.3rem 0 0;
-  color: var(--muted);
+.playground-main {
+  padding-top: min(var(--edge), 1.25rem);
 }
 
 /* The playground is one appliance: a code window (see "A code window is a
@@ -40,7 +12,7 @@
    topology is drawn on a sheet of glass that rests at the editor's right
    side and slides over the editor when a run finds services (see "The topology is drawn on a sheet of glass").
    The appliance is as wide as the page; on windows at least 900 pixels
-   wide (see the media query at the end) it also fills the window's
+   wide (see the media queries at the end) it also fills the window's
    height. */
 .playground {
   /* The width of the topology glass's grip, which the editor leaves room
@@ -121,11 +93,6 @@
   cursor: text;
 }
 
-.playground-code:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
 .playground-stack {
   --code-padding-inline: clamp(0.6rem, 2cqi, 1rem);
 
@@ -200,7 +167,7 @@
 /* The output screen: a short dark screen recessed into the bezel like the
    editor, dark in both themes and so with the faint glare of a dark screen.
    It shows the compiler's diagnostics and then what the program printed,
-   which scroll when there is more, above one line, under a faint rule,
+   which scroll when there is more, behind one line, under a faint rule,
    that describes the last run: its outcome, its duration and the
    compiler's revision, or "Ready" before the first run. The screen, its
    colours and its status line are shared with the code windows' output
@@ -216,11 +183,10 @@
 .playground-output-text {
   flex: 1;
   min-height: 0;
-  padding: 0.75rem 1rem 0.5rem;
+  padding: 0.75rem 1rem calc(0.5rem + var(--status-height));
 }
 
 .playground-status {
-  flex: none;
   padding: 0.3rem 1rem 0.45rem;
 }
 
@@ -316,7 +282,10 @@
   right: 0;
   bottom: 0;
   display: flex;
-  width: min(30rem, 100% - 2.5rem);
+  /* --map-width, set by app.js, is the width that a wide map needs at its
+     full size. The glass then takes up to 70% of the editor, or more where
+     the map would be too small to read. */
+  width: min(max(30rem, min(var(--map-width, 0px), max(70%, 0.72 * var(--map-width, 0px)))), 100% - 2.5rem);
   margin: 0;
   translate: calc(100% - var(--grip)) 0;
   background: var(--sheet);
@@ -416,83 +385,19 @@
   letter-spacing: 0.06em;
 }
 
-/* The drawing is scaled down, keeping its proportions, until it fits the
-   sheet's width and the height left below the counts. */
+/* The map (static/assets/atlas/) fills the sheet. It is scaled down to fit,
+   and scrolls when it would become too small to read. */
 .topology-canvas {
   flex: 1;
   min-height: 0;
-  padding: 0.75rem 1rem;
 }
 
-.topology-svg {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  color: var(--ink);
-}
-
-.topology-edge {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-linecap: round;
-  stroke-width: 1.5;
-}
-
-.topology-arrow {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.topology-node rect {
-  fill: var(--paper-raised);
-  stroke: var(--line-strong);
-  stroke-width: 1.4;
-}
-
-.topology-node.entry rect {
-  fill: var(--teal-soft);
-  stroke: var(--teal);
-}
-
-.topology-node.service rect {
-  fill: var(--service-fill);
-  stroke: var(--lavender);
-}
-
-.topology-node .node-kind,
-.topology-node .node-name,
-.topology-node .node-detail {
-  font-family: "Iosevka Term", ui-monospace, monospace;
-  font-weight: 400;
-}
-
-.topology-node .node-kind {
-  fill: var(--rust-dark);
-  font-size: 10px;
-  letter-spacing: 0.09em;
-}
-
-.topology-node .node-name {
-  fill: var(--ink);
-  font-size: 15px;
-}
-
-.topology-node .node-detail {
-  fill: var(--muted);
-  font-size: 11px;
-}
-
-/* Wide windows: the page fitted to the window. The page is a grid whose
-   second row, the playground, takes the height the introduction leaves
-   below the header, down to a minimum below which the page scrolls
-   instead; a grid's flexible row grows to fill the grid's minimum height,
-   which a flex item would not do, because the page's height is a minimum
-   and not a definite height. --header-h is the header's height, which
-   static/assets/calliper.js sets. Because the page's height is a minimum,
+/* Wide windows: the page fitted to the window. The page is a grid whose one
+   row, the playground, takes the height below the header, down to a
+   minimum below which the page scrolls instead; a grid's flexible row grows
+   to fill the grid's minimum height, which a flex item would not do, because the page's height is a minimum
+   and not a definite height. The header is 73 pixels
+   high in these windows, with its border. Because the page's height is a minimum,
    the grid sizes that row from the content's full height, which for a long
    program in the editor is far more than the window; so the playground has
    size containment, which makes its height count as its minimum height
@@ -500,29 +405,13 @@
 @media (min-width: 900px) {
   .playground-main {
     display: grid;
-    min-height: calc(100dvh - var(--header-h, 72px));
-    grid-template-rows: auto minmax(0, 1fr);
+    min-height: calc(100dvh - 73px);
+    grid-template-rows: minmax(0, 1fr);
     padding-bottom: 1.25rem;
   }
 
   .playground-shell {
     display: grid;
-  }
-
-  .playground-intro > .shell {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 0 clamp(1.5rem, 4vw, 3.5rem);
-  }
-
-  .playground-intro .eyebrow {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  .playground-intro .lede {
-    margin-top: 0;
   }
 
   .playground {
@@ -533,6 +422,23 @@
 
   .playground pre.playground-code {
     height: auto;
+  }
+}
+
+/* Desktop windows: the page is exactly as tall as the window and does not
+   scroll, so the footer is left out. In a shorter window the editor would be
+   too small, so there the page scrolls as described above. */
+@media screen and (min-width: 900px) and (min-height: 600px) {
+  html:has(.playground-page) {
+    overflow: hidden;
+  }
+
+  .playground-page .site-footer {
+    display: none;
+  }
+
+  .playground {
+    min-height: 0;
   }
 }
 

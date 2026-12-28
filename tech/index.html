@@ -14,17 +14,17 @@
   <meta property="og:title" content="Ritchie Technical Documents">
   <meta property="og:description" content="Technical documents for the Ritchie language and its distributed application model.">
   <meta property="og:url" content="https://ritchie.dev/tech/">
-  <meta property="og:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social-card.png">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/tech.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/tech.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta property="og:image:alt" content="How Ritchie works: services, entities, streams and views, each with its symbol in the language.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ritchie Technical Documents">
   <meta name="twitter:description" content="Technical documents for the Ritchie language and its distributed application model.">
-  <meta name="twitter:image" content="https://ritchie.dev/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ritchie — Distributed Application Programming Language">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/tech.png">
+  <meta name="twitter:image:alt" content="How Ritchie works: services, entities, streams and views, each with its symbol in the language.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f3edf5">
   <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
@@ -53,7 +53,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=7a0254c5eb80e4b1b66c">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -63,7 +63,7 @@
         <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="/preview/">Preview</a>
+        <a href="/tour/">Tour</a>
         <a href="/playground/">Playground</a>
         <a href="/tech/" aria-current="page">Technology</a>
         <a href="/downloads/">Downloads</a>
@@ -80,9 +80,10 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/calliper.js?h=22372c25bbfce226be8a"></script>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=6368bba769b49d780933" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
     <header class="page-hero">
@@ -93,34 +94,77 @@
       </div>
     </header>
 
-    <div class="shell rite-layout">
+    <div class="shell rite-layout list-layout">
       <article class="article rite-document">
         <ul class="news-list tech-list">
           <li>
-            <h2><a href="https://ritchie.dev/tech/ritchie-at-a-glance/">Ritchie at a Glance</a></h2>
-            <p class="document-meta">Tahir Hashmi · 19 November 2026</p>
-            <div class="tech-listing-copy"><p>The whole Ritchie language on one page: its syntax, types, errors, services, time and concurrency, each with a short program you can run. It is the same description the Ritchie Skill teaches coding agents.</p>
-</div>
-          </li>
-          <li>
+            <a class="list-image" href="https://ritchie.dev/rite/" tabindex="-1" aria-hidden="true"><img src="https://ritchie.dev/assets/social/list/rite.png?h=18a5370711cabf5d7694" width="880" height="460" alt="" loading="lazy"></a>
+            <div>
             <h2><a href="https://ritchie.dev/rite/">RITE — Reliable Interaction with Typed Endpoints</a></h2>
             <p class="document-meta">Tahir Hashmi · 20 October 2026</p>
             <div class="tech-listing-copy"><p>RITE is an architectural style and abstract machine for distributed applications. It combines established reliability techniques into one typed application model in which state ownership, invariant boundaries, and interaction behaviour are specified together.</p>
 </div>
+            </div>
           </li>
           <li>
+            <a class="list-image" href="https://ritchie.dev/tech/why-a-language/" tabindex="-1" aria-hidden="true"><img src="https://ritchie.dev/assets/social/list/framework.png?h=8d43c8c6b8b16bb0d394" width="880" height="460" alt="" loading="lazy"></a>
+            <div>
+            <h2><a href="https://ritchie.dev/tech/why-a-language/">Ritchie Cannot Be a Framework</a></h2>
+            <p class="document-meta">Tahir Hashmi · 28 December 2026</p>
+            <p>Ritchie is a programming language that is designed for an abstract machine that can represent entire data centres and programs that span across them.</p>
+            </div>
+          </li>
+          <li>
+            <a class="list-image" href="https://ritchie.dev/tech/system-design-benchmark/" tabindex="-1" aria-hidden="true"><img src="https://ritchie.dev/assets/social/list/benchmark.png?h=f87c37dcf8fa803eb4ee" width="880" height="460" alt="" loading="lazy"></a>
+            <div>
+            <h2><a href="https://ritchie.dev/tech/system-design-benchmark/">Agentic System Design Benchmark with Ritchie</a></h2>
+            <p class="document-meta">Tahir Hashmi · 26 December 2026</p>
+            <p>Coding agents built five business systems in Ritchie, Rust and TypeScript through evolving requirements. Ritchie scored highest.</p>
+            </div>
+          </li>
+          <li>
+            <a class="list-image" href="https://ritchie.dev/tech/magic-of-automatic-concurrency/" tabindex="-1" aria-hidden="true"><img src="https://ritchie.dev/assets/social/list/concurrency.png?h=c98277d913f68ef1cd07" width="880" height="460" alt="" loading="lazy"></a>
+            <div>
             <h2><a href="https://ritchie.dev/tech/magic-of-automatic-concurrency/">Automatic Concurrency Without async/await</a></h2>
             <p class="document-meta">Tahir Hashmi · 18 November 2026</p>
             <p>This article traces evolving product requirements and how Ritchie copes with them compared to a mainstream language.</p>
+            </div>
           </li>
         </ul>
       </article>
     </div>
   </main>
 
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p><a href="/">About</a> · <a href="/preview/">Preview</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
       <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
     </div>
   </footer>
