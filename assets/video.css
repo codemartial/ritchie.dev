@@ -160,8 +160,14 @@
   margin: 0;
   color: var(--band-soft);
   font-size: 1.2rem;
-  grid-column: 1 / -1;
   line-height: 1.45;
+}
+
+/* The button to the first of the links is on the line below the video, under
+   the chapters, so that it shows without scrolling. A narrow window has no
+   button, because the links themselves come soon after the chapters. */
+.video-onward {
+  align-self: start;
 }
 
 .video-next {
@@ -218,6 +224,10 @@
   .video-chapters {
     order: 2;
     grid-auto-rows: auto;
+  }
+
+  .video-onward {
+    display: none;
   }
 
   .video-chapters button {
