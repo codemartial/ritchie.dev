@@ -1486,8 +1486,8 @@ h4 {
   line-height: 1.12;
 }
 
-/* Two headlines are beside a paragraph of six lines. While they are, they are
-   large enough to fill their half of the panel. */
+/* Two headlines are beside a paragraph of four to six lines. While they are,
+   they are large enough to fill their half of the panel. */
 @media (min-width: 981px) {
   .home :is(.section-plate, .section-pane) h2 {
     font-size: clamp(2.7rem, 5.7vw, 4.45rem);
@@ -1502,7 +1502,8 @@ h4 {
 }
 
 /* Text does not sit on the texture: a block of it has an opaque panel, or it
-   shares one glass pane with the diagram below it (see .section-pane). The panel
+   shares one glass pane or metal plate with the diagram below it (see
+   .section-pane and .section-plate). The panel
    casts the same shadow as the glass panes. The panels, panes and plates of a
    section are 1rem apart. */
 .section-head,
@@ -1522,7 +1523,7 @@ h4 {
   margin-bottom: 1rem;
 }
 
-.section-pane .section-head {
+:is(.section-pane, .section-plate) .section-head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
   padding: 0;
   border: 0;
@@ -1541,9 +1542,11 @@ h4 {
 
 /* A statement that is a hard, invariant fact is engraved on a plate of the
    code windows' sandblasted aluminium, held at its corners by the same Torx
-   screws. No other block of text on the home page is on such a plate. */
+   screws. No other block of text on the home page is on such a plate. The
+   diagram that shows the fact is engraved below it. */
 .section-plate {
-  border-color: var(--metal-edge);
+  padding: var(--pane-pad) var(--pane-pad-inline);
+  border: 1px solid var(--metal-edge);
   border-radius: 4px;
   background:
     var(--torx-a) left 6px top 6px / 10px no-repeat,
@@ -1816,14 +1819,22 @@ h4 {
   }
 }
 
-/* The diagram is on the pane that it shares with the text above it. */
-.home .section-pane .wide-diagram {
+/* The diagram is on the pane or the plate that it shares with the text above it. */
+.home :is(.section-pane, .section-plate) .wide-diagram {
   padding: 0;
   border: 0;
   background: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: none;
+}
+
+/* The topology diagram has blank margins, 14% of its height above and 18%
+   below, which the plate's own spacing replaces in part. Its lines and boxes
+   have the same engraved edge as the text. */
+.home .section-plate .wide-diagram {
+  margin-block: -2.5% -3.5%;
+  filter: drop-shadow(var(--metal-engrave));
 }
 
 .growth svg {

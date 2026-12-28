@@ -65,7 +65,7 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=b66a8088058a7ec9debb">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=318b7ba7bf12b37ef93a">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
   <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
   <script src="https://ritchie.dev/assets/run-key.js?h=35d76e8f660874e9d847" defer></script>
@@ -223,17 +223,19 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 </section>
 <section class="section section-plain">
 <div class="shell">
-<div class="section-head section-plate">
+<div class="section-plate">
+<div class="section-head">
 <h2>The code is the architecture.</h2>
-<p>This is the program above, drawn from its source code. Each box is a unit of a distributed system: a service, a stored entity, a stream or a view. Each line is an interaction between units, solid for a call or a query and dashed for an event. In most stacks this picture lives on a whiteboard and drifts away from the code. In Ritchie it is generated from the program, and the compiler checks it on every build.</p>
+<p>This is the program above, drawn from its source code. Each box is a unit of a distributed system: a service, a stored entity, a stream or a view. Each line is an interaction between units, solid for a call or a query and dashed for an event. The compiler creates this topology, so the infrastructure that a program needs can be derived from its source code. We call this Infrastructure Inference.</p>
 </div>
 <figure class="wide-diagram">
 <picture><source media="(prefers-color-scheme: dark)" srcset="/assets/greetings-atlas-dark.svg" /><img src="/assets/greetings-atlas-light.svg" width="852" height="318" alt="The endpoint hello of @Service and the query %View.userStats both use the entity $User. $User publishes Joined to the stream Events, which delivers it to the consumer of @Service." loading="lazy" /></picture>
 </figure>
+</div>
 <div class="sketch-pair">
 <article class="sketch-panel sketch-domain">
 <h3>Stay closer to your domain.</h3>
-<p>Ritchie's semantics are rooted in Domain Driven Design. A module is a bounded context, an entity guards its invariants and a stream carries domain events. The words in your code are the words your business uses.</p>
+<p>Ritchie's semantics are rooted in Domain Driven Design. A module is a bounded context, entities have invariant guards, and domain events are first-class constructs. There is simply more domain logic per kB of code in Ritchie.</p>
 <p><a href="/tour/#domain-driven-design">See how DDD maps to Ritchie</a></p>
 <p><a href="/video/pathlab/">Watch a laboratory designed in Ritchie</a></p>
 </article>
@@ -305,7 +307,7 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <p class="eyebrow">In the design review</p>
 <div>
 <h2>Use it as a design language</h2>
-<p>Write the next system's services, records and events in Ritchie before anyone picks a stack. The design compiles, runs and draws its own diagram, so the review discusses a working model. Build the real thing in whatever your company already uses.</p>
+<p>Write your next system's services, entities and events in Ritchie. The design compiles, runs and draws its own diagram, so the review discusses a working model. Build the real thing in whatever your company already uses.</p>
 </div>
 <a href="/tour/#domain-driven-design">Design with Ritchie</a>
 </article>
@@ -318,10 +320,10 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <a href="/skill/">Teach your agent Ritchie</a>
 </article>
 <article class="path-card">
-<p class="eyebrow">In a quiet corner</p>
+<p class="eyebrow">In the next refactor</p>
 <div>
-<h2>Ship one internal tool</h2>
-<p>Pick the approval queue that still lives in a spreadsheet. Ritchie runs it as one process that keeps its data in one file and serves its operations over HTTP. There is no cluster to request and no database to provision.</p>
+<h2>Modularise that monolith</h2>
+<p>Take the part that everyone is afraid to change and rebuild it as a Ritchie module. It owns its data, and the monolith reaches it only through the operations you publish via Service APIs.</p>
 </div>
 <a href="/downloads/releases/">Install the compiler</a>
 </article>
@@ -329,7 +331,7 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <p class="eyebrow">In a side project</p>
 <div>
 <h2>Keep the vibe. Gain the guarantees.</h2>
-<p>You describe the result and your agent writes the code. In Ritchie that code goes further, because saved records, transactions and ordered events are what the agent gets by default, and the compiler sends its mistakes back to it before they reach your users.</p>
+<p>You describe the result and your agent writes the code. In Ritchie that code goes further, because saved records, transactions and ordered events are what the agent gets by default, and the compiler steers it towards better design.</p>
 </div>
 <a href="/playground/">Open the Playground</a>
 </article>
