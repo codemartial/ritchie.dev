@@ -6,7 +6,14 @@
     <description>Ritchie — distributed computing by default</description>
     <language>en-GB</language>
     <atom:link href="https://ritchie.dev/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Ritchie Explorer Is Here</title>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://ritchie.dev/news/ritchie-explorer-is-here/</link>
+      <guid isPermaLink="true">https://ritchie.dev/news/ritchie-explorer-is-here/</guid>
+      <description>Ritchie Explorer draws a map of your program from its source code. It is available for macOS, Linux and Windows.</description>
+    </item>
     <item>
       <title>Ritchie is Feature Complete</title>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
