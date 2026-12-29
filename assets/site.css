@@ -2278,8 +2278,6 @@ h4 {
 }
 
 @media (max-width: 640px) {
-  .wide-diagram-scroll img[width="1000"],
-  .wide-diagram-scroll img[width="1116"],
   .wide-diagram-scroll img[width="1860"] {
     min-width: 700px;
   }
