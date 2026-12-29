@@ -14,6 +14,7 @@ Ritchie is in early development, and today a program runs as one modular monolit
 - [A Tour of Ritchie](https://ritchie.dev/tour/): A tour of the Ritchie programming language for experienced programmers: see what's new, what's familiar and how to leverage Ritchie.
 - [Ritchie Skill](https://ritchie.dev/skill/): Download the Ritchie Agent Skill and install it in your coding harness to write, run, explain and learn Ritchie.
 - [Ritchie Releases](https://ritchie.dev/downloads/releases/): Install the Ritchie compiler with one command, or download a pre-built archive for macOS, Linux or Windows.
+- [Ritchie Explorer](https://ritchie.dev/downloads/explorer/): Download Ritchie Explorer, which draws a map of a Ritchie program from its source code, for macOS, Linux or Windows. The command `rcatlas --json` writes the model of a program to standard output.
 - [Try Ritchie](https://ritchie.dev/playground/): Write and run a single-file Ritchie program in the browser playground.
 
 ## Concepts

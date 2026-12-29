@@ -1489,7 +1489,7 @@ h4 {
 /* Two headlines are beside a paragraph of four to six lines. While they are,
    they are large enough to fill their half of the panel. */
 @media (min-width: 981px) {
-  .home :is(.section-plate, .section-pane) h2 {
+  .home .section-pane h2 {
     font-size: clamp(2.7rem, 5.7vw, 4.45rem);
     letter-spacing: -0.018em;
     line-height: 0.98;
@@ -1502,10 +1502,9 @@ h4 {
 }
 
 /* Text does not sit on the texture: a block of it has an opaque panel, or it
-   shares one glass pane or metal plate with the diagram below it (see
-   .section-pane and .section-plate). The panel
-   casts the same shadow as the glass panes. The panels, panes and plates of a
-   section are 1rem apart. */
+   shares one glass pane with the diagram below it (see .section-pane). The panel
+   casts the same shadow as the glass panes. The panels and panes of a section
+   are 1rem apart. */
 .section-head,
 .effort-people,
 .effort-results,
@@ -1523,7 +1522,7 @@ h4 {
   margin-bottom: 1rem;
 }
 
-:is(.section-pane, .section-plate) .section-head {
+.section-pane .section-head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
   padding: 0;
   border: 0;
@@ -1538,26 +1537,6 @@ h4 {
 
 .effort-people p:last-child {
   margin-bottom: 0;
-}
-
-/* A statement that is a hard, invariant fact is engraved on a plate of the
-   code windows' sandblasted aluminium, held at its corners by the same Torx
-   screws. No other block of text on the home page is on such a plate. The
-   diagram that shows the fact is engraved below it. */
-.section-plate {
-  padding: var(--pane-pad) var(--pane-pad-inline);
-  border: 1px solid var(--metal-edge);
-  border-radius: 4px;
-  background:
-    var(--torx-a) left 6px top 6px / 10px no-repeat,
-    var(--torx-b) right 6px top 6px / 10px no-repeat,
-    var(--torx-c) left 6px bottom 6px / 10px no-repeat,
-    var(--torx-d) right 6px bottom 6px / 10px no-repeat,
-    var(--metal-grain) 0 0 / 64px 64px,
-    var(--metal-face);
-  box-shadow: var(--metal-bevel), var(--shadow-soft);
-  color: var(--metal-ink);
-  text-shadow: var(--metal-engrave);
 }
 
 .section-head p:last-child {
@@ -1803,7 +1782,6 @@ h4 {
   align-self: flex-start;
 }
 
-/* The home page's drawing of effort against growth. */
 /* A diagram on a glass pane shrinks with the pane and never scrolls. */
 .home .wide-diagram {
   margin: 0;
@@ -1812,15 +1790,15 @@ h4 {
 /* On a phone the topology diagram uses the pane's side padding too, and its
    own blank margins, 6% of its width at each side, reach past the pane. */
 @media (max-width: 640px) {
-  .home .wide-diagram img {
+  .home .topology svg {
     width: calc(100% + 3.5rem);
     max-width: none;
     margin-inline: -1.75rem;
   }
 }
 
-/* The diagram is on the pane or the plate that it shares with the text above it. */
-.home :is(.section-pane, .section-plate) .wide-diagram {
+/* The diagram is on the pane that it shares with the text above it. */
+.home .section-pane .wide-diagram {
   padding: 0;
   border: 0;
   background: none;
@@ -1830,13 +1808,179 @@ h4 {
 }
 
 /* The topology diagram has blank margins, 14% of its height above and 18%
-   below, which the plate's own spacing replaces in part. Its lines and boxes
-   have the same engraved edge as the text. */
-.home .section-plate .wide-diagram {
+   below, which the pane's own spacing replaces in part. */
+.home .section-pane .topology {
   margin-block: -2.5% -3.5%;
-  filter: drop-shadow(var(--metal-engrave));
 }
 
+/* The home page's drawing of the topology of greetings.ri. A kind of unit has
+   one colour, and a line has the colour of the kind that it leads to. */
+.topology {
+  --mint: #23795a;
+  --mint-fill: #f0f8f6;
+  --mint-rule: #8fb8ab;
+  --rose: #a83a5b;
+  --rose-fill: #fbf0f5;
+  --amber: #9a5b00;
+  --amber-fill: #fbf5eb;
+  --amber-line: #7d4a00;
+  --violet: #66519c;
+  --violet-fill: #f5f1fb;
+  --violet-line: #5a4593;
+  --label: #22233b;
+  --facts: #41435f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .topology {
+    --mint: #5fd3a4;
+    --mint-fill: #14241f;
+    --mint-rule: #3f7a6b;
+    --rose: #f08aa6;
+    --rose-fill: #271a22;
+    --amber: #f0b45a;
+    --amber-fill: #251f15;
+    --amber-line: #e0a94f;
+    --violet: #d4bfff;
+    --violet-fill: #201a2e;
+    --violet-line: #bba9ec;
+    --label: #dcdcd6;
+    --facts: #b9bdb8;
+  }
+}
+
+.topology svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.topology-service { --tone: var(--mint); --fill: var(--mint-fill); }
+.topology-view { --tone: var(--rose); --fill: var(--rose-fill); }
+.topology-entity { --tone: var(--amber); --fill: var(--amber-fill); --line-tone: var(--amber-line); }
+.topology-stream { --tone: var(--violet); --fill: var(--violet-fill); --line-tone: var(--violet-line); }
+
+.topology text {
+  fill: var(--label);
+  font: 400 16px "Iosevka Term", ui-monospace, monospace;
+}
+
+.topology .topology-title {
+  font-size: 20px;
+}
+
+.topology .topology-facts {
+  fill: var(--facts);
+  font-size: 14.5px;
+}
+
+.topology-box {
+  fill: var(--fill);
+}
+
+.topology-box.is-lit,
+.topology-row {
+  fill: color-mix(in srgb, var(--tone) 22%, var(--fill));
+}
+
+.topology-ring,
+.topology-row {
+  stroke: var(--tone);
+  stroke-width: 1.75;
+}
+
+.topology-ring,
+.topology-line,
+.topology-dot,
+.topology-halo {
+  fill: none;
+}
+
+.topology-rule {
+  stroke: var(--mint-rule);
+}
+
+.topology-underline {
+  stroke: var(--label);
+}
+
+.topology-line {
+  stroke: var(--line-tone);
+  stroke-width: 1.9;
+}
+
+.is-lit .topology-line {
+  stroke-width: 2.6;
+}
+
+.topology-events .topology-line {
+  stroke-dasharray: 6 4;
+}
+
+.topology-head {
+  fill: var(--line-tone);
+}
+
+/* Three dots on each line of the event. Each is a dash without a length, whose
+   round caps make a circle, on a path whose length counts as 3. */
+.topology-dot,
+.topology-halo {
+  stroke: var(--label);
+  stroke-dasharray: 0.001 0.999;
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.topology-halo {
+  stroke: var(--tone);
+  stroke-opacity: 0.35;
+  stroke-width: 9;
+}
+
+/* The opacity of a part in each of the three states. A part whose class starts
+   with "on" is present only in the named state, and a part whose class starts
+   with "dim" recedes in it. Without an animation the drawing is in the first. */
+.topology :is([class*="on-"], [class*="dim-"]) {
+  opacity: var(--rest);
+}
+
+.topology [class*="on-"] { --rest: 0; --on-hello: 0; --on-event: 0; }
+.topology [class*="dim-"] { --rest: 1; --on-hello: 1; --on-event: 1; --dim: 0.25; }
+.topology .is-row { --dim: 0.4; }
+.topology .is-box { --dim: 0.38; }
+.topology :is(.on-hello, .on-both) { --on-hello: 1; }
+.topology :is(.on-event, .on-both) { --on-event: 1; }
+.topology :is(.dim-hello, .dim-both) { --on-hello: var(--dim); }
+.topology :is(.dim-event, .dim-both) { --on-event: var(--dim); }
+
+/* Each state is one third of the animation and ends with the change to the next. */
+@keyframes topology-states {
+  0%, 28.7% { opacity: var(--rest); }
+  33.3%, 62% { opacity: var(--on-hello); }
+  66.7%, 95.3% { opacity: var(--on-event); }
+  100% { opacity: var(--rest); }
+}
+
+/* The dots have the speed that they have in rcatlas. */
+@keyframes topology-dots {
+  0%, 62% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: var(--travel); }
+}
+
+.topology .is-short { --travel: -3.8px; }
+.topology .is-long { --travel: -0.6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topology :is([class*="on-"], [class*="dim-"]) {
+    animation: topology-states 3s linear infinite;
+  }
+
+  .topology :is(.topology-dot, .topology-halo) {
+    animation: topology-dots 3s linear infinite;
+  }
+}
+
+/* The home page's drawing of effort against growth. */
 .growth svg {
   display: block;
   width: 100%;
@@ -2127,7 +2271,15 @@ h4 {
   margin: 0 auto;
 }
 
+/* A capture of the explorer has a background of its own, so it has an edge. */
+.wide-diagram img.is-capture {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
 @media (max-width: 640px) {
+  .wide-diagram-scroll img[width="1000"],
+  .wide-diagram-scroll img[width="1116"],
   .wide-diagram-scroll img[width="1860"] {
     min-width: 700px;
   }

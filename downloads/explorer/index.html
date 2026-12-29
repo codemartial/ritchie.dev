@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritchie Explorer — See Your Program as a Diagram</title>
+  <meta name="description" content="Download Ritchie Explorer, which draws a map of a Ritchie program from its source code, for macOS, Linux or Windows.">
+  <link rel="canonical" href="https://ritchie.dev/downloads/explorer/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritchie">
+  <meta property="og:title" content="Ritchie Explorer">
+  <meta property="og:description" content="See the modules of a Ritchie program, follow its events and browse its code in context.">
+  <meta property="og:url" content="https://ritchie.dev/downloads/explorer/">
+  <meta property="og:image" content="https://ritchie.dev/assets/social/explorer.png">
+  <meta property="og:image:secure_url" content="https://ritchie.dev/assets/social/explorer.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Ritchie Explorer. A map shows a service, an entity and a stream, with the path of an event highlighted.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ritchie Explorer">
+  <meta name="twitter:description" content="See the modules of a Ritchie program, follow its events and browse its code in context.">
+  <meta name="twitter:image" content="https://ritchie.dev/assets/social/explorer.png">
+  <meta name="twitter:image:alt" content="Ritchie Explorer. A map shows a service, an entity and a stream, with the path of an event highlighted.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3edf5">
+  <meta name="theme-color" content="#1f2430" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ritchie.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Downloads",
+        "item": "https://ritchie.dev/downloads/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ritchie Explorer",
+        "item": "https://ritchie.dev/downloads/explorer/"
+      }
+    ]
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Ritchie" href="/rss.xml">
+  <link rel="preload" href="/fonts/barlow-condensed-v13-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=6c2d76b4a3c465b444f5">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Ritchie home">
+        <span class="brand-image"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Ritchie.3.svg" /><img src="/assets/Ritchie.1.svg" alt="" style="width: 100%; aspect-ratio: 1373 / 510" /></picture></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/tour/">Tour</a>
+        <a href="/playground/">Playground</a>
+        <a href="/tech/">Technology</a>
+        <a href="/downloads/" aria-current="page">Downloads</a>
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </nav>
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
+      </button>
+    </div>
+  </header><div id="share-qr" class="share-qr" popover>
+    <img src="https://ritchie.dev/assets/ritchie-qr.svg?h=28008a75226e97626912" width="264" height="264" alt="QR code for https://ritchie.dev/" loading="lazy">
+    <p>ritchie.dev</p>
+    <p class="share-qr-hint">Tap to close</p>
+  </div>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
+
+  <main id="content">
+    <header class="page-hero">
+      <div class="shell">
+        <p class="eyebrow">Downloads</p>
+        <h1>Ritchie Explorer</h1>
+        <p class="lede">A map of your Ritchie program, drawn from its source code.</p>
+        <nav class="section-links" aria-label="Related pages">
+          <a href="/skill/">Ritchie Skill</a>
+          <a href="/downloads/releases/">Ritchie Compiler</a>
+          <a href="/downloads/explorer/" aria-current="page">Ritchie Explorer</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="shell doc-layout">
+      <aside class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+
+        <ol>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#what-it-shows">What It Shows</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#usage">Usage</a></li>
+          <li><a href="#licence">Licence</a></li>
+        </ol>
+
+      </aside>
+
+      <article class="article">
+<h2 id="download">Download</h2>
+<p class="hero-actions"><a class="button" href="https://github.com/codemartial/ritchie-explorer/releases/latest">Download Ritchie Explorer</a></p>
+<h2 id="what-it-shows">What It Shows</h2>
+<figure class="wide-diagram">
+<div class="wide-diagram-scroll" tabindex="0" role="region" aria-label="Map of the orderflow program">
+<picture><source media="(prefers-color-scheme: dark)" srcset="/tour/orderflow-atlas-dark.svg" /><img src="/tour/orderflow-atlas-light.svg" width="1234" height="1068" alt="Five modules: orders, inventory, billing, shipping and fulfilment. Solid arrows show the calls between them, and dashed arrows show the events." loading="lazy" /></picture>
+</div>
+<figcaption>The map of <a href="https://github.com/codemartial/ritchie/tree/main/docs/examples/orderflow">orderflow</a>, an order fulfilment program.</figcaption>
+</figure>
+<p>Each card is a module. A solid line is a call or another use, and a dashed line is an event on its way to the service that consumes it.</p>
+<ul>
+<li>Point at a line to see everything that takes part in that call or event.</li>
+<li>Click a module to zoom into it.</li>
+<li>Open the source code of any method from the map.</li>
+<li>Save the map as an SVG file with <strong>Export to SVG</strong>.</li>
+</ul>
+<p>The explorer reads the source code each time you load the page, so the map matches the current code.</p>
+<h2 id="install">Install</h2>
+<p>Unpack the archive and copy the programs in its <code>bin</code> folder to a folder on your <code>PATH</code>.</p>
+<h2 id="usage">Usage</h2>
+<p>The command is <code>rcatlas</code>. Start it with a folder that contains Ritchie programs:</p>
+<figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Shell</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
+
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #4078F2;">rcatlas</span><span style="color: #986801;"> --open</span><span style="color: #50A14F;"> /path/to/programs</span></span></code></pre>
+
+</figure>
+<p>It lists every program below that folder and opens the list in your browser. The page is available only on your own computer, at <code>http://127.0.0.1:7826/</code>. Press Ctrl+C to stop the server.</p>
+<p>You can also write a program's map to a single HTML file, which works without the server:</p>
+<figure class="code-window">
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Shell</span>
+<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+</figcaption>
+
+<pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #4078F2;">rcatlas</span><span style="color: #986801;"> --html=orderflow.html</span><span style="color: #50A14F;"> orderflow.ritchie.toml</span></span></code></pre>
+
+</figure>
+<p>The <strong>Help</strong> button on every page explains the map and the other options.</p>
+<h2 id="licence">Licence</h2>
+<p>Ritchie Explorer is licensed under the <a href="https://github.com/codemartial/ritchie-explorer/blob/main/LICENSE">Functional Source License, Version 1.1, ALv2 Future License</a>. The fonts and libraries that it uses have their own licences, which are included in each archive. The source code is in the <a href="https://github.com/codemartial/ritchie-explorer">ritchie-explorer repository</a>.</p>
+
+      </article>
+    </div>
+  </main>
+  <script src="https://ritchie.dev/assets/toc.js?h=a0cbc6798dcf86907ad2" defer></script>
+
+  <script>
+(() => {
+  const pane = document.querySelector(".hero-grid > div:first-child, .page-hero > .shell");
+  if (!pane) return;
+  const fit = () => {
+    pane.style.gridTemplateColumns = "";
+    const left = pane.firstElementChild.offsetLeft;
+    const start = pane.getBoundingClientRect().left + pane.clientLeft + left;
+    let end = start;
+    const range = document.createRange();
+    for (const child of pane.children) {
+      range.selectNodeContents(child);
+      for (const box of range.getClientRects()) end = Math.max(end, box.right);
+    }
+    pane.style.gridTemplateColumns = `minmax(0, ${Math.ceil(end - start) + 1}px)`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) {
+      width = innerWidth;
+      fit();
+    }
+  });
+})();
+  </script>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><a href="/">About</a> · <a href="/tour/">Tour</a> · <a href="/playground/">Playground</a> · <a href="/tech/">Tech</a> · <a href="/downloads/">Downloads</a> · <a href="https://github.com/codemartial/ritchie">GitHub</a></p>
+      <small>Ritchie — Distributed Application Programming Language. © 2026 <a href="https://tahirhashmi.com">Tahir Hashmi</a>. queries@ritchie.dev</small>
+    </div>
+  </footer>
+</body>
+</html>
