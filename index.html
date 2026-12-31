@@ -65,10 +65,11 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=1267d135fa58335420dc">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e500d6343a52632ea152">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
   <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
   <script src="https://ritchie.dev/assets/run-key.js?h=35d76e8f660874e9d847" defer></script>
+  <script src="https://ritchie.dev/assets/share-code.js?h=565e1a9e95503c07fa41" defer></script>
   <script src="https://ritchie.dev/assets/code-notes.js?h=89c97c369e4e14927eaa" defer></script>
 </head>
 <body>
@@ -83,11 +84,11 @@
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
-        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
-      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev">
         <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
       </button>
     </div>
@@ -96,9 +97,9 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=89346abe298a8bd02075" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev" data-exclude-hash="true"></script>
   <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
 <main id="content" class="home">
@@ -116,9 +117,7 @@
 </div>
 </div>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">greetings.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">greetings.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="greetings.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">$User</span><span>.</span><span style="color: #4078F2;">register</span><span>(</span><span style="color: #C18401;">String</span><span> name, </span><span style="color: #C18401;">Email</span><span> email) -&gt;</span><span style="color: #C18401;"> $User</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  $User</span><span> u =</span><span style="color: #A626A4;"> create</span><span style="color: #C18401;"> $User</span><span> { name, email }</span></span>
@@ -140,7 +139,7 @@
 <span class="giallo-l"><span>  group by u.name</span></span>
 <span class="giallo-l"><span>  select { name: u.name, total: </span><span style="color: #4078F2;">count</span><span>(u) }</span></span>
 <span class="giallo-l"><span>  sort total desc</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure><ul class="code-notes visually-hidden" data-for="greetings.ri" aria-label="What the keywords of greetings.ri mean">
 <li data-term="$User"><code>$User</code> An entity: each user has a durable identity and stored state. It has a <code>name</code> and a unique <code>email</code>.</li>
@@ -226,7 +225,7 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <div class="section-pane">
 <div class="section-head">
 <h2>The code is the architecture.</h2>
-<p>Wish you could see your entire business in one diagram, accurate to the latest deployment? Ritchie makes that happen! Use <a href="/tour/#ritchie-explorer">Ritchie Explorer</a> to navigate through the design of your application at multiple levels of detail. Understand module coupling and interactions, follow event flows, understand dependencies, and browse the code in context.</p>
+<p><span class="wide-only">Wish you could see your entire business in one diagram, accurate to the latest deployment? Ritchie makes that happen! </span>Use <a href="/tour/#ritchie-explorer">Ritchie Explorer</a> to navigate through the design of your application at multiple levels of detail. Understand module coupling and interactions, follow event flows, locate dependencies, and browse the code in context.</p>
 </div>
 <!-- The topology of greetings.ri as rcatlas draws it, in three states of one second each: without a pointer, with the pointer on hello, and with the pointer on the line of the Joined event. site.css animates it and gives it the colours of the theme. -->
 <figure class="wide-diagram topology">
@@ -275,14 +274,13 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 </div>
 <div class="sketch-pair">
 <article class="sketch-panel sketch-domain">
-<h3>Stay closer to your domain.</h3>
-<p>Ritchie's semantics are rooted in Domain Driven Design. A module is a bounded context, entities have invariant guards, and domain events are first-class constructs. There is simply more domain logic per kB of code in Ritchie.</p>
-<p><a href="/tour/#domain-driven-design">See how DDD maps to Ritchie</a></p>
-<p><a href="/video/pathlab/">Watch a laboratory designed in Ritchie</a></p>
+<h3>Domain Driven Design without friction.</h3>
+<p>Ritchie's semantics are rooted in Domain Driven Design.<span class="wide-only"> A module is a bounded context, entities have invariant guards, and domain events are first-class constructs.</span> There's simply more domain logic per kB of code.</p>
+<p><a href="/tour/#domain-driven-design">DDD Mapping</a> <span aria-hidden="true">|</span> <a href="/video/pathlab/">Watch System Design with Ritchie</a></p>
 </article>
 <article class="sketch-panel sketch-machine">
 <h3>The runtime is a distributed machine.</h3>
-<p>Ritchie is built on an abstract machine designed from decades of expertise and proven techniques in large scale operations. Your program is distributed by design, even when it runs as one process.</p>
+<p>Ritchie is built on an abstract machine designed from decades of expertise and proven techniques in large scale operations.<span class="wide-only"> Your program is distributed by design, even when it runs as one process.</span></p>
 <a href="/rite/">Read the RITE specification</a>
 </article>
 </div>
@@ -293,12 +291,11 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <div class="section-pane">
 <div class="section-head">
 <h2>Zero code changes as you grow.</h2>
-<p>Ritchie source code describes business concepts like orders, payments and customers. It does not mention connection strings, serialisation protocols or rate-limiters. So the same code carries you from a monolith to a cluster, from one developer to many teams and from one infrastructure provider to the next, and it stays the same when we upgrade the technology stack beneath it.</p>
+<p>Ritchie<span class="wide-only"> source</span> code describes business concepts<span class="wide-only"> like orders, payments</span> and<span class="wide-only"> customers. It</span> does not mention connection strings, serialisation protocols<span class="wide-only"> or rate-limiters</span>, etc. So the same code carries you from a monolith to a cluster,<span class="wide-only"> from one developer to many teams and from one infrastructure provider to the next,</span> and it stays the same when we upgrade the technology stack beneath it.</p>
 </div>
 <!-- A conceptual drawing without measured values. Its colours come from site.css, so it follows the light and dark themes. -->
 <figure class="wide-diagram growth">
-<svg viewBox="0 0 1130 560" role="img" aria-labelledby="growth-title growth-desc">
-<title id="growth-title">Effort against growth, for Ritchie and for other languages</title>
+<svg viewBox="0 0 1130 560" role="img" aria-label="Effort against growth, for Ritchie and for other languages" aria-describedby="growth-desc">
 <desc id="growth-desc">With other languages, effort climbs steeply and spikes three times: a refactor when teams multiply, a port when scale increases and a migration when the infrastructure changes. With Ritchie, effort starts at the same level and rises gently, without spikes.</desc>
 <g class="growth-guides"><path d="M262 273V484" /><path d="M489 212V484" /><path d="M739 76V484" /></g>
 <g class="growth-axes"><path d="M70 484V24M62 38L70 22L78 38" /><path d="M70 484H1104M1090 476L1106 484L1090 492" /><path d="M262 477V491M489 477V491M739 477V491" /></g>
@@ -314,29 +311,27 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 </section>
 <section class="section section-plain">
 <div class="shell">
+<div class="section-pane">
 <div class="section-head">
+<div>
 <h2>More correctness for every hour and every token.</h2>
-<p>Correctness costs effort: someone has to write the transaction, the timeout and the error path, and someone else has to check them. In our benchmark, 12 of the 30 systems that Opus built in Rust and TypeScript never stored their data durably. Ritchie puts that work in the compiler, so it is always there for every program.</p>
+<p class="wide-only">Correctness costs effort. Someone has to write the integration mechanics correctly, and someone else has to check them. Ritchie puts that work in the compiler, so it is always there for every program.</p>
 </div>
-<div class="effort-grid">
-<div class="effort-people">
-<h3>For people</h3>
-<p>Calls run concurrently without <code>async</code>, and events commit together with the records they describe. The compiler checks which service may use which data and which errors a caller has to expect. Reviewers can spend their attention on the business rules, because those are most of what is left to read.</p>
-<h3>For agents</h3>
-<p>Coding agents built five business systems in three languages and then revised them through 27 changes of requirements. Sonnet writing Ritchie scored higher than Opus writing Rust or TypeScript, at less than half the cost.</p>
-<p><a href="/tech/system-design-benchmark/">Read the benchmark</a></p>
-</div>
+<div>
 <div class="effort-results">
-<table class="effort-table">
-<caption>Design quality and coder cost for each stage of work</caption>
-<thead><tr><th scope="col">Agent and language</th><th scope="col">Score of 100</th><th scope="col">Cost</th></tr></thead>
+<table class="effort-table" aria-label="Benchmark results">
+<thead><tr><th scope="col">Agent and language</th><th scope="col">Score</th><th scope="col">Cost</th></tr></thead>
 <tbody>
-<tr class="effort-lead"><th scope="row">Ritchie <span>Sonnet 5.5</span></th><td>62.3</td><td>$0.45</td></tr>
-<tr><th scope="row">TypeScript <span>Opus 5.5</span></th><td>61.7</td><td>$0.97</td></tr>
-<tr><th scope="row">Rust <span>Opus 5.5</span></th><td>59.9</td><td>$0.97</td></tr>
-<tr class="effort-lead"><th scope="row">Ritchie <span>Opus 5.5</span></th><td>67.2</td><td>$1.39</td></tr>
+<tr class="effort-lead"><th scope="row">Ritchie <span>Sonnet<span class="model-version"> 5.5</span></span></th><td>62.3</td><td>$0.45</td></tr>
+<tr><th scope="row">TypeScript <span>Opus<span class="model-version"> 5.5</span></span></th><td>61.7</td><td>$0.97</td></tr>
+<tr><th scope="row">Rust <span>Opus<span class="model-version"> 5.5</span></span></th><td>59.9</td><td>$0.97</td></tr>
+<tr class="effort-lead"><th scope="row">Ritchie <span>Opus<span class="model-version"> 5.5</span></span></th><td>67.2</td><td>$1.39</td></tr>
 </tbody>
 </table>
+</div>
+<p>We conducted an Agentic System Design Benchmark. <span class="wide-only">Coding agents built five business systems in three languages and then revised them through 27 changes of requirements. </span>Sonnet writing Ritchie scored higher than Opus writing Rust or TypeScript, at less than half the cost.</p>
+<p><a href="/tech/system-design-benchmark/">Read the full report</a></p>
+</div>
 </div>
 </div>
 </div>
@@ -345,36 +340,36 @@ Sending mail to Zoe <zoe@example.com> // @Service.consume via $User.register via
 <div class="shell">
 <div class="path-grid">
 <article class="path-card">
-<p class="eyebrow">In the design review</p>
+<svg class="path-icon" viewBox="9.2 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="4" /><path d="M24 5V2M22 12.5L11 42L10 46L13 43L24.5 16M26 12.5L37 42L38 46L35 43L23.5 16M15.5 31C20.5 34.5 27.5 34.5 32.5 31" /></svg>
 <div>
-<h2>Use it as a design language</h2>
-<p>Write your next system's services, entities and events in Ritchie. The design compiles, runs and draws its own diagram, so the review discusses a working model. Build the real thing in whatever your company already uses.</p>
+<h2>Design Reviews with Ritchie</h2>
+<p>Write your next system's services, entities and events in Ritchie. The design compiles, runs and gets its own diagram<span class="wide-only">, so the review discusses a working model</span>. Build the real thing in whatever your company already uses.</p>
 </div>
 <a href="/tour/#domain-driven-design">Design with Ritchie</a>
 </article>
 <article class="path-card">
-<p class="eyebrow">In the agent's prompt</p>
+<svg class="path-icon" viewBox="4.2 0 48 48" aria-hidden="true"><path d="M23 3H42Q45 3 45 6V16Q45 19 42 19H31L26 24V19H23Q20 19 20 16V6Q20 3 23 3Z" /><path d="M29.5 7Q27.5 7 27.5 9Q27.5 11 26 11Q27.5 11 27.5 13Q27.5 15 29.5 15M35.5 7Q37.5 7 37.5 9Q37.5 11 39 11Q37.5 11 37.5 13Q37.5 15 35.5 15" /><path d="M11 28H29Q32 28 32 31V42Q32 45 29 45H11Q8 45 8 42V31Q8 28 11 28ZM14 28V22M8 34H5V39H8M32 34H35V39H32M16 39.5Q20 41.5 24 39.5M15 33.5V35M25 33.5V35" /><circle cx="14" cy="20" r="2" /></svg>
 <div>
-<h2>Use it as a specification</h2>
-<p>Give your coding agents a Ritchie program in place of a ten-page brief. It states every operation, invariant, event and failure precisely, and it runs, so the agent can compare its Java or Go against the behaviour you specified.</p>
+<h2>Agent Prompting with Ritchie</h2>
+<p>Give your coding agents a Ritchie program as specification, along with RITE<span class="wide-only">. It states every operation, invariant, event and failure precisely, and it runs</span>, so the agent can compare its Java or Go against the behaviour of the Ritchie pilot program.</p>
 </div>
-<a href="/skill/">Teach your agent Ritchie</a>
+<a href="/rite/">Read the RITE specification</a>
 </article>
 <article class="path-card">
-<p class="eyebrow">In the next refactor</p>
+<svg class="path-icon" viewBox="3.2 0 48 48" aria-hidden="true"><path d="M4 19H16V31H4ZM4 31H16V43H4ZM16 31H28V43H16Z" /><path d="M33 3H45V15H33Z" /><path d="M18.7 19H20.2M23 19H24.5M28 22.5V24M28 26.8V28.3" /><path d="M20.5 26.5L30 17M25.8 16.7H30.3V21.2" /></svg>
 <div>
-<h2>Modularise that monolith</h2>
+<h2>Modularisation with Ritchie</h2>
 <p>Take the part that everyone is afraid to change and rebuild it as a Ritchie module. It owns its data, and the monolith reaches it only through the operations you publish via Service APIs.</p>
 </div>
 <a href="/downloads/releases/">Install the compiler</a>
 </article>
 <article class="path-card">
-<p class="eyebrow">In a side project</p>
+<svg class="path-icon" viewBox="3.2 0 48 48" aria-hidden="true"><path d="M28 9H4V42H42V24M4 17H26" /><path d="M11 25L16 29.5L11 34M20 34H28" /><path d="M38 3C38.8 8 40.5 10 45 11C40.5 12 38.8 14 38 19C37.2 14 35.5 12 31 11C35.5 10 37.2 8 38 3Z" /></svg>
 <div>
-<h2>Keep the vibe. Gain the guarantees.</h2>
-<p>You describe the result and your agent writes the code. In Ritchie that code goes further, because saved records, transactions and ordered events are what the agent gets by default, and the compiler steers it towards better design.</p>
+<h2>App Development with Ritchie</h2>
+<p>You describe the result and your agent writes the code. In Ritchie that code goes further, because the compiler provides more runtime guarantees and steers it towards better design.</p>
 </div>
-<a href="/playground/">Open the Playground</a>
+<a href="/skill/">Teach your agent Ritchie</a>
 </article>
 </div>
 </div>

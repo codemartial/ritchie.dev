@@ -54,10 +54,11 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=1267d135fa58335420dc">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e500d6343a52632ea152">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2" defer></script>
   <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
   <script src="https://ritchie.dev/assets/run-key.js?h=35d76e8f660874e9d847" defer></script>
+  <script src="https://ritchie.dev/assets/share-code.js?h=565e1a9e95503c07fa41" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -71,11 +72,11 @@
         <a href="/playground/">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
-        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
-      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev">
         <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
       </button>
     </div>
@@ -84,9 +85,9 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=89346abe298a8bd02075" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev" data-exclude-hash="true"></script>
   <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
   <main id="content">
@@ -136,9 +137,7 @@
 <p>This part describes the local language, which is the part of Ritchie that does not involve remote operations. Every example has a <strong>Run</strong> button, which compiles and executes the program on the <a href="/playground/">playground</a> service.</p>
 <h3 id="getting-started">Getting Started</h3>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">fizzbuzz.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">fizzbuzz.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="fizzbuzz.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">fizzbuzz</span><span>(</span><span style="color: #C18401;">Int</span><span> n) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  match</span><span> {</span></span>
@@ -153,15 +152,13 @@
 <span class="giallo-l"><span style="color: #C18401;">  String</span><span>[] words = []</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  for</span><span> n </span><span style="color: #A626A4;">in</span><span style="color: #4078F2;"> range</span><span>(</span><span style="color: #986801;">1</span><span>, </span><span style="color: #986801;">16</span><span>) { words =</span><span style="color: #4078F2;"> append</span><span>(words, </span><span style="color: #4078F2;">fizzbuzz</span><span>(n)) }</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">join</span><span>(words, </span><span style="color: #50A14F;">&quot; &quot;</span><span>))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>Functions, variables and types are declared without keywords. In a declaration, the type precedes the name, as in <code>Int n</code>, and the return type of a function follows <code>-&gt;</code>. Function and variable names begin with a lowercase letter, type names begin with an uppercase letter, and constants are written in uppercase.</p>
 <p>A <code>match</code> statement without a subject executes the first case whose condition is true, and <code>any</code> covers the remaining values. A <code>for</code> loop iterates over a range or a collection. The range <code>range(1, 16)</code> contains the integers from 1 to 15. The f-string <code>f"{n}"</code> interpolates a value into a string.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">functions.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">functions.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="functions.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">gcd</span><span>(</span><span style="color: #C18401;">Int</span><span> a, </span><span style="color: #C18401;">Int</span><span> b) -&gt;</span><span style="color: #C18401;"> Int</span><span> { </span><span style="color: #A626A4;">return</span><span> b ==</span><span style="color: #986801;"> 0</span><span> ? a : </span><span style="color: #4078F2;">gcd</span><span>(b, a % b) }</span></span>
 <span class="giallo-l"></span>
@@ -185,15 +182,13 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">power</span><span>(base: </span><span style="color: #986801;">2</span><span>, exponent: </span><span style="color: #986801;">10</span><span>))</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span> step =</span><span style="color: #986801;"> 3</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">twice</span><span>(</span><span style="color: #986801;">10</span><span>, x =&gt; x + step))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>A function can return more than one value, as <code>divide</code> does. A parameter can have a default value, as <code>exponent</code> does. The arguments of a call are either all positional or all named. Functions are values, and <code>(Int) -&gt; Int</code> is the type of a function that takes an <code>Int</code> and returns an <code>Int</code>. The closure <code>x =&gt; x + step</code> captures <code>step</code> by value.</p>
 <h4 id="basic-types">Basic Types</h4>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">values.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">values.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="values.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">  // Decimal and floating-point arithmetic</span></span>
@@ -215,7 +210,7 @@
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span>[] b = a</span></span>
 <span class="giallo-l"><span>  b[</span><span style="color: #986801;">0</span><span>] =</span><span style="color: #986801;"> 100</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;{a} {b}&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>Decimal</code> is exact decimal arithmetic, and <code>Float</code> is IEEE 754 binary64. A literal such as <code>0.10</code> is a <code>Decimal</code> where a <code>Decimal</code> is required, and a <code>Float</code> otherwise. For this reason, the first sum is exact and the second is not. <code>Int</code> is a 64-bit signed integer, and <code>Int8</code>, <code>Int16</code> and <code>Int32</code> convert implicitly to wider integer types. Integers, <code>Float</code> and <code>Decimal</code> do not mix in arithmetic, and are converted explicitly, as in <code>Decimal.fromInt(n)</code>.</p>
@@ -224,9 +219,7 @@
 <h4 id="constants">Constants</h4>
 <p>Constants are evaluated at compile time. A constant expression can contain operators, other constants, and calls to built-in functions and conversions. It cannot call a function that the program declares.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">constants.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">constants.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="constants.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// These constants are evaluated at compile time.</span></span>
 <span class="giallo-l"><span style="color: #C18401;">String</span><span>[] </span><span style="color: #986801;">LETTERS</span><span> =</span><span style="color: #4078F2;"> sort</span><span>(</span><span style="color: #4078F2;">split</span><span>(</span><span style="color: #50A14F;">&quot;listen&quot;</span><span>, </span><span style="color: #50A14F;">&quot;&quot;</span><span>))</span></span>
@@ -243,16 +236,14 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #986801;">LETTERS</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;anagram: {ANAGRAM}, palindrome: {PALINDROME}&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;32-bit clocks overflow on a {OVERFLOW}&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>An error raised by a constant expression is a compile-time error. For example, if the index in the last constant is changed to 7, the compiler reports that it is out of range.</p>
 <h3 id="local-type-system">Local Type System</h3>
 <p>A struct has named fields, which can have default values. An enum is a closed set of named constants, called members. The methods of a struct or an enum are declared outside its body.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">shapes.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">shapes.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="shapes.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">Point</span><span> { </span><span style="color: #C18401;">Float</span><span> x =</span><span style="color: #986801;"> 0.0</span><span>; </span><span style="color: #C18401;">Float</span><span> y =</span><span style="color: #986801;"> 0.0</span><span> }</span></span>
 <span class="giallo-l"></span>
@@ -287,15 +278,13 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(a)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(b)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;{a.area()} {b.area()} {b.kind()} {a.kind().isSquare()}&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>A method that uses <code>self</code> is called on a value, and can change that value, as <code>Point.move</code> does. A method that does not use <code>self</code> is called on the type, as in <code>Rectangle.square(3.0)</code>. Types are composed by declaring fields of other types: a <code>Rectangle</code> contains a <code>Point</code>. Ritchie does not have inheritance. The assignment <code>Rectangle b = a</code> copies the struct and the <code>Point</code> that it contains, so <code>b.corner.move(1.0, 2.0)</code> does not change <code>a</code>.</p>
 <p>The <code>:=</code> form declares a distinct type over an existing type, which is called its representation. The following example declares two distinct types for temperatures, and an enum for the warning light that a temperature turns on.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">light.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">light.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="light.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// Distinct types with the same representation</span></span>
 <span class="giallo-l"><span style="color: #C18401;">Celsius</span><span> :=</span><span style="color: #C18401;"> Float</span></span>
@@ -333,7 +322,7 @@
 <span class="giallo-l"><span>  }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Fahrenheit</span><span> gauge =</span><span style="color: #986801;"> 230.0</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">Light</span><span>.</span><span style="color: #4078F2;">forCoolant</span><span>(gauge.</span><span style="color: #4078F2;">toCelsius</span><span>()))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>Celsius</code> and <code>Fahrenheit</code> have the same representation, <code>Float</code>, but they are different types. <code>Light.forCoolant</code> takes a <code>Celsius</code> value, so <code>Light.forCoolant(gauge)</code> would be a compile-time error, and <code>main</code> converts the value with <code>toCelsius</code>. A <code>match</code> statement with a subject, such as <code>match self</code>, executes the case whose value is equal to the subject.</p>
@@ -343,9 +332,7 @@
 <p>If errors are exceptions, one <code>catch</code> clause can handle a failure of any of the three calls, and the functions in between do not contain any error handling. However, the first exception ends the <code>try</code> block, so the remaining calls are not made. To make them, the program needs a separate <code>try</code> for each call, which repeats the error handling again. In most languages, the compiler also does not know which exceptions a call can throw.</p>
 <p>In Ritchie, one handler at the end of the block is sufficient:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">notify.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">notify.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="notify.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">Unreachable!</span><span> { </span><span style="color: #C18401;">String</span><span> channel }</span></span>
 <span class="giallo-l"></span>
@@ -361,7 +348,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">    send</span><span>(</span><span style="color: #50A14F;">&quot;push&quot;</span><span>, </span><span style="color: #50A14F;">&quot;Your parcel is here&quot;</span><span>)</span></span>
 <span class="giallo-l"><span>  } </span><span style="color: #A626A4;">handle</span><span> </span><span style="color: #7F4552;">Unreachable!</span><span> e =&gt; { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">f&quot;no answer from {e.channel}&quot;</span><span>) }</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">&quot;done&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>send</code> raises an error by returning a value of the error type <code>Unreachable!</code>. An error type is declared in the same way as a struct, and its name ends in <code>!</code>. When the second call raises the error, the handler prints a line, and execution continues with the third call.</p>
@@ -374,9 +361,7 @@
 <h4 id="handlers">Handlers</h4>
 <p>A <code>handle</code> suffix attaches a handler to a statement. A handler consists of one or more arms, and each arm selects an error type. An arm such as <code>Unreachable! e</code> also binds the error to a variable, so that it can read the fields of the error.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">average.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">average.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="average.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">average</span><span>(</span><span style="color: #C18401;">String</span><span>[] lines) -&gt;</span><span style="color: #C18401;"> Int</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span> sum, count =</span><span style="color: #986801;"> 0</span><span>, </span><span style="color: #986801;">0</span></span>
@@ -393,7 +378,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">average</span><span>([</span><span style="color: #50A14F;">&quot;90&quot;</span><span>, </span><span style="color: #50A14F;">&quot;75&quot;</span><span>, </span><span style="color: #50A14F;">&quot;absent&quot;</span><span>, </span><span style="color: #50A14F;">&quot;60&quot;</span><span>]))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">average</span><span>([])) </span><span style="color: #A626A4;">handle</span><span> </span><span style="color: #7F4552;">DivisionByZero!</span><span> =&gt;</span><span style="color: #4078F2;"> print</span><span>(</span><span style="color: #50A14F;">&quot;no marks yet&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>A handler on a block or a loop protects each statement directly inside it. The first handler in this example protects the body of the loop. <code>Int.fromString</code> raises <code>Malformed!</code> for text that is not a number, and the arm continues with the next iteration. An arm can also leave the statement with <code>break</code> or <code>return</code>. The second handler protects a single statement: <code>average([])</code> divides by zero, which raises <code>DivisionByZero!</code>.</p>
@@ -402,9 +387,7 @@
 <h4 id="replacement-values">Replacement Values</h4>
 <p>If the recovered statement has a result, the arm can supply its value.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">settings.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">settings.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="settings.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">port</span><span>([</span><span style="color: #C18401;">String</span><span>: </span><span style="color: #C18401;">String</span><span>] env) -&gt;</span><span style="color: #C18401;"> Int</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  String</span><span> text = env[</span><span style="color: #50A14F;">&quot;PORT&quot;</span><span>] </span><span style="color: #A626A4;">handle</span><span> </span><span style="color: #7F4552;">MissingKey!</span><span> =&gt;</span><span style="color: #50A14F;"> &quot;8080&quot;</span></span>
@@ -418,15 +401,13 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">port</span><span>([</span><span style="color: #50A14F;">&quot;PORT&quot;</span><span>: </span><span style="color: #50A14F;">&quot;9000&quot;</span><span>]))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">port</span><span>([:]))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">port</span><span>([</span><span style="color: #50A14F;">&quot;PORT&quot;</span><span>: </span><span style="color: #50A14F;">&quot;http&quot;</span><span>]))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>An arm that is an expression supplies the value of the expression, as in <code>MissingKey! =&gt; "8080"</code>. An arm with a block supplies a value with <code>resume</code>.</p>
 <p>We recommend an inline handler for an error that is part of the business logic, so that the decision is in the statement that it affects. Other errors can be handled at the end of the enclosing block or loop.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">atm.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">atm.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="atm.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">Overdrawn!</span><span> { </span><span style="color: #C18401;">Int</span><span> balance; </span><span style="color: #C18401;">Int</span><span> wanted }</span></span>
 <span class="giallo-l"></span>
@@ -452,15 +433,13 @@
 <span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">    // Invalid input: handled at the end of the block</span></span>
 <span class="giallo-l"><span>    </span><span style="color: #7F4552;">Malformed!</span><span> =&gt; { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">f&quot;</span><span style="color: #0184BC;">\&quot;</span><span style="color: #50A14F;">{request}</span><span style="color: #0184BC;">\&quot;</span><span style="color: #50A14F;"> is not a number&quot;</span><span>); </span><span style="color: #A626A4;">continue</span><span> }</span></span>
 <span class="giallo-l"><span>  }</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>Overdrawn!</code> is a rule of the business and is handled inline. The signature <code>-&gt; Int | Overdrawn!</code> states that <code>withdraw</code> returns an <code>Int</code> or raises this error. <code>Malformed!</code> reports invalid input and is handled at the end of the loop. The <code>\</code> after <code>handle</code> continues the statement on the next line.</p>
 <h4 id="error-propagation">Error Propagation</h4>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">bubble.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">bubble.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="bubble.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">Unknown!</span><span> { </span><span style="color: #C18401;">String</span><span> sku }</span></span>
 <span class="giallo-l"></span>
@@ -478,7 +457,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">total</span><span>([</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>, </span><span style="color: #50A14F;">&quot;tea&quot;</span><span>]))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">total</span><span>([</span><span style="color: #50A14F;">&quot;tea&quot;</span><span>, </span><span style="color: #50A14F;">&quot;coffee&quot;</span><span>]))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>An error that no handler selects propagates to the caller. In this example, <code>price</code> raises <code>Unknown!</code>, and neither <code>total</code> nor <code>main</code> handles it. An error that leaves <code>main</code> ends the program with a report, which contains the type and the fields of the error and the call that raised it. A program therefore cannot ignore the failure of a call by accident.</p>
@@ -486,9 +465,7 @@
 <h3 id="collections-and-nullable-types">Collections and Nullable Types</h3>
 <p><code>T[]</code> is an array type, and <code>[K: V]</code> is a dictionary type. A value of the nullable type <code>T?</code> is either a <code>T</code> or <code>none</code>. A type without <code>?</code> does not include <code>none</code>.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">words.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">words.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="words.ri" data-run="true"><span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  String</span><span> text =</span><span style="color: #50A14F;"> &quot;the cat sat on the mat and the dog sat on the cat&quot;</span></span>
@@ -501,15 +478,13 @@
 <span class="giallo-l"><span>  }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span>? birds = counts.</span><span style="color: #4078F2;">get</span><span>(</span><span style="color: #50A14F;">&quot;bird&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  if</span><span> birds { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">f&quot;{birds} birds&quot;</span><span>) } </span><span style="color: #A626A4;">else</span><span> { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">&quot;no birds&quot;</span><span>) }</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>counts.get(word)</code> returns an <code>Int?</code>, and the coalescing operator <code>??</code> supplies a value for <code>none</code>. The index expression <code>counts[word]</code> returns an <code>Int</code>, and raises <code>MissingKey!</code> if the key is absent. A condition can test a nullable variable: inside <code>if birds { ... }</code>, the type of <code>birds</code> is narrowed from <code>Int?</code> to <code>Int</code>.</p>
 <p>The following program computes Fibonacci numbers with memoization.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">fibonacci.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">fibonacci.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="fibonacci.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">Fibonacci</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span>[] memo = [</span><span style="color: #986801;">0</span><span>, </span><span style="color: #986801;">1</span><span>]</span></span>
@@ -526,15 +501,13 @@
 <span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Fibonacci</span><span> f =</span><span style="color: #C18401;"> Fibonacci</span><span>{}</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(f.</span><span style="color: #4078F2;">get</span><span>(</span><span style="color: #986801;">42</span><span>))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>An index outside <code>memo</code> raises <code>OutOfRange!</code>. The handler computes the number, stores it in <code>memo</code>, and returns it. <code>append</code> returns a new array and does not change its argument, so the result is assigned to <code>self.memo</code>. The other array functions, such as <code>sort</code> and <code>concat</code>, follow the same rule.</p>
 <p>A struct can contain itself through a nullable field. The following example implements a binary search tree.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">tree.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">tree.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="tree.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// A binary search tree</span></span>
 <span class="giallo-l"><span style="color: #C18401;">Tree</span><span> { </span><span style="color: #C18401;">Int</span><span> value; </span><span style="color: #C18401;">Tree</span><span>? left =</span><span style="color: #986801;"> none</span><span>; </span><span style="color: #C18401;">Tree</span><span>? right =</span><span style="color: #986801;"> none</span><span> }</span></span>
@@ -564,15 +537,13 @@
 <span class="giallo-l"><span>  tree.</span><span style="color: #4078F2;">insert</span><span>(</span><span style="color: #986801;">10</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">inOrder</span><span>(tree))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;depth {depth(tree)}, and {depth(before)} before the last insert&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>Tree before = tree</code> copies the tree, so the later insertion does not change <code>before</code>.</p>
 <p>The next example uses an array as a queue and a dictionary of distances to implement breadth-first search.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">metro.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">metro.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="metro.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// Breadth-first search for the shortest path between two stations</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">stops</span><span>([</span><span style="color: #C18401;">String</span><span>: </span><span style="color: #C18401;">String</span><span>[]] lines, </span><span style="color: #C18401;">String</span><span> start, </span><span style="color: #C18401;">String</span><span> goal) -&gt;</span><span style="color: #C18401;"> Int</span><span>? {</span></span>
@@ -602,7 +573,7 @@
 <span class="giallo-l"><span>  ]</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">stops</span><span>(lines, </span><span style="color: #50A14F;">&quot;Park&quot;</span><span>, </span><span style="color: #50A14F;">&quot;Library&quot;</span><span>))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">stops</span><span>(lines, </span><span style="color: #50A14F;">&quot;Park&quot;</span><span>, </span><span style="color: #50A14F;">&quot;Moon&quot;</span><span>) ?? -</span><span style="color: #986801;">1</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The result type is <code>Int?</code>, because there may be no route between the two stations.</p>
@@ -615,9 +586,7 @@
 <tr><td>Both variables stay in use, and one of them can be written</td><td>Copy</td></tr>
 </tbody></table>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">sorting.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">sorting.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="sorting.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// Insertion sort</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">sorted</span><span>(</span><span style="color: #C18401;">Int</span><span>[] xs) -&gt;</span><span style="color: #C18401;"> Int</span><span>[] {</span></span>
@@ -636,7 +605,7 @@
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span>[] marks = [</span><span style="color: #986801;">70</span><span>, </span><span style="color: #986801;">45</span><span>, </span><span style="color: #986801;">90</span><span>, </span><span style="color: #986801;">60</span><span>]</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">sorted</span><span>(marks))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(marks)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The function <code>sorted</code> writes to its parameter. Because <code>marks</code> is read after the call, the mode is copy. If the last statement of <code>main</code> is removed, the argument is consumed and no copy is made. In the same way, <code>xs = append(xs, x)</code> consumes the old value of <code>xs</code>, so the array is extended in place.</p>
@@ -657,9 +626,7 @@
 </tbody></table>
 <p>The following program is the complete version of the example on the <a href="/">home page</a>. It uses all four archetypes.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">greetings.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">greetings.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="greetings.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// A type of its own for email addresses, distinct from other strings.</span></span>
 <span class="giallo-l"><span style="color: #C18401;">Email</span><span> :=</span><span style="color: #C18401;"> String</span></span>
@@ -712,7 +679,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">@Service</span><span>.</span><span style="color: #4078F2;">hello</span><span>(</span><span style="color: #50A14F;">&quot;Ada&quot;</span><span>, </span><span style="color: #50A14F;">&quot;a.l@example.com&quot;</span><span>))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">@Service</span><span>.</span><span style="color: #4078F2;">hello</span><span>(</span><span style="color: #50A14F;">&quot;Zoe&quot;</span><span>, </span><span style="color: #50A14F;">&quot;zoe@example.com&quot;</span><span>))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">%View</span><span>.</span><span style="color: #4078F2;">userStats</span><span>())</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>$User.register</code> stores a user and publishes the event <code>Joined</code>. <code>@Service.consume</code> receives the event and sends an email. <code>@Service.hello</code> registers a user, and handles the error that is raised if the email address is already registered. <code>%View.userStats</code> counts the users with each name. The program does not contain a database connection, and does not state where any of these units runs.</p>
@@ -743,9 +710,7 @@
 <h3 id="services-and-automatic-concurrency">Services and Automatic Concurrency</h3>
 <p>A service is a stateless, remotely callable unit. Its body is always empty, because it has no fields. Its methods can call entities, queries and other services.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">restaurant.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">restaurant.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="restaurant.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">NotOnMenu!</span><span> { </span><span style="color: #C18401;">String</span><span> dish }</span></span>
 <span class="giallo-l"><span></span><span style="color: #7F4552;">TooMany!</span><span> { </span><span style="color: #C18401;">Int</span><span> guests }</span></span>
@@ -782,15 +747,13 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">@Restaurant</span><span>.</span><span style="color: #4078F2;">visit</span><span>(</span><span style="color: #986801;">9</span><span>, [</span><span style="color: #50A14F;">&quot;cake&quot;</span><span>]))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">@Restaurant</span><span>.</span><span style="color: #4078F2;">visit</span><span>(</span><span style="color: #986801;">4</span><span>, [</span><span style="color: #50A14F;">&quot;soup&quot;</span><span>, </span><span style="color: #50A14F;">&quot;pizza&quot;</span><span>])) </span><span style="color: #A626A4;">handle</span><span> \</span></span>
 <span class="giallo-l"><span>    </span><span style="color: #7F4552;">NotOnMenu!</span><span> e =&gt;</span><span style="color: #4078F2;"> print</span><span>(</span><span style="color: #50A14F;">f&quot;Sorry, there is no {e.dish}&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>A call of a service method, such as <code>@Menu.price(dish)</code>, is a remote operation. The name <code>@Menu</code> identifies a logical destination and does not contain a network address. The parameters and results of a service method are values: built-in types, collections, entity identifiers, and structs and enums that have at least one method. Functions and entities cannot cross a service boundary.</p>
 <p>Each service method can also be served over HTTP. To serve this program, save it as <code>restaurant.ri</code> and run <code>ritchie run --serve restaurant.ri</code>. The following command then calls <code>@Menu.price</code>:</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">terminal</span><span class="code-window-title">request</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-</figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">terminal</span><span class="code-window-title">request</span><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="shellscript" data-file="terminal" data-title="request"><span class="giallo-l"><span style="color: #4078F2;">curl</span><span style="color: #50A14F;"> http://127.0.0.1:7824/restaurant/Menu/price</span><span style="color: #0184BC;"> \</span></span>
 <span class="giallo-l"><span style="color: #986801;">  -H</span><span style="color: #50A14F;"> &#39;Content-Type: application/json&#39;</span><span style="color: #986801;"> -d</span><span style="color: #50A14F;"> &#39;{&quot;dish&quot;: &quot;soup&quot;}&#39;</span></span></code></pre>
@@ -802,9 +765,7 @@
 <p>In Ritchie, the calls are written in sequence, and the compiler determines which of them can overlap.</p>
 <p>The following examples use <code>r::Clock.sleep</code> to simulate the latency of a network. <code>r</code> is the module of the standard library.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">trip.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">trip.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="trip.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">@Weather</span><span> {}</span></span>
 <span class="giallo-l"><span style="color: #C18401;">@Weather</span><span>.</span><span style="color: #4078F2;">forecast</span><span>(</span><span style="color: #C18401;">String</span><span> city) -&gt;</span><span style="color: #C18401;"> String</span><span> {</span></span>
@@ -840,7 +801,7 @@
 <span class="giallo-l"><span style="color: #A626A4;">  for</span><span> line </span><span style="color: #A626A4;">in</span><span> trips { </span><span style="color: #4078F2;">print</span><span>(line) }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span> took =</span><span style="color: #C18401;"> Int</span><span>.</span><span style="color: #4078F2;">fromFloat</span><span>((r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">time</span><span>() - start) /</span><span style="color: #986801;"> 1ms</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;nine calls of 200 ms took {took} ms&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The program makes nine calls of 200 ms each. In sequence they would take 1800 ms, and this program takes approximately 200 ms. A call of a service method that cannot change stored state returns a future, and the program waits for the result where it uses the value. The three calls in <code>trip</code> therefore overlap. The calls of all three iterations of the loop in <code>main</code> overlap as well, because neither the loop nor <code>trip</code> contains an operation that has to wait for the earlier calls.</p>
@@ -852,9 +813,7 @@
 </ul>
 <p>The compiler classifies each call by the effects of its method, including the effects of the methods that it calls. Only calls that cannot change stored state overlap. A call that can change stored state first waits for all earlier calls, and the statements after it run when it has completed.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">seats.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">seats.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="seats.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">SoldOut!</span><span> { </span><span style="color: #C18401;">Int</span><span> left }</span></span>
 <span class="giallo-l"></span>
@@ -889,16 +848,14 @@
 <span class="giallo-l"></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span> took =</span><span style="color: #C18401;"> Int</span><span>.</span><span style="color: #4078F2;">fromFloat</span><span>((r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">time</span><span>() - start) /</span><span style="color: #986801;"> 1ms</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;four calls of 200 ms took {took} ms&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The compiler infers that <code>@BoxOffice.book</code> can change stored state, because it calls <code>$Show.book</code>. The first two calls overlap, the booking starts after both have completed, and the last call starts after the booking. The program therefore takes approximately 600 ms, and the last call returns 7.</p>
 <p>An operation on an entity and a <code>print</code> in the calling routine also wait for all earlier calls. A <code>print</code> inside a called service method is not ordered in this way, so the lines that overlapping methods print can appear in any order.</p>
 <p>A routine with many calls has the lowest latency when the calls that only read come before the calls that change stored state.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">checkout.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">checkout.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="checkout.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">@Pricing</span><span> {}</span></span>
 <span class="giallo-l"><span style="color: #C18401;">@Pricing</span><span>.</span><span style="color: #4078F2;">quote</span><span>(</span><span style="color: #C18401;">String</span><span> sku) -&gt;</span><span style="color: #C18401;"> Decimal</span><span> {</span></span>
@@ -943,16 +900,14 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #4078F2;">checkout</span><span>([</span><span style="color: #50A14F;">&quot;cup&quot;</span><span>, </span><span style="color: #50A14F;">&quot;tea&quot;</span><span>, </span><span style="color: #50A14F;">&quot;jug&quot;</span><span>]))</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  Int</span><span> took =</span><span style="color: #C18401;"> Int</span><span>.</span><span style="color: #4078F2;">fromFloat</span><span>((r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">time</span><span>() - start) /</span><span style="color: #986801;"> 1ms</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;eight calls took {took} ms&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>In sequence these calls would take 1700 ms. The six reads overlap and take 300 ms, and the two calls of <code>@Ledger.record</code> run in sequence and take 200 ms. The <a href="/playground/?example=concurrent-checkout">concurrent checkout</a> example in the playground adds error handling. For more information, see <a href="/tech/magic-of-automatic-concurrency/">Automatic Concurrency Without async/await</a>.</p>
 <h4 id="errors-across-services">Errors Across Services</h4>
 <p>An error propagates across a service boundary with its type and its fields. A handler selects it in the same way as the error of a local call.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">payment.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">payment.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="payment.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">Declined!</span><span> { </span><span style="color: #C18401;">String</span><span> reason }</span></span>
 <span class="giallo-l"></span>
@@ -979,7 +934,7 @@
 <span class="giallo-l"><span>    </span><span style="color: #7F4552;">Malformed!</span><span> =&gt; { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">&quot;a price is not a number&quot;</span><span>) }</span></span>
 <span class="giallo-l"><span>    </span><span style="color: #7F4552;">Unavailable!</span><span> =&gt; { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">&quot;try again later&quot;</span><span>) }</span></span>
 <span class="giallo-l"><span>  }</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>@Checkout.pay</code> does not handle <code>Malformed!</code>, which is raised by <code>Int.fromString</code>, or <code>Declined!</code>, which is raised by <code>@Bank.charge</code>. Both errors propagate to the caller.</p>
@@ -988,9 +943,7 @@
 <h3 id="entities-and-views">Entities and Views</h3>
 <p>An entity is a persistent record with a stable identity. It is comparable to a document in a document store or a value in a key–value store. Its state changes only through its methods.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">library.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">library.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="library.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">OnLoan!</span><span> { </span><span style="color: #C18401;">String</span><span> reader }</span></span>
 <span class="giallo-l"></span>
@@ -1019,7 +972,7 @@
 <span class="giallo-l"><span style="color: #A626A4;">    return</span></span>
 <span class="giallo-l"><span>  }</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(lost.</span><span style="color: #4078F2;">title</span><span>())</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>A field that is marked <code>unique</code> can be the key of a lookup, and the runtime guarantees that no two instances have the same value in that field. <code>create</code> stores a new instance, and <code>$Book[isbn: "978-0"]</code> looks it up. A lookup that finds no instance raises <code>NotFound!</code>. The program does not contain a storage declaration, a data mapping layer or a save call.</p>
@@ -1028,9 +981,7 @@
 <h4 id="transactions-and-invariants">Transactions and Invariants</h4>
 <p>A method can take other entities of its own type as parameters, and they participate in the transaction. The following example transfers money between two accounts.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">bank.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">bank.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="bank.ri" data-run="true"><span class="giallo-l"><span></span><span style="color: #7F4552;">Overdrawn!</span><span> { </span><span style="color: #C18401;">Decimal</span><span> balance }</span></span>
 <span class="giallo-l"></span>
@@ -1057,15 +1008,13 @@
 <span class="giallo-l"><span>  savings.</span><span style="color: #4078F2;">transfer</span><span>(current, </span><span style="color: #986801;">900.00</span><span>) </span><span style="color: #A626A4;">handle</span><span> \</span></span>
 <span class="giallo-l"><span>    </span><span style="color: #7F4552;">Overdrawn!</span><span> e =&gt;</span><span style="color: #4078F2;"> print</span><span>(</span><span style="color: #50A14F;">f&quot;only {e.balance} left&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;savings {savings.balance()}, current {current.balance()}&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>transfer</code> changes both accounts. Both changes commit together, or neither does. A transaction covers instances of one entity type. For a change that spans several types, a service can call a method of each entity, and each of these calls is a separate transaction. Alternatively, an entity can publish an event, as described in <a href="https://ritchie.dev/tour/#streams-and-messaging">Streams and Messaging</a>.</p>
 <p>The method <code>__invariants</code> states a condition that every instance satisfies, and the runtime checks it before each commit. A transaction that would violate the invariant aborts, and the call raises <code>Rejected!</code>.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-</figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file"></span><span class="code-window-title">Ritchie</span><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie"><span class="giallo-l"><span style="color: #C18401;">$Account</span><span>[name: </span><span style="color: #50A14F;">&quot;savings&quot;</span><span>] \</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  else create</span><span style="color: #C18401;"> $Account</span><span> {}</span></span></code></pre>
@@ -1073,9 +1022,7 @@
 </figure>
 <p>This expression returns the instance with that key, or creates it if there is none, in one atomic step. The new instance has the lookup key in its unique field. The following link shortener uses the same form with a <code>then</code> block, which runs only if the operation created the instance.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">shortener.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">shortener.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="shortener.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">$Link</span><span> { </span><span style="color: #A626A4;">unique</span><span style="color: #C18401;"> String</span><span> code; </span><span style="color: #C18401;">String</span><span> url; </span><span style="color: #C18401;">Int</span><span> clicks =</span><span style="color: #986801;"> 0</span><span> }</span></span>
 <span class="giallo-l"></span>
@@ -1096,16 +1043,14 @@
 <span class="giallo-l"><span style="color: #C18401;">  @Links</span><span>.</span><span style="color: #4078F2;">open</span><span>(</span><span style="color: #50A14F;">&quot;docs&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">@Links</span><span>.</span><span style="color: #4078F2;">open</span><span>(</span><span style="color: #50A14F;">&quot;docs&quot;</span><span>))</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">$Link</span><span>[code: </span><span style="color: #50A14F;">&quot;docs&quot;</span><span>].</span><span style="color: #4078F2;">clicks</span><span>())</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The second call of <code>@Links.shorten</code> finds the existing link, so it returns <code>false</code> and does not change the URL.</p>
 <h4 id="views-and-queries">Views and Queries</h4>
 <p>An entity method cannot select instances by a predicate. This is the purpose of a query, which reads one or more entity types and returns rows of a view. A view is a row type whose name begins with <code>%</code>.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">movies.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">movies.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="movies.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">$Movie</span><span> { </span><span style="color: #A626A4;">unique</span><span style="color: #C18401;"> String</span><span> title; </span><span style="color: #C18401;">Int</span><span> year }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">$Rating</span><span> { </span><span style="color: #C18401;">$Movie</span><span> movie; </span><span style="color: #C18401;">String</span><span> viewer; </span><span style="color: #C18401;">Decimal</span><span> stars }</span></span>
@@ -1143,7 +1088,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">    print</span><span>(</span><span style="color: #50A14F;">f&quot;{s.title}: {s.average} from {s.ratings} ratings&quot;</span><span>)</span></span>
 <span class="giallo-l"><span>  }</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  for</span><span> m </span><span style="color: #A626A4;">in</span><span style="color: #4078F2;"> %since</span><span>(</span><span style="color: #986801;">1990</span><span>) { </span><span style="color: #4078F2;">print</span><span>(</span><span style="color: #50A14F;">f&quot;{m.year} {m.title}&quot;</span><span>) }</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p><code>%Score</code> is a view that declares its columns, and <code>%Score.top</code> is a query that returns <code>%Score</code> rows. The clauses of a query resemble those of SQL, and the compiler checks their names and types. <code>%since</code> returns <code>%Movie</code> rows. The program does not declare <code>%Movie</code>, because every entity type has an implicit view with the same fields. Each row is a value, and a <code>for</code> loop iterates over the rows.</p>
@@ -1151,9 +1096,7 @@
 <h3 id="streams-and-messaging">Streams and Messaging</h3>
 <p>In an event-driven design, a publisher does not know its consumers. In the following example, placing an order publishes an event, which an email service and a warehouse service consume.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">pubsub.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">pubsub.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="pubsub.ri" data-run="true"><span class="giallo-l"><span style="color: #A0A1A7;font-style: italic;">// A stream with two event types</span></span>
 <span class="giallo-l"><span style="color: #C18401;">Orders</span><span>~&gt; {</span></span>
@@ -1198,7 +1141,7 @@
 <span class="giallo-l"><span>  second.</span><span style="color: #4078F2;">cancel</span><span>()</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  for</span><span style="color: #C18401;"> Orders</span><span>~&gt;.</span><span style="color: #4078F2;">lag</span><span>(</span><span style="color: #C18401;">@Warehouse</span><span>.track) &gt;</span><span style="color: #986801;"> 0</span><span> { r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">sleep</span><span>(</span><span style="color: #986801;">5ms</span><span>) }</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">f&quot;{$Stock[item: &quot;kettle&quot;].count()} kettles left&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The declaration of <code>Orders~&gt;</code> lists the event types of the stream. <code>$Order.place</code> publishes a <code>Placed</code> event, which commits together with the new order. Without such a guarantee, applications commonly use the transactional outbox pattern.</p>
@@ -1209,9 +1152,7 @@
 <h4 id="change-data-capture">Change Data Capture</h4>
 <p>Every entity type has a change stream, which carries one event for each committed change of an instance. A service in the same module can consume it.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">price.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">price.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="price.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">$Product</span><span> { </span><span style="color: #A626A4;">unique</span><span style="color: #C18401;"> String</span><span> name; </span><span style="color: #C18401;">Decimal</span><span> price }</span></span>
 <span class="giallo-l"><span style="color: #C18401;">$Product</span><span>.</span><span style="color: #4078F2;">reprice</span><span>(</span><span style="color: #C18401;">Decimal</span><span> price) { </span><span style="color: #A626A4;">self</span><span>.price = price }</span></span>
@@ -1225,16 +1166,14 @@
 <span class="giallo-l"><span style="color: #C18401;">  $Product</span><span> tv =</span><span style="color: #A626A4;"> create</span><span style="color: #C18401;"> $Product</span><span> { </span><span style="color: #50A14F;">&quot;television&quot;</span><span>, </span><span style="color: #986801;">499.00</span><span> }</span></span>
 <span class="giallo-l"><span>  tv.</span><span style="color: #4078F2;">reprice</span><span>(</span><span style="color: #986801;">449.00</span><span>)</span></span>
 <span class="giallo-l"><span>  tv.</span><span style="color: #4078F2;">reprice</span><span>(</span><span style="color: #986801;">399.00</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The event contains the fields of the entity after the change, as <code>e.state</code>, and the version of the instance. The creation of the product is version 1, so the consumer prints only the later changes.</p>
 <h4 id="delayed-events">Delayed Events</h4>
 <p>A publication can have a delay. In the following example, a delayed event ends the validity of a sign-in code.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">otp.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">otp.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="otp.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">Codes</span><span>~&gt; { </span><span style="color: #C18401;">Expired</span><span> { </span><span style="color: #C18401;">String</span><span> #phone } }</span></span>
 <span class="giallo-l"></span>
@@ -1257,7 +1196,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">$Code</span><span>[phone: </span><span style="color: #50A14F;">&quot;555-0100&quot;</span><span>].</span><span style="color: #4078F2;">accepts</span><span>(</span><span style="color: #986801;">4821</span><span>))</span></span>
 <span class="giallo-l"><span>  r::</span><span style="color: #C18401;">Clock</span><span>.</span><span style="color: #4078F2;">sleep</span><span>(</span><span style="color: #986801;">200ms</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #C18401;">$Code</span><span>[phone: </span><span style="color: #50A14F;">&quot;555-0100&quot;</span><span>].</span><span style="color: #4078F2;">accepts</span><span>(</span><span style="color: #986801;">4821</span><span>))</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The <code>#</code> before <code>phone</code> marks the ordering key of the event, because the event does not have a field with an entity identifier type. With <code>after 100ms</code>, the stream accepts the event when the delay has passed. The pending event commits together with the new <code>$Code</code>, and it remains stored if the process stops. With <code>every</code> instead of <code>after</code>, the stream accepts one event in each period.</p>
@@ -1265,9 +1204,7 @@
 <h4 id="messages">Messages</h4>
 <p>A call with <code>-&gt;</code> in place of <code>.</code> sends a message to a service method or an entity method.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">thumbs.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button class="bar-key run-key code-run" type="button" title="Run program"><span>Run</span></button></figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">thumbs.ri</span><span class="code-window-title">Ritchie</span></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="thumbs.ri" data-run="true"><span class="giallo-l"><span style="color: #C18401;">@Images</span><span> {}</span></span>
 <span class="giallo-l"><span style="color: #C18401;">@Images</span><span>.</span><span style="color: #4078F2;">resize</span><span>(</span><span style="color: #C18401;">String</span><span> photo) {</span></span>
@@ -1278,7 +1215,7 @@
 <span class="giallo-l"><span style="color: #4078F2;">main</span><span>() {</span></span>
 <span class="giallo-l"><span style="color: #C18401;">  @Images</span><span>-&gt;</span><span style="color: #4078F2;">resize</span><span>(</span><span style="color: #50A14F;">&quot;beach.jpg&quot;</span><span>)</span></span>
 <span class="giallo-l"><span style="color: #4078F2;">  print</span><span>(</span><span style="color: #50A14F;">&quot;upload complete&quot;</span><span>)</span></span>
-<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
+<span class="giallo-l"><span>}</span></span></code></pre><div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button class="bar-key run-key code-run" type="button"><span>Run</span></button></div><div class="code-window-output" data-state="ready"><div class="code-window-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">Output will appear here.</div><p class="code-window-output-status">Ready</p></div>
 
 </figure>
 <p>The sender does not wait for the method to run, so this program prints <code>upload complete</code> first. The sender receives neither the result nor the errors of the method. The current runtime does not store messages, so a message that has not been processed is lost if the process is killed. If that is not acceptable, the program should publish an event, which is stored in its stream.</p>
@@ -1311,9 +1248,7 @@
 <h3 id="ritchie-explorer">Ritchie Explorer</h3>
 <p><a href="/downloads/explorer/">Ritchie Explorer</a> draws a map of a program from its source code, so the design under review is the one that runs. In the following program, customers earn discounts when other people upvote their product reviews: every five upvotes pay for a discount of 5% on one purchase. The <code>user</code> module holds the identities of the customers, the <code>reviews</code> module keeps the reviews, the <code>rewards</code> module keeps the discounts, and the <code>checkout</code> module uses the rewards for price calculation.</p>
 <figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">shop.ritchie.toml</span><span class="code-window-title">project</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-</figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">shop.ritchie.toml</span><span class="code-window-title">project</span><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="toml" data-file="shop.ritchie.toml" data-title="project"><span class="giallo-l"><span>[</span><span style="color: #4078F2;">modules</span><span>]</span></span>
 <span class="giallo-l"><span style="color: #E45649;">user</span><span> =</span><span style="color: #50A14F;"> &quot;src/user&quot;</span></span>
@@ -1322,9 +1257,7 @@
 <span class="giallo-l"><span style="color: #E45649;">checkout</span><span> =</span><span style="color: #50A14F;"> &quot;src/checkout&quot;</span></span></code></pre>
 
 </figure><figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">src/reviews/reviews.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-</figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">src/reviews/reviews.ri</span><span class="code-window-title">Ritchie</span><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="src/reviews/reviews.ri"><span class="giallo-l"><span style="color: #C18401;">Votes</span><span>~&gt; { </span><span style="color: #C18401;">Upvoted</span><span> { user::</span><span style="color: #C18401;">$User</span><span># author } }</span></span>
 <span class="giallo-l"></span>
@@ -1357,9 +1290,7 @@
 <span class="giallo-l"><span>}</span></span></code></pre>
 
 </figure><figure class="code-window">
-<figcaption class="code-window-bar"><span class="code-window-file">src/rewards/rewards.ri</span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-</figcaption>
+<figcaption class="code-window-bar"><span class="code-window-file">src/rewards/rewards.ri</span><span class="code-window-title">Ritchie</span><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button></figcaption>
 
 <pre class="giallo" style="color: #383A42; background-color: #FAFAFA;" ><code data-lang="Ritchie" data-file="src/rewards/rewards.ri"><span class="giallo-l"><span style="color: #C18401;">$Reward</span><span> {</span></span>
 <span class="giallo-l"><span style="color: #A626A4;">  unique</span><span> user::</span><span style="color: #C18401;">$User</span><span># customer</span></span>

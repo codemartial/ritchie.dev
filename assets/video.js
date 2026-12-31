@@ -29,7 +29,7 @@ function playInHostPlayer(start) {
   const player = document.createElement("iframe");
   const options = new URLSearchParams({ "start-time": start, autoplay: "true", poster: video.poster });
   player.src = `${frame.dataset.player}?${options}`;
-  player.title = frame.dataset.title;
+  player.setAttribute("aria-label", frame.dataset.title);
   player.allow = "autoplay; fullscreen; picture-in-picture";
   player.allowFullscreen = true;
   frame.replaceChildren(player);

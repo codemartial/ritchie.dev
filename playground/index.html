@@ -53,8 +53,8 @@
   <link rel="preload" href="/fonts/barlow-semi-condensed-v16-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/IosevkaTerm-Latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=1267d135fa58335420dc">
-  <link rel="stylesheet" href="https://ritchie.dev/assets/playground.css?h=c945a12a52d7768f1218">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/site.css?h=e500d6343a52632ea152">
+  <link rel="stylesheet" href="https://ritchie.dev/assets/playground.css?h=792eaa8729b02f4e69f4">
   <link rel="stylesheet" href="https://ritchie.dev/assets/atlas/embed.css?h=e11d15e01b05dc591766">
   <link rel="stylesheet" href="https://ritchie.dev/assets/atlas/modules.css?h=a527596f4eb26eb202d5">
   <script src="https://ritchie.dev/playground/config.js?h=3b407fa53e09807850b2"></script>
@@ -64,7 +64,9 @@
   <script src="https://ritchie.dev/assets/atlas/modules.js?h=54d536c0ef659d41299a" defer></script>
   <script src="https://ritchie.dev/assets/atlas/embed.js?h=28233763d7292655e4af" defer></script>
   <script src="https://ritchie.dev/assets/teletype.js?h=1b6738725e8db6ce7f2f" defer></script>
-  <script src="https://ritchie.dev/playground/app.js?h=66c8ef5ad8be2607691e" defer></script>
+  <script src="https://ritchie.dev/assets/share-code.js?h=565e1a9e95503c07fa41" defer></script>
+  <script src="https://ritchie.dev/playground/interface.js?h=f1650913b26eec456453" defer></script>
+  <script src="https://ritchie.dev/playground/app.js?h=3dae3b639f73e6aaabc0" defer></script>
 </head>
 <body class="playground-page">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -78,11 +80,11 @@
         <a href="/playground/" aria-current="page">Playground</a>
         <a href="/tech/">Technology</a>
         <a href="/downloads/">Downloads</a>
-        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub" title="GitHub">
+        <a class="nav-icon" href="https://github.com/codemartial/ritchie" aria-label="Ritchie on GitHub">
           <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
         </a>
       </nav>
-      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev" title="QR code">
+      <button class="share-key" type="button" popovertarget="share-qr" aria-label="Show a QR code for ritchie.dev">
         <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h5v5H1zm1.5 1.5v2h2v-2zM10 1h5v5h-5zm1.5 1.5v2h2v-2zM1 10h5v5H1zm1.5 1.5v2h2v-2zM8 1h1.5v2H8zm0 3h1.5v4H8zm2.5 4H12v1.5h-1.5zm2.5 0h2v2h-2zm-5 2h2v2H8zm3 0h1.5v3H11zm2.5 2.5H15V14h-1.5zM8 13.5h2V15H8zm5 0h2V15h-2z"/></svg>
       </button>
     </div>
@@ -91,19 +93,18 @@
     <p>ritchie.dev</p>
     <p class="share-qr-hint">Tap to close</p>
   </div>
-  <script src="https://ritchie.dev/assets/copy-key.js?h=656821f14fcff01f8c81" defer></script>
+  <script src="https://ritchie.dev/assets/copy-key.js?h=89346abe298a8bd02075" defer></script>
   <script src="https://ritchie.dev/assets/share-qr.js?h=12ce902bdf61e069a625" defer></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="f4ff9cd0-9694-4878-a84d-d2cc88ab6fcf" data-domains="ritchie.dev" data-exclude-hash="true"></script>
   <script src="https://ritchie.dev/assets/analytics.js?h=832b0ef983abff4a0621" defer></script>
 
 <main id="content" class="playground-main">
 <h1 class="visually-hidden">Ritchie playground</h1>
 <div class="shell playground-shell">
 <section class="code-window playground" aria-label="Ritchie playground">
-<div class="code-window-bar playground-source-bar"><span class="code-window-file"><label class="visually-hidden" for="examples">Example</label><select id="examples"></select></span><span class="code-window-title">Ritchie</span>
-<button class="bar-key copy-key" type="button" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
-<button id="run" class="bar-key run-key" type="button" title="Run program (⌘/Ctrl + Enter)"><span>Run</span></button></div>
+<div class="code-window-bar playground-source-bar"><span class="code-window-file"><label class="visually-hidden" for="examples">Example</label><select id="examples"></select></span><span class="code-window-title">Ritchie</span></div>
 <pre class="giallo playground-code"><span class="playground-stack"><code id="source-code" aria-hidden="true"></code><textarea id="source" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ritchie source"></textarea></span></pre>
+<div class="code-window-keys"><button class="bar-key share-code-key" type="button" aria-label="Copy link"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.67 8.67a3.33 3.33 0 0 0 5.03.36l2-2a3.33 3.33 0 0 0-4.71-4.71L7.84 3.46M9.33 7.33a3.33 3.33 0 0 0-5.03-.36l-2 2a3.33 3.33 0 0 0 4.71 4.71l1.14-1.14"/></svg></button><button class="bar-key copy-key" type="button" aria-label="Copy code"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5V3a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button><button id="run" class="bar-key run-key" type="button" aria-keyshortcuts="Meta+Enter Control+Enter"><span>Run</span></button></div>
 <div class="playground-output">
 <div class="playground-output-text" role="region" aria-label="Program output" aria-live="polite" tabindex="0">
 <div id="diagnostics" class="diagnostics" hidden></div>

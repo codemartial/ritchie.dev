@@ -52,33 +52,41 @@ new ResizeObserver(() => topologyMap?.fit()).observe(topologyCanvas);
 const lineTemplate = document.createElement("template");
 
 for (const example of examples) {
-  const option = document.createElement("option");
-  option.value = example.id;
-  option.textContent = `${example.id}.ri`;
-  option.title = example.name;
-  examplePicker.append(option);
+  examplePicker.append(new Option(`${example.id}.ri`, example.id));
 }
+// The program that the page's address holds, if it is a link made by a share
+// key (see static/assets/share-code.js), and its entry in the picker.
+let sharedProgram = null;
+const sharedOption = new Option("", "");
+// The file name shown once the program in the editor no longer has the
+// interface of the one chosen in the picker (see nameProgram), the entry
+// chosen, and its interface.
+const CUSTOM_NAME = "custom.ri";
+const customOption = new Option(CUSTOM_NAME, "");
+let chosenOption = null;
+let chosenInterface = null;
 const requestedExample = new URLSearchParams(window.location.search).get("example");
 const initialExample = examples.find((example) => example.id === requestedExample) || examples[0];
 setGlass("peek");
 emptyTopology();
-examplePicker.value = initialExample.id;
-source.value = initialExample.source;
-renderSource();
+openAddress();
+window.addEventListener("hashchange", openAddress);
 
 examplePicker.addEventListener("change", () => {
+  if (sharedOption.selected) {
+    updateUrl(null, sharedProgram.hash);
+    showProgram(sharedProgram.source);
+    return;
+  }
   const selectedExample = examples.find((example) => example.id === examplePicker.value);
   if (!selectedExample) return;
-  source.value = selectedExample.source;
-  updateExampleUrl(selectedExample.id);
-  resetOutput();
-  renderSource();
-  source.setSelectionRange(0, 0);
-  source.closest("pre").scrollTo(0, 0);
+  updateUrl(selectedExample.id, "");
+  showProgram(selectedExample.source);
 });
 source.addEventListener("input", () => {
   errorSpans = [];
   renderSource();
+  nameProgram();
 });
 source.addEventListener("keydown", handleEditorKeydown);
 
@@ -90,9 +98,79 @@ document.addEventListener("keydown", (event) => {
 });
 runButton.addEventListener("click", run);
 
-function updateExampleUrl(exampleId) {
+// Shows the program that the page's address holds, or else, when the page
+// opens, the example that it names. A shared program is not run until the
+// visitor runs it.
+async function openAddress() {
+  const hash = window.location.hash;
+  let shared = null;
+  let unreadable = false;
+  try {
+    shared = await window.ritchieShare.read(hash);
+  } catch {
+    unreadable = true;
+  }
+  if (hash !== window.location.hash) return;
+  if (shared) {
+    sharedProgram = { ...shared, hash };
+    sharedOption.textContent = shared.file;
+    examplePicker.prepend(sharedOption);
+    sharedOption.selected = true;
+    showProgram(shared.source);
+  } else if (renderedLines.length === 0) {
+    examplePicker.value = initialExample.id;
+    showProgram(initialExample.source);
+  }
+  if (unreadable) showFailure("Link not readable", "The program in this link could not be read. The link may be incomplete.");
+}
+
+// Puts a program in the editor, in place of the one there and its output.
+function showProgram(text) {
+  if (chosenOption) refreshName();
+  chosenOption = examplePicker.selectedOptions[0];
+  chosenInterface = RitchieInterface.read(text);
+  customOption.remove();
+  source.value = text;
+  resetOutput();
+  renderSource();
+  source.setSelectionRange(0, 0);
+  source.closest("pre").scrollTo(0, 0);
+}
+
+// Shows custom.ri as the file name while the program's interface (see
+// playground/interface.js) differs from that of the program chosen in the
+// picker, and the chosen program's name while it does not. The name stays as
+// it is while the program cannot be read, such as before a bracket is closed.
+// custom.ri is an entry of its own in the picker, so choosing the original
+// again brings back its source.
+function nameProgram() {
+  const current = RitchieInterface.read(source.value);
+  if (current === null || chosenOption.textContent === CUSTOM_NAME) return;
+  const custom = current !== chosenInterface;
+  if (custom === customOption.isConnected) return;
+  if (custom) {
+    examplePicker.prepend(customOption);
+    customOption.selected = true;
+  } else {
+    chosenOption.selected = true;
+    customOption.remove();
+  }
+  refreshName();
+}
+
+// Redraws the file-name display as an LCD does when its contents change:
+// the old name goes at once and the new one is drawn from the top row of
+// pixels to the bottom one, in 30 ms.
+function refreshName() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  examplePicker.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }], 30);
+}
+
+function updateUrl(exampleId, hash) {
   const url = new URL(window.location.href);
-  url.searchParams.set("example", exampleId);
+  if (exampleId) url.searchParams.set("example", exampleId);
+  else url.searchParams.delete("example");
+  url.hash = hash;
   window.history.replaceState(window.history.state, "", url);
 }
 
@@ -221,7 +299,6 @@ function renderResult(result) {
     ? `${Math.round(result.durationMs)} ms`
     : `${(result.durationMs / 1000).toFixed(1)} s`;
   revision.textContent = `Compiler ${result.compilerRevision.slice(0, 7)}`;
-  revision.title = `Compiler revision ${result.compilerRevision}`;
   const output = `${result.stdout}${result.stderr}`;
   terminal.textContent = output || "The program produced no output.";
   renderDiagnostics(result.diagnostics);
@@ -359,8 +436,12 @@ function setPending(pending) {
 }
 
 function showServiceError(message) {
+  showFailure("Service unavailable", message);
+}
+
+function showFailure(status, message) {
   clearRun();
-  outcome.textContent = "Service unavailable";
+  outcome.textContent = status;
   outputScreen.dataset.state = "failed";
   terminal.textContent = message;
   typeOutput();

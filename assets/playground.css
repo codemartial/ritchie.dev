@@ -5,8 +5,8 @@
 /* The playground is one appliance: a code window (see "A code window is a
    screen set into a bezel" in site.css) extended into a chassis that holds
    a second screen as well. Its title bar is the code window's, with the
-   example picker as the file-name display and the Run key beside the copy
-   key (see "The keys at the right of a code window's title bar" in
+   example picker as the file-name display, and its keys are on a
+   tab at the bottom left of the editor (see "The keys on a code window" in
    site.css). Under it, the editor is the code window's screen, and under
    that is a short dark screen for the program's output. The program's
    topology is drawn on a sheet of glass that rests at the editor's right
@@ -24,11 +24,31 @@
   grid-template-areas:
     "source-bar"
     "code"
+    "keys"
     "output";
 }
 
 .playground-source-bar {
   grid-area: source-bar;
+}
+
+.playground .code-window-keys {
+  grid-area: keys;
+}
+
+/* The tab lies over the editor and over the topology's glass, which slides
+   under the frame. */
+@container (width > 480px) {
+  .playground .code-window-keys {
+    grid-area: code;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .playground .playground-stack > code,
+  .playground .playground-stack > textarea {
+    padding-bottom: var(--code-padding-end);
+  }
 }
 
 /* The file-name display is a <select>: it shows the chosen example's file
@@ -417,7 +437,7 @@
   .playground {
     contain: size;
     min-height: 30rem;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
   }
 
   .playground pre.playground-code {

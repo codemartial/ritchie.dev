@@ -693,7 +693,8 @@ main {
   max-height: none;
 }
 
-.eyebrow {
+.eyebrow,
+.effort-table thead th {
   margin: 0 0 1rem;
   color: var(--rust);
   font-family: "Iosevka Term", ui-monospace, monospace;
@@ -702,8 +703,7 @@ main {
   text-transform: uppercase;
 }
 
-/* Hero eyebrows, and the labels on the home page's path cards, are strips
-   of tape stuck on slightly askew, with torn ends;
+/* Hero eyebrows are strips of tape stuck on slightly askew, with torn ends;
    the label is written on the tape and does not wrap. In light mode the
    tape is duct tape: opaque bright silver with fine ridges along its length
    from the fabric scrim inside it and a sheen along its top, and the
@@ -712,8 +712,7 @@ main {
    accent colour. The strip is ::before, clipped to its torn outline, and the
    eyebrow's drop-shadow filter follows that outline. */
 .hero .eyebrow,
-.page-hero .eyebrow,
-.path-card .eyebrow {
+.page-hero .eyebrow {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -726,8 +725,7 @@ main {
 }
 
 .hero .eyebrow::before,
-.page-hero .eyebrow::before,
-.path-card .eyebrow::before {
+.page-hero .eyebrow::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -813,6 +811,7 @@ h4 {
   --metal-grain: url("rail-grain.png?v=be587d0d");
   --metal-face: linear-gradient(180deg, #f3eff6, #e5dfea 50%, #d9d2df);
   --metal-edge: #a99fb4;
+  --metal-tab: #dfd9e5;
   --screen-shade: rgb(30 20 45 / 22%);
   --screen-edge: rgb(59 43 75 / 18%);
   --screen-lip: rgb(255 255 255 / 70%);
@@ -861,6 +860,7 @@ h4 {
   :root {
     --metal-face: linear-gradient(180deg, #3f4656, #2f3542 50%, #272c37);
     --metal-edge: #0f1218;
+    --metal-tab: #2b313d;
     --screen-shade: rgb(0 0 0 / 55%);
     --screen-edge: rgb(0 0 0 / 50%);
     --screen-lip: rgb(255 255 255 / 9%);
@@ -903,8 +903,8 @@ h4 {
 }
 
 /* Buttons are large chiclet keys, of the same make as the keys on a code
-   window's title bar (see "The keys at the right of a code window's title
-   bar"): each floats a little above the page on its switch, casts a short
+   window's title bar (see "The keys on a code window"): each floats a
+   little above the page on its switch, casts a short
    shadow down and to the left, shows its front side as a darker band
    along its bottom edge, and has a matte, very slightly dished top whose
    upper and right edges catch the light. The main action is a dark key
@@ -984,6 +984,7 @@ h4 {
    is not copied with the code. */
 .code-window {
   --bezel: 6px;
+  --tab-height: 29px;
   --bezel-side: 3px;
 
   container-type: inline-size;
@@ -1064,6 +1065,34 @@ h4 {
   display: none;
 }
 
+/* A message shown for a moment in place of the file name, such as "Link
+   copied" (see static/assets/share-code.js). It is drawn from the top row of
+   pixels to the bottom one in 30 ms, as an LCD is refreshed. */
+.code-window-file[data-message]::before {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 0.3rem 0.6rem;
+  border-radius: inherit;
+  background: var(--display-face);
+  box-shadow: var(--display-recess);
+  content: attr(data-message);
+  text-overflow: ellipsis;
+  animation: display-refresh 30ms linear;
+}
+
+@keyframes display-refresh {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-window-file[data-message]::before {
+    animation: none;
+  }
+}
+
 /* The language: engraved into the bezel, at the right even when there is
    no file name. */
 .code-window-title {
@@ -1075,7 +1104,7 @@ h4 {
   opacity: 0.75;
 }
 
-/* The keys at the right of a code window's title bar are chiclet keys,
+/* The keys on a code window are chiclet keys,
    like a laptop's: light grey keys in light mode and charcoal ones in dark
    mode, lit from the upper right like the rest of the page. Each key
    floats a little above the bezel on a scissor switch, so it casts a short
@@ -1090,9 +1119,20 @@ h4 {
 
    Every code window has the copy key, with the copy symbol on it, whose
    LED is lit green for a moment after the code is copied and fades out.
-   The playground also has the Run key, a double-width key with "Run" on
-   it and no LED, which stays down while a program runs. */
+   A window whose program can be run also has the share key, with a
+   chain-link symbol on it, whose LED is lit in the same way after a link to
+   the program is copied, and the Run key, a double-width key with "Run"
+   on it and no LED, which stays down while a program runs. The Run key is
+   the main action, so it has the colours of the main action's button (see
+   "Buttons are large chiclet keys"). In such a window the
+   keys are on a tab at the bottom left of the code (see .code-window-keys). In any other
+   window the copy key is at the right of the title bar. */
 .bar-key {
+  --top: var(--key-top);
+  --edge-lit: var(--key-edge-lit);
+  --front: var(--key-front);
+  --legend: var(--key-legend);
+
   position: relative;
   display: grid;
   flex: none;
@@ -1103,13 +1143,13 @@ h4 {
   place-items: center;
   border: 0;
   border-radius: 3px;
-  background: var(--key-top);
+  background: var(--top);
   box-shadow:
-    inset -1px 1px 0 var(--key-edge-lit),
-    inset 0 -1px 0 var(--key-front),
+    inset -1px 1px 0 var(--edge-lit),
+    inset 0 -1px 0 var(--front),
     0 0 0 0.5px var(--key-outline),
     -1px 1.5px 2px var(--key-cast);
-  color: var(--key-legend);
+  color: var(--legend);
   cursor: pointer;
   transition:
     translate 70ms ease-out,
@@ -1131,13 +1171,7 @@ h4 {
     box-shadow 400ms ease-out;
 }
 
-/* Keys side by side are 0.5rem apart: the title bar's 1rem gap, less
-   the 0.5rem this takes back. */
-.bar-key + .bar-key {
-  margin-left: -0.5rem;
-}
-
-.copy-key[data-copied]::after {
+.bar-key[data-copied]::after {
   background: var(--key-led-on);
   box-shadow:
     inset 0.5px -0.5px 0.5px rgb(255 255 255 / 60%),
@@ -1159,7 +1193,7 @@ h4 {
 .run-key:disabled {
   translate: 0 0.5px;
   box-shadow:
-    inset -1px 1px 0 var(--key-edge-lit),
+    inset -1px 1px 0 var(--edge-lit),
     inset 0 0 0 20px var(--key-press),
     0 0 0 0.5px var(--key-outline),
     -0.5px 0.5px 1px var(--key-cast);
@@ -1168,10 +1202,15 @@ h4 {
 /* A double-width key is two keys wide with the gap between them. Its
    legend is a word. */
 .run-key {
+  --top: var(--key-main-top);
+  --edge-lit: var(--key-main-edge-lit);
+  --front: var(--key-main-front);
+  --legend: var(--key-main-legend);
+
   width: 60px;
   font-family: "Barlow Semi Condensed", sans-serif;
   font-size: 0.8rem;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1;
 }
@@ -1187,6 +1226,106 @@ h4 {
 .bar-key:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* The keys of a window whose program can be run are on a tab of the bezel's
+   metal that rises from below the code into the bottom left of its screen.
+   The tab lies over the screen, whose edge runs around it: ::before draws
+   the edge along the tab's top and right side, and ::after the screen's two
+   rounded corners, where the edge meets the tab. The code has room for the
+   tab below its last line. --metal-tab is the colour that the bezel's
+   gradient has at about the tab's height. On a narrow window, such as on a
+   phone, the keys are larger and are on the bezel itself, in a strip as wide
+   as the screen between the code and the output, with the Run key alone at
+   the right. */
+.code-window-keys {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 8px 5px 2px;
+}
+
+.code-window-keys .bar-key {
+  width: 44px;
+  height: 30px;
+  margin: 0;
+}
+
+.code-window-keys .bar-key svg {
+  width: 16px;
+  height: 16px;
+}
+
+.code-window-keys .run-key {
+  width: 96px;
+  margin-left: auto;
+  font-size: 0.95rem;
+}
+
+@container (width > 480px) {
+  .code-window-keys {
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+    height: var(--tab-height);
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: calc(-1 * var(--tab-height));
+    padding: 7px 10px 0 6px;
+    border-top-right-radius: 6px;
+    background: var(--metal-grain) 0 0 / 64px 64px, var(--metal-tab);
+  }
+
+  .code-window-keys::before {
+    position: absolute;
+    inset: 0 0 6px 6px;
+    border: solid var(--screen-edge);
+    border-width: 1px 1px 0 0;
+    border-top-right-radius: 6px;
+    content: "";
+    pointer-events: none;
+  }
+
+  .code-window-keys::after {
+    --corner: radial-gradient(circle at 100% 0, transparent 4.75px, var(--screen-edge) 5.25px 5.75px, var(--metal-tab) 6.25px);
+
+    position: absolute;
+    inset: -5px -5px 0 0;
+    background:
+      var(--corner) left top / 6px 6px no-repeat,
+      var(--corner) right bottom / 6px 6px no-repeat;
+    content: "";
+    pointer-events: none;
+  }
+
+  .code-window-keys .bar-key {
+    width: 26px;
+    height: 20px;
+  }
+
+  .code-window-keys .bar-key svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .code-window-keys .run-key {
+    width: 60px;
+    margin-left: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .code-window:has(.code-window-keys) pre {
+    --code-padding-end: calc(var(--tab-height) + 0.6rem);
+
+    max-height: calc(20lh + var(--code-padding-block) + var(--code-padding-end));
+    padding-bottom: var(--code-padding-end);
+    scroll-padding-bottom: var(--code-padding-end);
+  }
+
+  .hero-grid > .code-window:has(.code-window-keys) pre {
+    max-height: none;
+  }
 }
 
 .code-window pre {
@@ -1232,7 +1371,7 @@ h4 {
    text is coloured by the run's outcome: green when the program completed,
    red when it failed and amber when it reached a limit.
 
-   A code window's screen is one bezel's width below the code and always
+   A code window's screen is one bezel's width below the code, or the keys, and always
    has room for three lines, so a run does not change the window's size.
    Its text is muted before the first run. static/assets/run-key.js fills
    it. */
@@ -1468,10 +1607,10 @@ h4 {
   background: var(--surface-wash);
 }
 
-/* Every section of the home page has the same grid: its headline in the left
-   half, its text in the right half, and what follows as wide as both. */
-.section-head,
-.effort-grid {
+/* The sections of the home page have the same grid: the headline in the left
+   half, the text in the right half, and what follows as wide as both. The
+   benchmark's section has its results above the text in the right half. */
+.section-head {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -1486,8 +1625,7 @@ h4 {
   line-height: 1.12;
 }
 
-/* Two headlines are beside a paragraph of four to six lines. While they are,
-   they are large enough to fill their half of the panel. */
+/* The headline of a glass pane is large while the pane has two columns. */
 @media (min-width: 981px) {
   .home .section-pane h2 {
     font-size: clamp(2.7rem, 5.7vw, 4.45rem);
@@ -1502,12 +1640,9 @@ h4 {
 }
 
 /* Text does not sit on the texture: a block of it has an opaque panel, or it
-   shares one glass pane with the diagram below it (see .section-pane). The panel
+   shares one glass pane with its diagram or table (see .section-pane). The panel
    casts the same shadow as the glass panes. The panels and panes of a section
    are 1rem apart. */
-.section-head,
-.effort-people,
-.effort-results,
 .sketch-panel {
   padding: var(--pane-pad) var(--pane-pad-inline);
   border: 1px solid var(--line);
@@ -1519,29 +1654,21 @@ h4 {
 }
 
 .section-head {
-  margin-bottom: 1rem;
-}
-
-.section-pane .section-head {
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
 }
 
-.effort-grid {
-  align-items: stretch;
-  gap: 1rem;
-}
-
-.effort-people p:last-child {
+.section-head:last-child {
   margin-bottom: 0;
 }
 
 .section-head p:last-child {
   margin: 0;
   text-wrap: pretty;
+}
+
+/* A paragraph below its headline, in the same column. */
+.section-head > div > h2 + p:last-child {
+  margin-top: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 .status {
@@ -1710,8 +1837,8 @@ h4 {
 }
 
 /* The home page's path cards are frosted glass panes like the hero's
-   (see "The writing on each textured hero"), each labelled with a strip of
-   tape. Pointing at one underlines its link. */
+   (see "The writing on each textured hero"), each with a line
+   drawing at its top. Pointing at one underlines its link. */
 .path-card {
   display: flex;
   min-height: 250px;
@@ -1731,7 +1858,7 @@ h4 {
 
 .path-card p {
   max-width: 30rem;
-  margin: 1rem 0 2rem;
+  margin: 1rem 0 1.3rem;
   color: var(--muted);
 }
 
@@ -1767,19 +1894,33 @@ h4 {
   }
 }
 
-/* Cards side by side align their headings at the top and their links at the
-   bottom. */
+/* A card's link follows its text, so where the card beside it is taller, the
+   spare room is below the link. */
 .path-grid .path-card {
   justify-content: flex-start;
 }
 
-.path-grid .path-card > a {
-  margin-top: auto;
+/* The drawing at the top of a card is in the colour of the eyebrows. Its lines
+   are 2 pixels wide, and each viewBox starts where its lines do, so that the
+   drawing lines up with the text below it. */
+.path-icon {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  margin-bottom: 1.25rem;
+  fill: none;
+  stroke: var(--rust);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
-/* A card's tape is as long as its label, like the hero's. */
-.path-card .eyebrow {
-  align-self: flex-start;
+@media (min-width: 641px) {
+  .path-icon {
+    width: 76px;
+    height: 76px;
+    stroke-width: 1.26;
+  }
 }
 
 /* A diagram on a glass pane shrinks with the pane and never scrolls. */
@@ -2053,53 +2194,42 @@ h4 {
   }
 }
 
-.effort-people h3:not(:first-child) {
-  margin-top: 2rem;
-}
-
 /* The benchmark's results have its own dot plot of every run behind them. */
 .effort-results {
   --sketch: url("sketch-benchmark.svg?v=36c1f420");
   --sketch-strength: 0.03;
+  margin-bottom: 1.5rem;
 }
 
-/* With its caption, which its height leaves out, the table is as tall as its
-   panel, which is as tall as the text beside it. */
 .effort-table {
+  --column-gap: clamp(0.5rem, 2vw, 1.25rem);
+
   width: 100%;
-  height: calc(100% - 3rem);
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
-.effort-table caption,
-.effort-table thead th,
 .effort-table tbody span {
   color: var(--muted);
 }
 
-.effort-table caption {
-  padding-bottom: 1rem;
-  text-align: left;
-}
-
 .effort-table :is(th, td) {
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0;
   font-weight: 400;
   text-align: right;
-}
-
-.effort-table tbody tr:last-child :is(th, td) {
-  border-bottom: 0;
 }
 
 .effort-table :is(th, td):first-child {
   text-align: left;
 }
 
-.effort-table thead th {
-  font-size: 0.95rem;
+/* The outer columns end at the table's edges. */
+.effort-table :is(th, td):not(:first-child) {
+  padding-left: var(--column-gap);
+}
+
+.effort-table :is(th, td):not(:last-child) {
+  padding-right: var(--column-gap);
 }
 
 .effort-table tbody :is(th, td) {
@@ -2119,14 +2249,29 @@ h4 {
   font-weight: 400;
 }
 
-@media (max-width: 980px) {
-  .section-head,
-  .effort-grid {
-    grid-template-columns: 1fr;
+/* On a phone, where the columns are close together, faint lines separate
+   them. */
+@media (max-width: 640px) {
+  .effort-table :is(th, td):not(:first-child) {
+    border-left: 1px solid color-mix(in srgb, var(--muted) 17%, transparent);
+  }
+}
+
+/* The narrowest phones leave out the model's version, so that a language and
+   its model fit on one line. */
+@media (max-width: 374px) {
+  .model-version {
+    display: none;
   }
 
-  .effort-table {
-    height: auto;
+  .effort-table tbody th {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 980px) {
+  .section-head {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2657,6 +2802,11 @@ h4 {
     font-size: 1.06rem;
   }
 
+  /* Sentences that a phone leaves out, to keep its paragraphs short. */
+  .wide-only {
+    display: none;
+  }
+
   .shell {
     width: min(calc(100% - 2 * var(--edge)), var(--content));
   }
@@ -2808,8 +2958,7 @@ h4 {
   }
 
   .hero .eyebrow,
-  .page-hero .eyebrow,
-  .path-card .eyebrow {
+  .page-hero .eyebrow {
     font-size: 0.64rem;
     letter-spacing: 0.06em;
   }
@@ -3145,6 +3294,7 @@ sub {
 
   .skip-link,
   .bar-key,
+  .code-window-keys,
   .site-header,
   .site-footer,
   .toc,
